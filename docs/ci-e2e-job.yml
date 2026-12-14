@@ -1,0 +1,16 @@
+# Job E2E pendiente de añadir a .github/workflows/ci.yml
+# GitHub rechazó el push porque el token guardado no tiene el permiso 'workflow'.
+# Cuando tengas un token nuevo con ese permiso: copia el job 'e2e' de abajo a ci.yml (debajo del job 'test').
+
+  e2e:
+    if: github.event_name == 'push' || github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i --no-save playwright@1
+      - run: npx playwright install --with-deps chromium
+      - run: node e2e/run.js
+
