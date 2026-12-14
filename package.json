@@ -9,10 +9,10 @@
     "catalog": "node scripts/build-catalog.js"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=20.19"
   },
   "dependencies": {
-    "@sentry/node": "^8.0.0",
+    "@sentry/node": "^11.27.0",
     "@supabase/supabase-js": "^2.50.0",
     "@upstash/ratelimit": "^2.0.5",
     "@upstash/redis": "^1.34.3",
