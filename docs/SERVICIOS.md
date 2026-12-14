@@ -9,7 +9,7 @@ Documento de referencia: qué es cada servicio, para qué lo usamos, dónde se g
 
 **Para qué lo usamos:**
 - Publicar la app en internet (deploy)
-- Ejecutar las funciones de backend (análisis de fotos, generación de recetas, chat)
+- Ejecutar las pocas funciones de backend que quedan (lista de espera, errores del navegador, health check, Stripe dormido)
 - Gestionar las variables de entorno (claves privadas)
 
 **Dónde se gestiona:** https://vercel.com → proyecto `fridgeshot`
@@ -20,37 +20,19 @@ Documento de referencia: qué es cada servicio, para qué lo usamos, dónde se g
 
 ---
 
-## 2. OpenAI
-**Qué es:** La IA de ChatGPT. Es el cerebro de FridgeShot.
+## 2. Wikilibros + Wikimedia Commons (recetas y fotos)
+**Qué es:** Wikilibros (es.wikibooks.org) tiene un recetario libre, "Artes culinarias", con ~1.000 recetas en español. Wikimedia Commons es el banco de fotos libres de Wikipedia.
 
 **Para qué lo usamos:**
-- **GPT-4o Vision** (`/api/analyze`): analiza las fotos de la nevera y detecta ingredientes, marcas y productos que caducan
-- **GPT-4o** (`/api/recipes`): genera las 3 recetas personalizadas según los ingredientes y preferencias
-- **GPT-4o-mini** (`/api/chat`): responde las preguntas del chef en tiempo real (más barato y rápido)
+- `scripts/build-catalog.js` (`npm run catalog`) descarga las recetas, las limpia, las clasifica en desayuno / comida / cena y busca una foto en Commons. El resultado es `data/recipes.json` (unas 590 recetas), que se sirve como un archivo estático más
+- La app busca las recetas en el propio móvil del usuario (`assets/match.js`): no hay servidor ni IA de por medio, así que no cuesta nada por uso
+- Las fotos se cargan directamente desde `upload.wikimedia.org` / `thumb.wikimedia.org`
 
-**Dónde se gestiona:** https://platform.openai.com
+**Licencia:** las recetas son CC BY-SA 4.0 y cada foto tiene su autor y licencia. Por eso cada receta muestra "Receta de Wikilibros · Foto: autor, licencia". Es obligatorio, no se puede quitar.
 
-**Coste:** De pago por uso (no hay plan fijo):
-- GPT-4o Vision: ~0.005€ por análisis de foto
-- GPT-4o recetas: ~0.003€ por generación
-- GPT-4o-mini chat: ~0.0001€ por mensaje
-- Estimación: 1.000 usuarios activos/mes ≈ 15-30€/mes en OpenAI
+**Coste:** Gratis. No hace falta clave ni cuenta.
 
-**Variable de entorno:** `OPENAI_API_KEY`
-
----
-
-## 3. Spoonacular
-**Qué es:** Una base de datos de recetas reales de internet.
-
-**Para qué lo usamos:**
-- Solo cuando el usuario selecciona AirFryer o Thermomix: buscamos recetas reales como "inspiración" para que GPT-4o genere instrucciones más auténticas y precisas
-
-**Dónde se gestiona:** https://spoonacular.com/food-api
-
-**Coste:** Gratis hasta 150 peticiones/día. Plan de pago desde 29$/mes si creces mucho.
-
-**Variable de entorno:** `SPOONACULAR_API_KEY`
+> Hasta diciembre de 2026 la app usaba OpenAI (GPT-4o) para analizar fotos y generar recetas, y Spoonacular para Airfryer/Thermomix. Ambos se han quitado: ya no se necesitan las variables `OPENAI_API_KEY` ni `SPOONACULAR_API_KEY` y se pueden borrar de Vercel.
 
 ---
 
@@ -58,11 +40,10 @@ Documento de referencia: qué es cada servicio, para qué lo usamos, dónde se g
 **Qué es:** Una base de datos en memoria (muy rápida) que usamos como "portero" de la app.
 
 **Para qué lo usamos:**
-- **Rate limiting**: limitar cuántas veces puede usar la app cada usuario para evitar facturas enormes de OpenAI (usuarios Pro no tienen rate limit en `/analyze`)
-  - Análisis de fotos: máx. 3 cada 7 días por IP (free)
-  - Generación de recetas: máx. 30/día por IP
-  - Chat (Chef IA, sólo Pro): máx. 50 mensajes/día por IP
-- **Caché**: resultados de Spoonacular guardados 24h para no repetir peticiones
+- **Rate limiting** anti-abuso:
+  - Lista de espera: máx. 5/hora por IP
+  - Errores del navegador enviados a Sentry: máx. 20/hora por IP
+- Buscar recetas no tiene límite: va todo en el móvil del usuario
 
 **Dónde se gestiona:** https://upstash.com → base de datos `fridgeshot-ratelimit`
 
@@ -83,11 +64,9 @@ Documento de referencia: qué es cada servicio, para qué lo usamos, dónde se g
 
 **Tablas creadas:**
 - `saved_recipes`: recetas guardadas por cada usuario (nombre, pasos, ingredientes, etc.)
-- `user_preferences`: preferencias de cada usuario (tiempo, raciones, dieta, despensa)
+- `user_preferences`: "Mi nevera" de cada usuario (columna `pantry_items`); el resto de columnas son de la época con IA
 - `user_subscriptions`: estado de la suscripción Pro por usuario (`active`, `trialing`, `cancelled`)
 - `waitlist`: emails capturados en la landing (con anti-abuso 5/h por IP)
-
-**Storage:** las fotos de las recetas guardadas se suben a Supabase Storage para sincronizarse entre dispositivos.
 
 **Dónde se gestiona:** https://supabase.com → proyecto `amniuriaesnvgagfjhre`
 
@@ -122,19 +101,19 @@ Documento de referencia: qué es cada servicio, para qué lo usamos, dónde se g
 
 **Para qué lo usamos:**
 - Ver cuántos usuarios tiene la app cada día/semana/mes
-- Saber qué porcentaje de usuarios que suben una foto llegan a generar recetas (funnel de conversión)
-- Ver qué features se usan más (AirFryer vs Thermomix, guardado de recetas, chat...)
+- Saber qué porcentaje de usuarios que marcan ingredientes llegan a abrir una receta (funnel de conversión)
+- Ver qué features se usan más (desayuno/comida/cena, guardado, compartir...)
 - Identificar dónde abandona la gente para mejorar esos pasos
 
 **Eventos que registramos:**
 
 | Evento | Cuándo se dispara | Datos que guarda |
 |--------|-------------------|-----------------|
-| `photo_analyzed` | Al analizar una foto de nevera | Número de fotos, ingredientes encontrados |
-| `recipes_generated` | Al generar las recetas | Electrodoméstico, dieta, tiempo seleccionado |
+| `recipes_generated` | Al buscar recetas | Comida elegida, nº de ingredientes, resultados, cuántas se pueden hacer sin comprar nada |
+| `recipe_detail_opened` | Al abrir una receta | Nombre de la receta |
 | `recipe_saved` | Al guardar una receta con ❤️ | Nombre, dificultad, tiempo |
 | `recipe_unsaved` | Al quitar un guardado | Nombre de la receta |
-| `chat_opened` | Al abrir el chat del chef | Nombre de la receta |
+| `recipe_shared` | Al compartir una receta | Nombre de la receta |
 | `user_signed_in` | Al hacer login con Google | Proveedor de login |
 
 **Identificación de usuarios:** Cuando alguien hace login con Google, PostHog asocia todos sus eventos a su cuenta — así puedes ver el historial completo de un usuario concreto.
@@ -152,8 +131,7 @@ Documento de referencia: qué es cada servicio, para qué lo usamos, dónde se g
 | Servicio | Coste ahora | Cuándo pagarías |
 |----------|-------------|-----------------|
 | Vercel | 0€ | Con mucho tráfico |
-| OpenAI | ~0€ (pocos usuarios) | Desde el primer usuario activo (~céntimos) |
-| Spoonacular | 0€ | Con más de 150 usos/día de AirFryer/Thermomix |
+| Wikilibros / Commons | 0€ | Nunca |
 | Upstash | 0€ | Nunca en el corto plazo |
 | Supabase | 0€ | Con más de 50.000 usuarios |
 | Google OAuth | 0€ | Nunca |
@@ -162,7 +140,7 @@ Documento de referencia: qué es cada servicio, para qué lo usamos, dónde se g
 | Stripe | 1,4% + 0,25€ por cobro | Sólo cuando alguien paga Pro |
 
 **Total hasta tener usuarios reales: 0€**
-Solo OpenAI cobra desde el primer uso (céntimos por usuario) y Stripe cobra una comisión por cada suscripción Pro.
+Ya no hay ningún servicio que cobre por uso. Solo Stripe cobraría una comisión si se reactiva Pro y alguien paga.
 
 ---
 
@@ -170,7 +148,7 @@ Solo OpenAI cobra desde el primer uso (céntimos por usuario) y Stripe cobra una
 **Qué es:** Herramienta de tracking de errores. Cuando algo falla en producción, Sentry lo captura y te avisa.
 
 **Para qué lo usamos:**
-- Envolvemos TODOS los endpoints (`analyze`, `recipes`, `chat`, `waitlist`, `stripe/*`) con `withSentry()` — cualquier excepción no controlada se reporta automáticamente
+- Envolvemos TODOS los endpoints (`health`, `client-error`, `waitlist`, `stripe/*`) con `withSentry()` — cualquier excepción no controlada se reporta automáticamente
 - También capturamos manualmente errores en catches de Stripe checkout/webhook para verlos aunque devolvamos respuesta al cliente
 
 **Dónde se gestiona:** https://sentry.io

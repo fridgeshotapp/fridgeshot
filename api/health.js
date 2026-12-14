@@ -4,17 +4,13 @@
 // - Lo llama el cron diario de Vercel (vercel.json) y un monitor externo (UptimeRobot) cada 5 min.
 // - Cada llamada hace actividad real en Supabase y Upstash: así los planes gratuitos no se
 //   pausan/archivan por inactividad (en oct-2026 ambos murieron y la app quedó caída).
-// - Comprueba que existen los modelos de OpenAI configurados (GET /v1/models/{id}, gratis):
-//   detecta modelos retirados antes de que fallen las peticiones de los usuarios.
 //
 // Responde 200 si todo está bien y 503 si algo falla → el monitor externo te avisa.
-// No hace llamadas de pago a OpenAI.
 
 const { createClient } = require('@supabase/supabase-js');
 const { Redis } = require('@upstash/redis');
 const { withSentry, captureError } = require('./_sentry');
 const { missingEnv } = require('./_env');
-const { MODELS } = require('./_openai');
 
 const CHECK_TIMEOUT_MS = 6_000;
 
@@ -42,31 +38,6 @@ async function checkRedis() {
   return 'ok';
 }
 
-async function modelExists(id) {
-  const r = await fetch(`https://api.openai.com/v1/models/${encodeURIComponent(id)}`, {
-    headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}` },
-  });
-  if (r.status === 401) throw new Error('invalid OPENAI_API_KEY');
-  return r.ok;
-}
-
-async function checkOpenAI() {
-  if (!process.env.OPENAI_API_KEY) throw new Error('not configured');
-  const result = {};
-  let degraded = false;
-  await Promise.all(Object.entries(MODELS).map(async ([use, list]) => {
-    const models = list();
-    const primaryOk = await modelExists(models[0]);
-    if (primaryOk) { result[use] = models[0]; return; }
-    // Principal retirado: ¿hay fallback disponible?
-    for (const m of models.slice(1)) {
-      if (await modelExists(m)) { result[use] = `${m} (fallback: ${models[0]} unavailable)`; degraded = true; return; }
-    }
-    throw new Error(`no model available for ${use}: ${models.join(', ')}`);
-  }));
-  return degraded ? { degraded: true, ...result } : result;
-}
-
 module.exports = withSentry(async function handler(req, res) {
   const checks = {};
   let ok = true;
@@ -75,11 +46,10 @@ module.exports = withSentry(async function handler(req, res) {
   checks.env = missing.length ? { missing } : 'ok';
   if (missing.length) ok = false;
 
-  const services = { supabase: checkSupabase, redis: checkRedis, openai: checkOpenAI };
+  const services = { supabase: checkSupabase, redis: checkRedis };
   await Promise.all(Object.entries(services).map(async ([name, fn]) => {
     try {
       checks[name] = await withTimeout(fn());
-      if (checks[name]?.degraded) ok = false;
     } catch (err) {
       checks[name] = `error: ${err.message}`;
       ok = false;

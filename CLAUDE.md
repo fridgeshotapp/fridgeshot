@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-FridgeShot is a PWA that analyzes fridge photos with GPT-4o Vision and generates personalized recipes. Live at fridgeshot.app. No framework, no build step — vanilla JS frontend + Vercel serverless Node.js backend.
+FridgeShot is a PWA recipe finder: the user marks what's in the fridge, picks desayuno/comida/cena, and gets real recipes ranked by how few ingredients are missing. Live at fridgeshot.app. **There is no AI and no per-use cost** (since 2026-12, after the OpenAI account ran out of credits): recipes come from a static catalog built offline from Wikilibros, and matching runs in the browser. No framework, no build step — vanilla JS frontend + Vercel serverless Node.js backend (only health, client-error, waitlist and dormant Stripe).
 
 ## Deploy
 
@@ -26,45 +26,55 @@ So `git push origin` (with no args) pushes `master` up as **both** `master` (pre
 
 To test API functions locally, install the Vercel CLI (`npm i -g vercel`) and run `vercel dev` — it reads `.env.local` for secrets.
 
+## Recipe catalog
+
+```bash
+npm run catalog            # rebuilds data/recipes.json from the cache in scripts/.cache/
+npm run catalog -- --refresh   # re-downloads from Wikimedia (slow: ~1.5s between requests, backs off on 429)
+```
+
+`scripts/build-catalog.js` downloads every recipe page of Spanish Wikibooks "Artes culinarias" (template `{{Artes culinarias/Datos de receta}}`), parses ingredients/steps/time/servings, normalizes ingredient names (`SYNONYMS`, plurals, longest known prefix), groups them (`GROUPS`), classifies each recipe into `meals` (desayuno/comida/cena — `classify()`; drops sauces, doughs, desserts, drinks) and finds a photo on Wikimedia Commons (own image → es.wikipedia pageimage → strict Commons search whose filename must start with the dish name; `BAD_IMAGES` blocklist). Output: `data/recipes.json` (committed, served and cached by the SW). When a recipe is misclassified or has a wrong photo, fix the rules/blocklist in the builder and rebuild — never hand-edit the JSON.
+
+**Licensing:** recipes are CC BY-SA 4.0 (Wikilibros) and photos carry their own Commons author/license. Every recipe detail and every share must show the attribution (source link + photo author/license) — guardrail test. Don't scrape commercial recipe sites (copyright); TheMealDB needs a paid key for production; Spoonacular/Edamam terms forbid caching; RecipeNLG is non-commercial.
+
+`assets/match.js` (UMD: `window.FridgeMatch` in the browser, `require()` in tests) is the single matching implementation: filter by meal, drop recipes with 0 matches or more than `MAX_MISSING` (4) missing, sort by fewest missing → most matched → has photo. `BASICS` (sal, agua, aceite, pimienta, azúcar, vinagre, harina) never count as missing. Tested in `tests/match.test.js`.
+
 ## Tests, CI and monitoring
 
-- `npm test` — `node:test`, no extra deps (`tests/`): endpoints with mocked OpenAI (retries, model fallback, validation), rate limit/env helpers, and `tests/guardrails.test.js`, which enforces the architecture rules below (withSentry everywhere, `rateLimit(req, res, …)` signature, no direct OpenAI calls outside `_openai.js`, ≤12 functions for Vercel Hobby, ordered timeouts, CSP origins, non-async `onAuthStateChange`, self-hosted Supabase SDK, `apiPost` for API calls, SW STATIC files exist). When you add a rule to this file, add a guardrail test for it.
-- `npm run smoke [url]` — cheap checks against a live deploy (no OpenAI calls): pages load, every endpoint returns 400 on invalid input (a 5xx/503 means broken infra), `/api/health` ok.
+- `npm test` — `node:test`, no extra deps (`tests/`): endpoints, rate limit/env helpers, `tests/match.test.js` (matching against the real catalog) and `tests/guardrails.test.js`, which enforces the architecture rules below (withSentry everywhere, `rateLimit(req, res, …)` signature, no AI endpoints/OpenAI anywhere, valid catalog with attribution, ≤12 functions for Vercel Hobby, CSP origins incl. Wikimedia, non-async `onAuthStateChange`, self-hosted Supabase SDK, app only calls client-error/stripe, SW STATIC files exist + `/data` network-first). When you add a rule to this file, add a guardrail test for it.
+- `npm run smoke [url]` — cheap checks against a live deploy : pages load, `/data/recipes.json` serves ≥300 recipes, every endpoint returns 400 on invalid input (a 5xx/503 means broken infra), `/api/health` ok.
 - `.github/workflows/ci.yml` — tests on every push/PR; smoke test after each Vercel production deploy (`deployment_status`) and daily.
-- `GET /api/health` (also served at `/api/keepalive` via rewrite) — checks env vars, Supabase, Upstash and that the configured OpenAI models exist; 200/503. It's the daily Vercel cron (keeps free-tier Supabase/Upstash alive) and the URL for the external uptime monitor.
+- `GET /api/health` (also served at `/api/keepalive` via rewrite) — checks env vars, Supabase and Upstash; 200/503. It's the daily Vercel cron (keeps free-tier Supabase/Upstash alive) and the URL for the external uptime monitor.
 - Browser errors (`window.onerror` + `unhandledrejection`) are sent to Sentry through `POST /api/client-error`, tagged `source:frontend`.
 
-`test/` (singular) only holds sample fridge images for manual testing of `/api/analyze`.
+`test/` (singular) holds old sample fridge images from the AI era; unused.
 
 ## Architecture
 
 ```
 index.html          Landing page (SEO, waitlist) — no pricing/Pro shown
-app.html            Main app (~5800 lines, single file, vanilla JS)
+app.html            Main app (~4600 lines, single file, vanilla JS)
 404.html, privacidad.html, terminos.html   Static pages (/privacidad, /terminos via rewrites)
 manifest.json, sw.js                       PWA manifest + service worker
-assets/             Served in production (icons, logo, og-image, supabase.min.js)
+assets/             Served in production (icons, logo, og-image, supabase.min.js, match.js)
+data/recipes.json   Recipe catalog (generated by scripts/build-catalog.js, served + SW-cached)
 api/
   _auth.js          isProUser(req)
   _env.js           trims env vars on load (a pasted trailing \n broke Upstash once) + list of required vars
   _ratelimit.js     rateLimit() — Upstash Redis sliding window; Redis down/slow >2s or unset on Vercel → per-instance in-memory limit + one Sentry event
-  _openai.js        openaiPost()/chatJSON() — ALL OpenAI calls go through here (per-attempt timeout, retries on 429/5xx/network, fallback model on 404, shared deadline)
   _sentry.js        withSentry(handler) — wraps all endpoints; flushes captured events before the response ends (serverless freezes after responding)
-  health.js         GET  /api/health — service/env/model checks; daily cron + uptime monitor target
+  health.js         GET  /api/health — service/env checks; daily cron + uptime monitor target
   client-error.js   POST /api/client-error — browser JS errors → Sentry (20/h per IP)
-  analyze.js        POST /api/analyze — GPT-4o Vision, detects ingredients
-  recipes.js        POST /api/recipes — GPT-4o, generates 3 recipes
-  chat.js           POST /api/chat — GPT-4o-mini, chef assistant
-  image.js          POST /api/image — gpt-image-1-mini (fallback gpt-image-1, dall-e-3), returns JPEG b64
   waitlist.js       POST /api/waitlist — email capture to Supabase
   stripe/           checkout, webhook, status, portal (dormant, see below)
+scripts/            deploy.js, smoke.js, build-catalog.js
 docs/               SERVICIOS.md (what each external service is + cost), guion-video-ads.md
 marketing/          Non-deployed marketing material (see Marketing)
 ```
 
-`vercel.json` sets `maxDuration` 60s for analyze/recipes/image, 30s for chat, 15s for the Stripe webhook. Timeouts must stay ordered: OpenAI deadline in the handler (52-55s) < `maxDuration` < client `API_TIMEOUTS` in `app.html` (65s) < loading-screen safety timeout (75s). If you change one, check the others.
+`vercel.json` sets `maxDuration` 15s for the Stripe webhook; the rest use the default.
 
-Models are overridable without code changes via `OPENAI_MODEL_VISION`, `OPENAI_MODEL_RECIPES`, `OPENAI_MODEL_CHAT`, `OPENAI_MODEL_IMAGE` (comma-separated, tried before the defaults in `MODELS` in `_openai.js`).
+**App flow (`app.html`):** setup (meal, preselected by hour) → ingredients picker (collapsible groups from `CATALOG.vocabulary`, search, "Mi nevera" persisted in `localStorage.fridgeshot_fridge` + `user_preferences.pantry_items`) → results (`generateRecipes()` — historical name, it only queries the catalog; pages of 20) → detail (missing ingredients highlighted, servings scaler, step mode, shopping list, share, credits). `toAppRecipe()` maps catalog entries to the legacy recipe shape the saved/shopping/share code expects; `enrichFromCatalog()` adds photo/source to recipes saved in the AI era.
 
 ## Key patterns
 
@@ -75,26 +85,18 @@ Models are overridable without code changes via `OPENAI_MODEL_VISION`, `OPENAI_M
 **Stripe / Pro (€3.99/mo) is dormant, not removed** — endpoints, env vars and the `user_subscriptions` table stay because it will be reactivated. The landing shows no pricing, so nothing user-facing (copy, marketing) may promise paid features until then.
 
 **Rate limits (per IP; no-op locally without `UPSTASH_REDIS_REST_URL`, in-memory fallback on Vercel):**
-- `/api/analyze` — 3 per 7 days for free users; Pro users (currently everyone, `isProUser()` is always true) get an anti-abuse cap of 20 per day
-- `/api/recipes` — 30 per day
-- `/api/chat` — 50 per day
-- `/api/image` — 5 per day
 - `/api/waitlist` — 5 per hour
 - `/api/client-error` — 20 per hour
 
 **Stripe webhook** (`api/stripe/webhook.js`) requires raw body — Vercel's body parser is disabled via `module.exports.config = { api: { bodyParser: false } }`. Do not change this.
 
-**"Mi cocina" (utensilios + despensa):** the user marks the kitchen tools they own (`KITCHEN_TOOLS` in `app.html`, `TOOLS` in `api/recipes.js` — same ids, guardrail test) and can star one on the ingredients screen to make it mandatory for that generation, like ingredients. `/api/recipes` takes `tools` (constraint: never use anything not owned; empty = no restriction) and `mustUseTools`, and returns `tools_used` per recipe (+ a derived `appliance` for the `saved_recipes` column). The old single `appliance` field is still accepted and treated as mandatory for cached clients. Tools persist in `localStorage.fridgeshot_tools` and `user_preferences.kitchen_tools`.
-
-**Spoonacular** is only called in `recipes.js` when Air Fryer or Thermomix is marked mandatory. Results are cached in Upstash Redis with 24h TTL.
-
 **CDN cache on HTML:** `vercel.json` pins `/`, `*.html`, `/manifest.json` to `s-maxage=60`, `/app` to `s-maxage=0` (no CDN cache — stale edge responses caused the app to serve outdated JS), and `sw.js` to `s-maxage=0`. Do not raise `/app` above 0.
 
 **`.vercelignore` keeps internal files off the public site.** With no framework, Vercel serves every file in the repo, so `CLAUDE.md`, `docs/`, `marketing/`, `tests/`, `scripts/`, etc. were publicly readable until it was added. Any new internal folder or file at the root must be added there (guardrail test enforces the current list).
 
-**Content-Security-Policy** is set in `vercel.json` for all routes. Any new external origin (script CDN, analytics, ad pixel like TikTok/Meta, image host, API) must be added to the matching CSP directive or the browser silently blocks it.
+**Content-Security-Policy** is set in `vercel.json` for all routes. Any new external origin (script CDN, analytics, ad pixel like TikTok/Meta, image host, API) must be added (recipe photos need `upload.wikimedia.org` and `thumb.wikimedia.org` in `img-src`) to the matching CSP directive or the browser silently blocks it.
 
-**Service worker** (`sw.js`, cache `fridgeshot-v12`): `/api/*` is network-only (returns a 503 JSON offline error), navigations are network-first, static files cache-first. Bump `CACHE` whenever a file in its `STATIC` list changes. The SW only handles same-origin requests — never route Supabase/Google/PostHog through it.
+**Service worker** (`sw.js`, cache `fridgeshot-v13`): `/api/*` is network-only (returns a 503 JSON offline error), navigations and `/data/*` (the catalog) are network-first with a cached copy for offline, static files cache-first. Bump `CACHE` whenever a file in its `STATIC` list changes. The SW only handles same-origin requests — never route Supabase/Google/PostHog through it.
 
 **Supabase auth callback must stay synchronous:** never make the `onAuthStateChange` callback `async` or `await` Supabase calls inside it — supabase-js runs it under its auth lock and any awaited `_supabase.from()`/`getSession()` deadlocks (login hangs, sync never ends). Defer work with `setTimeout(..., 0)` (see `onUserAvailable`). Auth uses `flowType: 'implicit'` on purpose (PKCE breaks when the OAuth return lands in a different browser context, e.g. iOS PWA → Safari). Google blocks OAuth inside in-app browsers (TikTok/Instagram) — `isInAppBrowser()` shows a hint instead.
 
@@ -122,7 +124,7 @@ To regenerate the PNGs from `assets/logo.svg`, install `sharp` temporarily (`npm
 
 ## Analytics (PostHog)
 
-Events tracked in `app.html` (via `capture(...)`): `app_opened`, `upload_screen_viewed`, `analyze_started`, `photo_analyzed`, `recipes_generated`, `recipe_detail_opened`, `recipe_saved`, `recipe_unsaved`, `recipe_shared`, `recipe_photo_generated`, `chat_opened`, `user_signed_in`, `pro_modal_opened`, `checkout_started`. Anonymous users are tracked by device ID; on Google sign-in, PostHog identifies the user so all past events attach to the account.
+PostHog only loads in `app.html`; the landing forwards its query string (UTM params from Reddit/ads links) to every `/app` link so attribution survives the click (guardrail test). Events tracked in `app.html` (via `capture(...)`): `app_opened`, `recipes_generated` (meal, ingredients_selected, results, ready_count), `recipe_detail_opened`, `recipe_saved`, `recipe_unsaved`, `recipe_shared`, `user_signed_in`, `pro_modal_opened`, `checkout_started`. The AI-era events (`photo_analyzed`, `analyze_started`, `chat_opened`, …) no longer fire. Anonymous users are tracked by device ID; on Google sign-in, PostHog identifies the user so all past events attach to the account.
 
 ## Supabase tables
 
@@ -130,7 +132,7 @@ Events tracked in `app.html` (via `capture(...)`): `app_opened`, `upload_screen_
 |---|---|
 | `user_subscriptions` | Stripe subscription status per user (`active`, `trialing`, `cancelled`) |
 | `saved_recipes` | Recipes favourited by users |
-| `user_preferences` | Stored filter preferences (time, servings, diet, pantry, `kitchen_tools`; `appliance` is legacy, only read to migrate) |
+| `user_preferences` | `pantry_items` = the user's "Mi nevera" selection; other columns (time, servings, diet, `kitchen_tools`, `appliance`) are AI-era legacy, written with neutral values |
 | `waitlist` | Email capture (upsert by email, rate-limited 5/h) |
 
 ## Environment variables
@@ -138,7 +140,6 @@ Events tracked in `app.html` (via `capture(...)`): `app_opened`, `upload_screen_
 All must be set in Vercel dashboard (Settings → Environment Variables):
 
 ```
-OPENAI_API_KEY
 SUPABASE_URL
 SUPABASE_ANON_KEY
 SUPABASE_SERVICE_ROLE_KEY
@@ -147,7 +148,6 @@ UPSTASH_REDIS_REST_TOKEN
 STRIPE_SECRET_KEY
 STRIPE_WEBHOOK_SECRET
 STRIPE_PRICE_ID         # price ID of the Pro €3.99 subscription
-SPOONACULAR_API_KEY
 SENTRY_DSN
 ```
 
@@ -156,11 +156,10 @@ SENTRY_DSN
 | Service | What it does | Dashboard |
 |---|---|---|
 | Vercel | Hosting + serverless | vercel.com → fridgeshot |
-| OpenAI | Vision + recipes (GPT-4o) + chat (GPT-4o-mini) | platform.openai.com |
 | Supabase | Auth (Google OAuth) + DB | supabase.com → amniuriaesnvgagfjhre |
 | Stripe | Pro subscriptions (€3.99/mo, dormant) | dashboard.stripe.com |
-| Upstash Redis | Rate limiting + Spoonacular cache | upstash.com |
-| Spoonacular | Airfryer/Thermomix recipes | spoonacular.com |
+| Upstash Redis | Rate limiting (waitlist, client-error) | upstash.com |
+| Wikilibros / Wikimedia Commons | Recipe texts (CC BY-SA) + photos, downloaded at build time; photos hotlinked from upload/thumb.wikimedia.org | es.wikibooks.org |
 | PostHog | Analytics (EU host) | posthog.com (project key: phc_yoR4Z9wD2moKZKKvdYsan9dmuyut74crAVxyeAidonKF) |
 | Sentry | Error tracking (active) | sentry.io |
 

@@ -27,26 +27,8 @@ test('rateLimit() siempre se llama con (req, res, ...) — el bug que rompió /a
   }
 });
 
-test('ningún endpoint llama a OpenAI directamente (todo pasa por _openai.js)', () => {
-  for (const f of endpoints) assert.doesNotMatch(read(f), /api\.openai\.com\/v1\/(chat|images)/, f);
-});
-
 test('no se supera el límite de 12 funciones del plan Hobby de Vercel', () => {
   assert.ok(endpoints.length <= 12, `${endpoints.length} funciones: ${endpoints.join(', ')}`);
-});
-
-test('timeouts ordenados: deadline del handler < maxDuration < timeout del cliente', () => {
-  const clientTimeouts = Object.fromEntries([...appHtml.match(/const API_TIMEOUTS = \{([^}]*)\}/)[1]
-    .matchAll(/(\w+):\s*(\d+)/g)].map(m => [m[1], Number(m[2])]));
-  for (const name of ['analyze', 'recipes', 'image', 'chat']) {
-    const maxDuration = (vercel.functions[`api/${name}.js`]?.maxDuration || 10) * 1000;
-    const deadlines = [...read(`api/${name}.js`).matchAll(/(?:deadlineMs:|55_000|deadlineMs =)\s*([\d_]+)?/g)]
-      .map(m => Number((m[1] || '55000').replace(/_/g, ''))).filter(Boolean);
-    for (const d of deadlines) assert.ok(d < maxDuration, `${name}: deadline ${d} >= maxDuration ${maxDuration}`);
-    assert.ok(clientTimeouts[name] > maxDuration, `${name}: cliente ${clientTimeouts[name]} <= maxDuration ${maxDuration}`);
-  }
-  const safety = Number(appHtml.match(/\}, (\d+)\); \/\/ red de seguridad/)[1]);
-  assert.ok(safety > Math.max(...Object.values(clientTimeouts)), 'timeout de la pantalla de carga demasiado corto');
 });
 
 test('el cron de keepalive apunta a un endpoint que existe y es diario', () => {
@@ -91,7 +73,7 @@ test('app.html: el callback de onAuthStateChange no es async (deadlock de supaba
   for (const m of calls) assert.ok(!m[1], 'onAuthStateChange(async ...) bloquea el login');
 });
 
-test('app.html: las llamadas a /api usan apiPost (timeouts + reintentos), no fetch directo', () => {
+test('app.html: solo llama a /api/client-error y /api/stripe/* (las recetas salen del catálogo estático)', () => {
   const direct = [...appHtml.matchAll(/fetch\('\/api\/(\w[\w-]*)/g)].map(m => m[1]);
   assert.deepEqual(direct.filter(n => !['client-error'].includes(n) && !n.startsWith('stripe')), []);
 });
@@ -105,6 +87,8 @@ test('sw.js: solo intercepta el propio origen y la caché tiene versión', () =>
     if (p === '/app') continue;
     assert.ok(fs.existsSync(path.join(ROOT, p)), `sw.js STATIC incluye ${p}, que no existe (la instalación del SW fallaría)`);
   }
+  assert.ok(STATIC.includes('/assets/match.js'), 'match.js debe estar precacheado (la app no busca sin él)');
+  assert.match(sw, /pathname\.startsWith\('\/data\/'\)/, '/data/* debe ir por red con copia en caché (catálogo offline y actualizable)');
 });
 
 test('los iconos versionados que usan manifest/HTML existen', () => {
@@ -117,7 +101,7 @@ test('.vercelignore excluye los archivos internos (sin él, Vercel los sirve pú
   for (const p of ['CLAUDE.md', 'docs/', 'marketing/', 'tests/', 'test/', 'scripts/', '.github/', '.githooks/']) {
     assert.ok(ignored.includes(p), `.vercelignore debe incluir ${p}`);
   }
-  for (const p of ['api/', 'assets/', 'app.html', 'index.html', 'sw.js', 'manifest.json']) {
+  for (const p of ['api/', 'assets/', 'data/', 'app.html', 'index.html', 'sw.js', 'manifest.json']) {
     assert.ok(!ignored.includes(p), `.vercelignore no debe excluir ${p} (se sirve en producción)`);
   }
 });
@@ -128,8 +112,48 @@ test('index.html no promete límites ni planes de pago (Pro está dormido)', () 
   assert.doesNotMatch(landing, /3[.,]99|\bPro\b/, 'la landing no debe mencionar el plan Pro');
 });
 
-test('Mi cocina: los utensilios del frontend y del backend coinciden', () => {
-  const front = [...appHtml.match(/const KITCHEN_TOOLS = \[([\s\S]*?)\];/)[1].matchAll(/id: '(\w+)'/g)].map(m => m[1]);
-  const back = [...read('api/recipes.js').match(/const TOOLS = \{([\s\S]*?)\};/)[1].matchAll(/^\s*(\w+):/gm)].map(m => m[1]);
-  assert.deepEqual(front.sort(), back.sort());
+test('la landing reenvía los UTM a /app (PostHog solo vive en app.html)', () => {
+  assert.match(read('index.html'), /a\[href="\/app"\][\s\S]{0,120}location\.search/);
+});
+
+test('sin IA: no quedan endpoints, variables ni llamadas a OpenAI', () => {
+  for (const f of apiFiles()) assert.doesNotMatch(read(f), /openai/i, f);
+  for (const n of ['analyze', 'recipes', 'chat', 'image']) {
+    assert.ok(!fs.existsSync(path.join(ROOT, 'api', n + '.js')), `api/${n}.js no debería existir`);
+    assert.doesNotMatch(appHtml, new RegExp(`/api/${n}\\b`), `app.html aún llama a /api/${n}`);
+  }
+});
+
+test('catálogo: data/recipes.json es válido y completo', () => {
+  const cat = JSON.parse(read('data/recipes.json'));
+  const MEALS = ['desayuno', 'comida', 'cena'];
+  assert.ok(cat.recipes.length >= 500, `solo ${cat.recipes.length} recetas`);
+  assert.match(cat.license.recipes, /CC BY-SA/);
+  const ids = new Set();
+  const used = new Set();
+  for (const r of cat.recipes) {
+    assert.ok(r.id && !ids.has(r.id), `id repetido o vacío: ${r.id}`);
+    ids.add(r.id);
+    assert.ok(r.name && r.source, r.id);
+    assert.ok(r.meals.length && r.meals.every(m => MEALS.includes(m)), `${r.id}: meals ${r.meals}`);
+    assert.ok(r.ingredients.length >= 2 && r.lines.length >= 2 && r.steps.length >= 1, r.id);
+    r.ingredients.forEach(i => used.add(i));
+    if (r.image) {
+      assert.match(r.image.url, /^https:\/\/(upload|thumb)\.wikimedia\.org\//, `${r.id}: foto fuera de Wikimedia (CSP)`);
+      assert.ok(r.image.author && r.image.license && r.image.page, `${r.id}: foto sin atribución`);
+    }
+  }
+  for (const m of MEALS) assert.ok(cat.recipes.filter(r => r.meals.includes(m)).length >= 50, `pocas recetas de ${m}`);
+  for (const v of cat.vocabulary) assert.ok(used.has(v.name), `vocabulario sin recetas: ${v.name}`);
+});
+
+test('catálogo: la app lo carga, la CSP deja ver las fotos y se muestra la atribución', () => {
+  assert.match(appHtml, /fetch\('\/data\/recipes\.json'\)/);
+  assert.match(appHtml, /CC BY-SA 4\.0/);
+  assert.match(appHtml, /Wikimedia Commons/);
+  const csp = vercel.headers[0].headers.find(h => h.key === 'Content-Security-Policy').value;
+  const img = csp.split(';').map(x => x.trim()).find(x => x.startsWith('img-src '));
+  for (const host of ['https://upload.wikimedia.org', 'https://thumb.wikimedia.org']) {
+    assert.ok(img.includes(host), `img-src sin ${host}: las fotos no cargarían`);
+  }
 });

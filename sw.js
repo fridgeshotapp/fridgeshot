@@ -1,5 +1,5 @@
-const CACHE = 'fridgeshot-v12';
-const STATIC = ['/app', '/assets/logo.svg', '/assets/favicon.svg', '/manifest.json', '/assets/icon-180-v2.png', '/assets/icon-192-v2.png', '/assets/icon-512-v2.png', '/assets/supabase.min.js'];
+const CACHE = 'fridgeshot-v13';
+const STATIC = ['/app', '/assets/logo.svg', '/assets/favicon.svg', '/manifest.json', '/assets/icon-180-v2.png', '/assets/icon-192-v2.png', '/assets/icon-512-v2.png', '/assets/supabase.min.js', '/assets/match.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(STATIC)));
@@ -34,6 +34,18 @@ self.addEventListener('fetch', e => {
   }
 
   if (e.request.method !== 'GET') return;
+
+  // Catálogo de recetas: red primero (se actualiza con cada deploy) y copia en caché para
+  // que la app funcione sin conexión una vez descargado.
+  if (url.pathname.startsWith('/data/')) {
+    e.respondWith(
+      fetch(e.request).then(res => {
+        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
+        return res;
+      }).catch(() => caches.match(e.request))
+    );
+    return;
+  }
 
   // HTML: siempre red primero para evitar servir versiones viejas.
   // ignoreSearch: el retorno de OAuth puede traer ?code=/?error= en la URL.

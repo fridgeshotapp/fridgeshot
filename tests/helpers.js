@@ -4,11 +4,9 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 
 // Entorno controlado: sin Redis (rate limit desactivado fuera de Vercel), sin Sentry.
-process.env.OPENAI_API_KEY = 'sk-test';
 delete process.env.UPSTASH_REDIS_REST_URL;
 delete process.env.SENTRY_DSN;
 delete process.env.VERCEL;
-for (const k of Object.keys(process.env)) if (k.startsWith('OPENAI_MODEL_')) delete process.env[k];
 
 const J = (status, body, headers = {}) => ({
   ok: status >= 200 && status < 300,
@@ -16,7 +14,6 @@ const J = (status, body, headers = {}) => ({
   json: async () => body,
   headers: { get: k => headers[k.toLowerCase()] ?? null },
 });
-const chatOk = content => J(200, { choices: [{ message: { content } }] });
 
 // Cola de respuestas para fetch: cada llamada consume la siguiente (Error = fallo de red)
 const mock = { queue: [], calls: [] };
@@ -48,7 +45,4 @@ async function call(file, body, { method = 'POST', headers = {} } = {}) {
   return res;
 }
 
-// Imagen PNG mínima válida en base64 (cabecera PNG + relleno)
-const PNG_B64 = 'iVBORw0KGgo' + 'A'.repeat(200);
-
-module.exports = { ROOT, J, chatOk, mock, queue, call, mockRes, PNG_B64 };
+module.exports = { ROOT, J, mock, queue, call, mockRes };

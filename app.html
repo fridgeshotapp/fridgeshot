@@ -19,12 +19,12 @@
   <meta name="apple-mobile-web-app-title" content="FridgeShot">
 
   <!-- SEO & Social -->
-  <meta name="description" content="Haz una foto a tu nevera y FridgeShot te sugiere 3 recetas con lo que tienes.">
+  <meta name="description" content="Marca lo que tienes en la nevera y FridgeShot te enseña cientos de recetas que puedes hacer, con foto y paso a paso.">
   <meta name="theme-color" content="#0F1117">
 
   <!-- Open Graph (pestaña + redes sociales) -->
   <meta property="og:title" content="FridgeShot — Recetas con lo que tienes">
-  <meta property="og:description" content="Haz una foto a tu nevera y recibe 3 recetas al instante con IA.">
+  <meta property="og:description" content="Marca lo que tienes en la nevera y descubre todas las recetas que puedes hacer.">
   <meta property="og:image" content="/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -34,7 +34,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="FridgeShot">
-  <meta name="twitter:description" content="Foto de tu nevera → 3 recetas al instante con IA.">
+  <meta name="twitter:description" content="Lo que tienes en la nevera → cientos de recetas al instante.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="/assets/og-image.png">
 
@@ -2693,8 +2693,47 @@
     /* ── Photo thumbnails ─────────────────────────────────── */
     .photo-thumb { background: var(--border); }
 
+
+    /* ═══════════════════════════════════════════════════════
+       RECETARIO SIN IA — selector de ingredientes y tarjetas con foto
+    ═══════════════════════════════════════════════════════ */
+    .ing-search { width: 100%; box-sizing: border-box; padding: 12px 14px; margin: 4px 0 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text); font: inherit; font-size: 16px; }
+    .ing-search::placeholder { color: var(--text-muted); }
+    .ing-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    #ingSearchResults:not(:empty) { margin-bottom: 14px; }
+    .ing-chip { border: 1px solid var(--border); background: var(--card-bg); color: var(--text); border-radius: 999px; padding: 8px 13px; font: inherit; font-size: 14px; line-height: 1.15; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .ing-chip.on { background: var(--green-pale); border-color: var(--green); color: var(--green); font-weight: 600; }
+    .ing-clear { border: none; background: none; color: var(--text-muted); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; padding: 8px 4px; }
+    .ing-empty, .ing-loading { color: var(--text-muted); font-size: 14px; margin: 2px 0; }
+    .ing-selected-box { background: rgba(255,255,255,0.03); border: 1px dashed var(--border); border-radius: 14px; padding: 12px; margin-bottom: 8px; }
+    .ing-group { border: 1px solid var(--border); border-radius: 14px; margin-bottom: 10px; background: var(--card-bg); overflow: hidden; }
+    .ing-group-head { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 14px; background: none; border: none; color: var(--text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .ing-group-meta { color: var(--text-muted); font-weight: 400; font-size: 13px; }
+    .ing-group-meta b { color: var(--green); }
+    .ing-group .ing-chips { padding: 0 14px 14px; }
+    .ing-cta { position: sticky; bottom: 0; padding: 14px 0 calc(6px + env(safe-area-inset-bottom)); background: linear-gradient(rgba(15,17,23,0), #0F1117 35%); }
+    .ing-ready { text-align: center; color: var(--text-muted); font-size: 13px; margin: 0 0 8px; min-height: 16px; }
+    .recipe-card.catalog-card { display: flex; flex-direction: row; gap: 12px; align-items: center; cursor: pointer; padding: 10px; }
+    .recipe-thumb { width: 84px; height: 84px; border-radius: 12px; object-fit: cover; flex-shrink: 0; background: #232736; }
+    .recipe-thumb-ph { display: flex; align-items: center; justify-content: center; font-size: 34px; }
+    .rc-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .catalog-card .recipe-name { font-size: 16px; line-height: 1.25; margin: 0; }
+    .rc-meta { display: flex; gap: 6px; flex-wrap: wrap; }
+    .rc-meta:empty { display: none; }
+    .rc-ok { color: var(--green); font-size: 13px; font-weight: 600; }
+    .rc-missing { color: var(--orange-light); font-size: 13px; }
+    .rc-key { color: var(--text-muted); font-size: 13px; }
+    .catalog-card .save-btn { align-self: flex-start; flex-shrink: 0; }
+    .detail-hero { width: 100%; height: 230px; object-fit: cover; border-radius: 16px; display: block; margin-bottom: 12px; }
+    .missing-banner { background: rgba(249,115,22,0.12); border: 1px solid rgba(249,115,22,0.35); color: var(--orange-light); border-radius: 12px; padding: 10px 12px; font-size: 14px; margin-bottom: 12px; }
+    .missing-banner.ok { background: var(--green-pale); border-color: rgba(0,200,150,0.4); color: var(--green); }
+    .ingredient-list li.ing-missing { color: var(--orange-light); }
+    .ingredient-list li.ing-missing::after { content: ' · te falta'; font-size: 12px; opacity: .8; }
+    .recipe-credits { color: var(--text-muted); font-size: 11.5px; line-height: 1.5; margin: 16px 2px 8px; }
+    .recipe-credits a { color: var(--text-muted); text-decoration: underline; }
   </style>
   <script src="/assets/supabase.min.js"></script>
+  <script src="/assets/match.js"></script>
   <script>
     !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+" (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
     posthog.init('phc_yoR4Z9wD2moKZKKvdYsan9dmuyut74crAVxyeAidonKF', {
@@ -2772,7 +2811,7 @@
       <div class="ob-slide active" id="ob-1">
         <div class="ob-icon">🧊</div>
         <div class="ob-title">¿Sin ideas para comer?</div>
-        <p class="ob-text">Abre la nevera, haz una foto, y te decimos qué puedes cocinar con lo que tienes.</p>
+        <p class="ob-text">Dinos qué tienes en la nevera y te enseñamos todas las recetas que puedes hacer con ello.</p>
       </div>
 
       <!-- Slide 2 -->
@@ -2780,24 +2819,24 @@
         <div class="ob-title" style="margin-bottom:24px">Así de fácil</div>
         <div class="ob-steps">
           <div class="ob-step">
-            <div class="ob-step-icon">📸</div>
+            <div class="ob-step-icon">🥕</div>
             <div class="ob-step-text">
-              <strong>Haz una foto</strong>
-              <span>A tu nevera o a los ingredientes que tienes</span>
+              <strong>Marca lo que tienes</strong>
+              <span>Toca los ingredientes de tu nevera y tu despensa</span>
             </div>
           </div>
           <div class="ob-step">
-            <div class="ob-step-icon">🤖</div>
+            <div class="ob-step-icon">🌅</div>
             <div class="ob-step-text">
-              <strong>La IA lo analiza</strong>
-              <span>Detecta los ingredientes en segundos</span>
+              <strong>Elige la comida</strong>
+              <span>Desayuno, comida o cena</span>
             </div>
           </div>
           <div class="ob-step">
             <div class="ob-step-icon">🍽️</div>
             <div class="ob-step-text">
-              <strong>3 recetas al instante</strong>
-              <span>Con lo que tienes, sin ir al super</span>
+              <strong>Cientos de recetas al instante</strong>
+              <span>Con foto, paso a paso y lo que te falta</span>
             </div>
           </div>
         </div>
@@ -2809,8 +2848,8 @@
           <img src="/assets/logo.svg" alt="FridgeShot">
         </div>
         <div class="ob-logo-name">Fridge<span>Shot</span></div>
-        <p class="ob-tagline">Tu chef de nevera con IA</p>
-        <p class="ob-text" style="margin-top:12px">Gratis, sin registro. Solo tú, tu nevera y tus recetas.</p>
+        <p class="ob-tagline">Tu recetario de nevera</p>
+        <p class="ob-text" style="margin-top:12px">Gratis, sin registro y funciona sin conexión.</p>
       </div>
 
     </div>
@@ -2838,37 +2877,8 @@
       <button class="auth-btn" id="authBtn" onclick="openAuthModal()">Entrar</button>
     </div>
 
-    <h2>Bienvenido</h2>
-    <p class="subtitle">Saca una foto a tu nevera y te digo qué puedes cocinar ahora mismo.</p>
-
-    <!-- Despensa card -->
-    <div class="pantry-card-setup" onclick="showPantryScreen('setup')" id="pantrySetupCard">
-      <div class="pantry-card-setup-top">
-        <span class="pantry-card-setup-icon">🏠</span>
-        <div class="pantry-card-setup-info">
-          <div class="pantry-card-setup-title">Mi cocina <span class="pantry-count-badge" id="pantryBadge" style="display:none">0</span></div>
-          <div class="pantry-card-setup-sub" id="pantrySetupSub">Tus utensilios y básicos de despensa</div>
-        </div>
-        <span class="pantry-card-setup-arrow">›</span>
-      </div>
-      <div class="pantry-card-preview" id="pantrySetupPreview">
-        <span class="pantry-card-empty">Toca para añadir tus utensilios, especias y más...</span>
-      </div>
-    </div>
-
-    <label class="field-label">Tiempo disponible</label>
-    <div class="time-options">
-      <button class="time-btn" data-time="20">⚡ 20 min</button>
-      <button class="time-btn selected" data-time="30">🍳 30 min</button>
-      <button class="time-btn" data-time="45">👨‍🍳 45 min</button>
-    </div>
-
-    <label class="field-label">Raciones</label>
-    <div class="time-options">
-      <button class="time-btn serving-btn" data-servings="1">👤 1</button>
-      <button class="time-btn serving-btn selected" data-servings="2">👥 2</button>
-      <button class="time-btn serving-btn" data-servings="4">👨‍👩‍👧‍👦 4</button>
-    </div>
+    <h2>¿Qué cocinamos hoy?</h2>
+    <p class="subtitle">Marca lo que tienes en la nevera y te enseñamos todas las recetas que puedes hacer, con foto y paso a paso.</p>
 
     <label class="field-label">Tipo de comida</label>
     <div class="diet-grid meal-grid">
@@ -2885,147 +2895,45 @@
         <span class="diet-label">Cena</span>
       </label>
     </div>
+    <p class="kitchen-hint" style="margin-top:10px">Si no eliges ninguna, verás recetas de todo tipo.</p>
 
     <div class="quick-actions">
-      <button class="quick-action-btn" onclick="showHistoryScreen()">
-        <span class="quick-action-icon">🕐</span>Historial
-      </button>
       <button class="quick-action-btn" onclick="showSavedScreen()">
         <span class="quick-action-icon">❤️</span>Guardadas
       </button>
     </div>
 
     <div class="spacer"></div>
-    <button class="btn-primary mt-24" id="setupNextBtn">Continuar →</button>
+    <button class="btn-primary mt-24" id="setupNextBtn">Elegir ingredientes →</button>
   </div>
 
   <!-- ══════════════════════════════════════════════════════
-       SCREEN 2: UPLOAD
-  ═══════════════════════════════════════════════════════ -->
-  <div class="screen" id="screen-upload">
-    <div class="header">
-      <button class="back-btn" onclick="showScreen('setup')">←</button>
-      <div class="logo"><img src="/assets/logo.svg" alt="FridgeShot" style="width:28px;height:28px;vertical-align:middle;margin-right:6px;border-radius:7px;">Fridge<span>Shot</span></div>
-      <button class="settings-btn" onclick="showScreen('setup')" title="Configuración">⚙️</button>
-    </div>
-
-    <h2>Escanea tu nevera</h2>
-    <p class="subtitle">Añade hasta 5 fotos: nevera, despensa, especias… Cuantos más ingredientes visibles, mejor.</p>
-
-    <div id="photoGrid" style="display:none">
-      <p class="photo-grid-label">Fotos añadidas (<span id="photoCount">0</span>/5)</p>
-      <div id="photoThumbnails" class="photo-thumbnails"></div>
-    </div>
-
-    <div class="upload-zone" id="uploadZone" onclick="triggerFilePicker()">
-      <div class="upload-icon">📸</div>
-      <div class="upload-title" id="uploadZoneTitle">Toca para subir foto</div>
-      <div class="upload-sub">JPG, PNG, HEIC — máx. 10 MB por foto</div>
-      <input type="file" id="fileInputGallery" accept="image/*" multiple style="display:none">
-      <input type="file" id="fileInputCamera" accept="image/*" capture="environment" style="display:none">
-    </div>
-
-    <div class="divider">o</div>
-
-    <button class="btn-secondary" onclick="triggerCamera()">
-      📷 Usar cámara
-    </button>
-
-    <div id="uploadError" class="error-banner"></div>
-
-    <button class="btn-secondary" style="margin-top:4px;opacity:0.75" onclick="goManual()">
-      ✏️ Añadir ingredientes a mano
-    </button>
-
-    <div class="upload-tips">
-      <div class="upload-tips-title">💡 ¿Qué fotografiar?</div>
-      <div class="upload-tips-grid">
-        <div class="upload-tip-item"><span>🧊</span><span>Nevera abierta</span></div>
-        <div class="upload-tip-item"><span>🗄️</span><span>Despensa</span></div>
-        <div class="upload-tip-item"><span>🥦</span><span>Ingredientes sueltos</span></div>
-      </div>
-    </div>
-
-    <div id="uploadHistorySection" style="display:none">
-      <div class="upload-history-title">🕐 Tus últimos análisis</div>
-      <div id="uploadHistoryList"></div>
-    </div>
-
-    <div class="spacer"></div>
-    <button class="btn-primary mt-24" id="analyzeBtn" disabled>Analizar <span id="analyzeBtnCount"></span> 🔍</button>
-  </div>
-
-  <!-- ══════════════════════════════════════════════════════
-       SCREEN 3: LOADING
-  ═══════════════════════════════════════════════════════ -->
-  <div class="screen" id="screen-loading">
-    <div class="loading-inner">
-      <div class="loading-emoji" id="loadingEmoji">🔍</div>
-      <div class="loading-title" id="loadingTitle">Analizando tu nevera...</div>
-      <div class="loading-msg" id="loadingMsg"></div>
-      <div class="loading-bar-wrap"><div class="loading-bar"></div></div>
-      <div class="loading-steps" id="loadingSteps" role="status" aria-live="polite" aria-label="Progreso del análisis"></div>
-    </div>
-  </div>
-
-  <!-- ══════════════════════════════════════════════════════
-       SCREEN 4: INGREDIENTS
+       SCREEN 2: INGREDIENTS (selector, sin fotos ni IA)
   ═══════════════════════════════════════════════════════ -->
   <div class="screen" id="screen-ingredients">
     <div class="header">
-      <button class="back-btn" onclick="showScreen('upload')">←</button>
+      <button class="back-btn" onclick="showScreen('setup')">←</button>
       <div>
-        <div class="logo" style="font-size:20px">Ingredientes detectados</div>
+        <div class="logo" style="font-size:20px">¿Qué tienes en casa?</div>
       </div>
     </div>
 
-    <div class="star-hint" id="starHint" style="display:none">
-      <span class="star-hint-icon">★</span>
-      <span class="star-hint-text">Toca la estrella de un ingrediente o utensilio para que sea <strong>obligatorio</strong> en las recetas generadas</span>
-      <button class="star-hint-close" onclick="dismissStarHint()">✕</button>
-    </div>
+    <input type="search" id="ingSearch" class="ing-search" placeholder="🔍 Buscar ingrediente (pollo, arroz, huevo…)" autocomplete="off" enterkeyhint="done">
+    <div id="ingSearchResults" class="ing-chips"></div>
 
-    <div class="ing-list" id="ingList">
-      <!-- filas .ing-row generadas por renderIngredients() -->
-      <div class="ing-add-row">
-        <input type="text" id="newIngredient" placeholder="Añadir ingrediente..." list="ingAutocomplete" onkeydown="if(event.key==='Enter')addIngredient()">
-        <datalist id="ingAutocomplete">
-          <option value="Pollo"><option value="Pechuga de pollo"><option value="Muslos de pollo">
-          <option value="Carne picada"><option value="Ternera"><option value="Cerdo"><option value="Lomo de cerdo">
-          <option value="Salmón"><option value="Atún"><option value="Merluza"><option value="Bacalao"><option value="Gambas">
-          <option value="Huevos"><option value="Leche"><option value="Nata"><option value="Mantequilla">
-          <option value="Queso"><option value="Queso rallado"><option value="Mozzarella"><option value="Queso fresco">
-          <option value="Yogur"><option value="Crème fraîche">
-          <option value="Tomate"><option value="Tomates cherry"><option value="Tomate frito"><option value="Tomate triturado">
-          <option value="Cebolla"><option value="Cebolla morada"><option value="Ajo"><option value="Puerro">
-          <option value="Pimiento rojo"><option value="Pimiento verde"><option value="Zanahoria"><option value="Calabacín">
-          <option value="Berenjena"><option value="Brócoli"><option value="Coliflor"><option value="Espinacas">
-          <option value="Lechuga"><option value="Pepino"><option value="Champiñones"><option value="Setas">
-          <option value="Patata"><option value="Boniato"><option value="Maíz"><option value="Guisantes">
-          <option value="Garbanzos"><option value="Lentejas"><option value="Alubias">
-          <option value="Arroz"><option value="Pasta"><option value="Macarrones"><option value="Espaguetis"><option value="Pan">
-          <option value="Limón"><option value="Naranja"><option value="Manzana"><option value="Plátano"><option value="Aguacate">
-          <option value="Aceite de oliva"><option value="Sal"><option value="Pimienta"><option value="Pimentón">
-          <option value="Comino"><option value="Orégano"><option value="Tomillo"><option value="Curry">
-        </datalist>
-        <button onclick="addIngredient()">+</button>
-      </div>
+    <div class="ing-selected-box">
+      <p class="photo-gallery-label" style="margin:0 0 8px">🧺 Tienes (<span id="ingSelectedCount">0</span>)</p>
+      <div id="ingSelected" class="ing-chips"></div>
     </div>
+    <p class="kitchen-hint">Sal, aceite, pimienta, azúcar, vinagre y harina se dan por supuestos.</p>
 
-    <div id="pantryIngredientSection" style="display:none">
-      <p class="photo-gallery-label" style="margin-top:4px">🧂 Siempre disponible</p>
-      <div class="ing-list" id="pantryIngList"></div>
-    </div>
-    <div id="toolsIngredientSection">
-      <p class="photo-gallery-label" style="margin-top:4px">🍳 Tus utensilios</p>
-      <div class="ing-list" id="toolsIngList"></div>
-    </div>
+    <div id="ingGroups"></div>
 
-    <div id="ingredientsError" class="error-banner"></div>
     <div class="spacer"></div>
-    <button class="btn-primary" id="generateBtn" onclick="generateRecipes()">
-      Generar recetas 🍽️
-    </button>
+    <div class="ing-cta">
+      <p class="ing-ready" id="ingReadyHint"></p>
+      <button class="btn-primary" id="generateBtn" onclick="generateRecipes()">Ver recetas 🍽️</button>
+    </div>
   </div>
 
   <!-- ══════════════════════════════════════════════════════
@@ -3037,55 +2945,15 @@
       <div>
         <div class="logo" style="font-size:20px">Tus recetas 🍽️</div>
       </div>
-      <button class="settings-btn" onclick="startOver()" title="Nueva foto">🔄</button>
+      <button class="settings-btn" onclick="showScreen('setup')" title="Cambiar tipo de comida">⚙️</button>
     </div>
 
     <p class="subtitle" id="recipesSubtitle"></p>
 
     <div id="recipeCards" class="recipe-cards"></div>
 
-    <button class="btn-secondary" onclick="startOver()">Nueva foto 📸</button>
-  </div>
-
-  <!-- ══════════════════════════════════════════════════════
-       SCREEN: PANTRY
-  ═══════════════════════════════════════════════════════ -->
-  <div class="screen" id="screen-pantry">
-    <div class="header">
-      <button class="back-btn" onclick="closeKitchenScreen()">←</button>
-      <div class="logo" style="font-size:20px">Mi cocina</div>
-    </div>
-    <!-- Utensilios -->
-    <p class="pantry-section-title">🍳 Utensilios</p>
-    <p class="kitchen-hint">Marca lo que tienes. Las recetas solo usarán estos aparatos.</p>
-    <div class="appliance-grid" id="kitchenToolsGrid"></div>
-    <p class="pantry-section-title" style="margin-top:24px">🧺 Despensa</p>
-
-    <!-- Hero banner -->
-    <div class="pantry-hero">
-      <div class="pantry-hero-icon">🧺</div>
-      <div class="pantry-hero-text">
-        <div class="pantry-hero-title">Tu despensa</div>
-        <div class="pantry-hero-sub">Especias, aceites y básicos que siempre tienes en casa</div>
-      </div>
-      <div class="pantry-hero-count">
-        <span class="count-num" id="pantryCount">0</span>
-        <span class="count-label">items</span>
-      </div>
-    </div>
-
-    <!-- Add bar -->
-    <div class="pantry-add-bar">
-      <input type="text" id="newPantryItem" placeholder="Añadir a la despensa...">
-      <button onclick="addPantryItem()">Añadir</button>
-    </div>
-
-    <!-- Items grid -->
-    <div id="pantryItemsContainer"></div>
-
-    <!-- Suggestions -->
-    <p class="pantry-section-title">Sugerencias rápidas</p>
-    <div class="suggestions-row" id="pantrySuggestions"></div>
+    <button class="btn-secondary" id="moreRecipesBtn" onclick="renderMoreRecipes()" style="display:none">Ver más recetas</button>
+    <button class="btn-secondary" onclick="showScreen('ingredients')">✏️ Cambiar ingredientes</button>
   </div>
 
   <!-- ══════════════════════════════════════════════════════
@@ -3112,21 +2980,6 @@
   </div>
 
   <!-- ══════════════════════════════════════════════════════
-       SCREEN: HISTORY
-  ═══════════════════════════════════════════════════════ -->
-  <div class="screen" id="screen-history">
-    <div class="header">
-      <button class="back-btn" onclick="showScreen('setup')">←</button>
-      <div class="logo" style="font-size:20px">🕐 Historial</div>
-    </div>
-    <div id="historyList" class="history-list"></div>
-    <div id="historyEmpty" class="empty-state" style="display:none">
-      <div class="empty-state-icon">📂</div>
-      <p>Aún no hay sesiones guardadas.<br>Analiza tu primera nevera para empezar.</p>
-    </div>
-  </div>
-
-  <!-- ══════════════════════════════════════════════════════
        SCREEN 6: RECIPE DETAIL
   ═══════════════════════════════════════════════════════ -->
   <div class="screen" id="screen-detail">
@@ -3138,31 +2991,7 @@
     </div>
 
     <div id="recipePhotoSection"></div>
-    <input type="file" id="recipePhotoInput" accept="image/*" style="display:none" onchange="handleRecipePhotoFile(this.files[0]);this.value=''">
     <div id="detailContent"></div>
-    <button class="chat-trigger-btn" onclick="proGate('chat', openChat)">💬 Pregunta al chef</button>
-  </div>
-
-  <!-- Chat drawer -->
-  <div class="chat-overlay" id="chatOverlay" onclick="if(event.target===this)closeChat()">
-    <div class="chat-drawer">
-      <div class="chat-drawer-header">
-        <div>
-          <div class="chat-drawer-title">💬 Pregunta al chef</div>
-          <div class="chat-drawer-subtitle" id="chatRecipeName"></div>
-        </div>
-        <button class="chat-close-btn" onclick="closeChat()">✕</button>
-      </div>
-      <div class="chat-messages" id="chatMessages">
-        <div class="chat-empty" id="chatEmpty">Haz una pregunta sobre esta receta.<br>Ej: "¿Puedo sustituir la nata por leche?"</div>
-      </div>
-      <div class="chat-input-bar">
-        <input class="chat-input" id="chatInput" type="text" placeholder="Escribe tu pregunta..."
-          onkeydown="if(event.key==='Enter'){event.preventDefault();sendChatMessage()}"
-          oninput="document.getElementById('chatSendBtn').disabled=!this.value.trim()">
-        <button class="chat-send-btn" id="chatSendBtn" onclick="sendChatMessage()" disabled>↑</button>
-      </div>
-    </div>
   </div>
 
   <!-- Modal lista de la compra -->
@@ -3220,11 +3049,7 @@
       <div class="pro-trial-note">7 días gratis · Sin permanencia · Cancela cuando quieras</div>
     </div>
     <ul class="pro-features">
-      <li>Análisis ilimitados (sin límite semanal)</li>
-      <li>AirFryer y Thermomix</li>
-      <li>Chef IA en tiempo real</li>
       <li>Recetas guardadas en la nube</li>
-      <li>Historial de escaneos</li>
     </ul>
     <button class="auth-primary-btn" id="proCheckoutBtn" onclick="startProCheckout()">Probar gratis 7 días →</button>
     <button class="auth-secondary-btn" onclick="closeProModal()">Ahora no</button>
@@ -3498,33 +3323,25 @@
   }
 
   function applyPreferencesToUI(prefs) {
-    state.timeLimits = prefs.timeLimits || [30];
-    state.servingsOptions = prefs.servingsOptions || [2];
     state.mealTypes = prefs.mealTypes || [];
-    state.dietPrefs = prefs.dietPrefs || [];
-    document.querySelectorAll('.time-btn:not(.serving-btn)').forEach(btn =>
-      btn.classList.toggle('selected', state.timeLimits.includes(parseInt(btn.dataset.time))));
-    document.querySelectorAll('.serving-btn').forEach(btn =>
-      btn.classList.toggle('selected', state.servingsOptions.includes(parseInt(btn.dataset.servings))));
     document.querySelectorAll('.meal-option').forEach(el =>
       el.classList.toggle('selected', state.mealTypes.includes(el.dataset.meal)));
-    document.querySelectorAll('.diet-btn').forEach(btn =>
-      btn.classList.toggle('selected', state.dietPrefs.includes(btn.dataset.diet)));
+  }
+
+  // user_preferences conserva sus columnas antiguas (tiempo, raciones, dieta, utensilios) con
+  // valores neutros; lo único que se usa es pantry_items = ingredientes marcados en Mi nevera.
+  function cloudPrefsRow() {
+    return {
+      user_id: _currentUser.id,
+      time_limits: [30], servings_options: [2], meal_types: [], diet_prefs: [],
+      appliance: 'ninguno', kitchen_tools: [],
+      pantry_items: state.selected
+    };
   }
 
   async function syncPrefsToCloud() {
     if (!_currentUser) return;
-    const prefs = JSON.parse(localStorage.getItem('fridgeshot_prefs') || '{}');
-    await _supabase.from('user_preferences').upsert({
-      user_id: _currentUser.id,
-      time_limits: prefs.timeLimits || [30],
-      servings_options: prefs.servingsOptions || [2],
-      meal_types: prefs.mealTypes || [],
-      diet_prefs: prefs.dietPrefs || [],
-      appliance: 'ninguno', // sustituido por kitchen_tools
-      kitchen_tools: getTools(),
-      pantry_items: getPantry()
-    });
+    await _supabase.from('user_preferences').upsert(cloudPrefsRow());
   }
 
   let _syncInProgress = false;
@@ -3570,15 +3387,6 @@
         key_ingredients: r.key_ingredients || [], all_ingredients: r.all_ingredients || [],
         steps: r.steps || [], appliance: r.appliance, savedAt: r.created_at
       })));
-      const photoUrls = getRecipePhotoUrls();
-      let urlsChanged = false;
-      for (const r of cloudSaved) {
-        if (r.photo_url && photoUrls[r.name] !== r.photo_url) {
-          photoUrls[r.name] = r.photo_url;
-          urlsChanged = true;
-        }
-      }
-      if (urlsChanged) localStorage.setItem('fridgeshot_recipe_photo_urls', JSON.stringify(photoUrls));
       renderSavedList();
     }
 
@@ -3591,59 +3399,15 @@
       return false;
     }
 
-    // 4. Merge pantry: cloud union local (both matter, cloud items first)
-    const localPantry = getPantry();
-    const cloudPantry = cloudPrefs?.pantry_items || [];
-    const seen = new Set();
-    const mergedPantry = [...cloudPantry, ...localPantry].filter(i => {
-      const k = i.toLowerCase();
-      if (seen.has(k)) return false;
-      seen.add(k); return true;
-    });
-    if (mergedPantry.length > 0 || cloudPantry.length > 0) {
-      localStorage.setItem('fridgeshot_pantry', JSON.stringify(mergedPantry));
-      renderPantryScreen();
-      renderPantryInIngredients();
-    }
+    // 4. Mi nevera: unión de lo guardado en la nube y lo local
+    const cloudPantry = (cloudPrefs?.pantry_items || []).map(i => String(i).toLowerCase().trim()).filter(Boolean);
+    state.selected = [...new Set([...state.selected, ...cloudPantry])];
+    if (CATALOG) state.selected = state.selected.filter(i => CATALOG.known.has(i));
+    localStorage.setItem('fridgeshot_fridge', JSON.stringify(state.selected));
+    if (CATALOG && _currentScreen === 'ingredients') renderIngredientPicker();
 
-    // 4b. Utensilios: cloud gana si tiene; si no, los locales; si no, migra el antiguo appliance único
-    const cloudTools = Array.isArray(cloudPrefs?.kitchen_tools) ? cloudPrefs.kitchen_tools : [];
-    const finalTools = cloudTools.length ? cloudTools
-      : getTools().length ? getTools()
-      : (['airfryer', 'thermomix'].includes(cloudPrefs?.appliance) ? [cloudPrefs.appliance] : []);
-    localStorage.setItem('fridgeshot_tools', JSON.stringify(finalTools));
-    renderKitchenTools();
-    renderPantrySetupCard();
-    renderToolsInIngredients();
-
-    // 5. Preferences: cloud wins when it exists (don't let local defaults override user's saved choices)
-    const localPrefs = JSON.parse(localStorage.getItem('fridgeshot_prefs') || '{}');
-    const finalPrefs = cloudPrefs ? {
-      timeLimits: cloudPrefs.time_limits || [30],
-      servingsOptions: cloudPrefs.servings_options || [2],
-      mealTypes: cloudPrefs.meal_types || [],
-      dietPrefs: cloudPrefs.diet_prefs || []
-    } : {
-      timeLimits: localPrefs.timeLimits || [30],
-      servingsOptions: localPrefs.servingsOptions || [2],
-      mealTypes: localPrefs.mealTypes || [],
-      dietPrefs: localPrefs.dietPrefs || []
-    };
-
-    localStorage.setItem('fridgeshot_prefs', JSON.stringify(finalPrefs));
-    applyPreferencesToUI(finalPrefs);
-
-    // 6. Upsert merged pantry + final prefs to cloud
-    const { error: upsertErr } = await _supabase.from('user_preferences').upsert({
-      user_id: _currentUser.id,
-      time_limits: finalPrefs.timeLimits,
-      servings_options: finalPrefs.servingsOptions,
-      meal_types: finalPrefs.mealTypes,
-      diet_prefs: finalPrefs.dietPrefs,
-      appliance: 'ninguno', // sustituido por kitchen_tools
-      kitchen_tools: finalTools,
-      pantry_items: mergedPantry
-    });
+    // 5. Subir la lista combinada
+    const { error: upsertErr } = await _supabase.from('user_preferences').upsert(cloudPrefsRow());
     if (upsertErr) console.error('user_preferences upsert:', upsertErr);
 
     return !savedErr && !upsertErr;
@@ -3734,7 +3498,6 @@
   function proGate(feature, callback) {
     if (_isPro) { callback(); return; }
     const reasons = {
-      chat: '¿Tienes una duda mientras cocinas? El Chef IA es exclusivo de Pro.',
       save: 'Guarda tus recetas favoritas en la nube con FridgeShot Pro.',
     };
     openProModal(reasons[feature]);
@@ -3743,114 +3506,93 @@
   // ─────────────────────────────────────────────────────────
   //  STATE
   // ─────────────────────────────────────────────────────────
-  const state = {
-    timeLimits: [30],
-    servingsOptions: [2],
-    mealTypes: [],
-    dietPrefs: [],
-    images: [],               // [{ id, file, base64, preview }]
-    detectedBrands: [],       // [{ ingredient, brand, store }]
-    ingredients: [],
-    mustInclude: [],
-    mustUseTools: [],         // ids de utensilios exigidos en esta generación (★ en ingredientes)
-    recipes: [],
-    currentRecipeIndex: null
+  // Sin IA: las recetas salen de un catálogo estático (data/recipes.json, generado con
+  // scripts/build-catalog.js a partir de Wikilibros). Todo el emparejamiento ocurre en el
+  // navegador: coste 0 por usuario y funciona sin conexión una vez descargado.
+  const MEALS = {
+    desayuno: { label: 'Desayuno', emoji: '🌅' },
+    comida:   { label: 'Comida',   emoji: '☀️' },
+    cena:     { label: 'Cena',     emoji: '🌙' },
   };
+  const PAGE_SIZE = 20;
+
+  const state = {
+    mealTypes: [],          // [] = cualquiera; si no, una clave de MEALS (solo para esta visita)
+    selected: [],           // ingredientes marcados (nombres del vocabulario del catálogo)
+    results: [],            // [{ recipe, got, missing }] ya ordenados
+    shown: 0,               // cuántos resultados se han pintado
+    recipes: [],            // recetas en formato de la app (detalle, guardar, compartir, compra)
+    currentRecipeIndex: null,
+    detailReturn: 'recipes'
+  };
+
+  // ─── Catálogo ───────────────────────────────────────────
+  let CATALOG = null;
+  let _catalogPromise = null;
+  function loadCatalog() {
+    if (CATALOG) return Promise.resolve(CATALOG);
+    if (!_catalogPromise) {
+      _catalogPromise = fetch('/data/recipes.json')
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(c => {
+          c.byId = new Map(c.recipes.map(r => [r.id, r]));
+          c.byName = new Map(c.recipes.map(r => [r.name.toLowerCase(), r]));
+          c.basicSet = new Set(c.basics);
+          c.known = new Set(c.vocabulary.map(v => v.name));
+          CATALOG = c;
+          return c;
+        })
+        .catch(e => { _catalogPromise = null; throw e; });
+    }
+    return _catalogPromise;
+  }
+
+  // ─── Mi nevera: ingredientes marcados, se recuerdan entre visitas ───
+  function getFridge() {
+    try { return JSON.parse(localStorage.getItem('fridgeshot_fridge') || '[]'); } catch { return []; }
+  }
+  function persistFridge() {
+    localStorage.setItem('fridgeshot_fridge', JSON.stringify(state.selected));
+    clearTimeout(persistFridge._t);
+    persistFridge._t = setTimeout(() => syncPrefsToCloud().catch(() => {}), 1500);
+  }
+
+  function mealByHour() {
+    const h = new Date().getHours();
+    return h < 12 ? 'desayuno' : h < 17 ? 'comida' : 'cena';
+  }
 
   // ─────────────────────────────────────────────────────────
   //  INIT
   // ─────────────────────────────────────────────────────────
   function init() {
-    // Load saved prefs from localStorage and apply to UI
-    const saved = JSON.parse(localStorage.getItem('fridgeshot_prefs') || '{}');
-    if (Object.keys(saved).length > 0) applyPreferencesToUI(saved);
+    state.selected = getFridge();
+    // La comida se propone según la hora del día; el usuario la cambia con un toque
+    applyPreferencesToUI({ mealTypes: [mealByHour()] });
 
-    // Migración: el antiguo selector "Electrodoméstico" (uno solo) pasa a ser un utensilio de Mi cocina
-    if (localStorage.getItem('fridgeshot_tools') === null) {
-      localStorage.setItem('fridgeshot_tools',
-        JSON.stringify(['airfryer', 'thermomix'].includes(saved.appliance) ? [saved.appliance] : []));
-    }
-    renderKitchenTools();
-
-    // Time buttons — single-select
-    document.querySelectorAll('.time-btn:not(.serving-btn)').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (btn.classList.contains('selected')) return;
-        document.querySelectorAll('.time-btn:not(.serving-btn)').forEach(b => b.classList.remove('selected'));
-        btn.classList.add('selected');
-        state.timeLimits = [parseInt(btn.dataset.time)];
-      });
-    });
-
-    // Servings buttons — single-select
-    document.querySelectorAll('.serving-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (btn.classList.contains('selected')) return;
-        document.querySelectorAll('.serving-btn').forEach(b => b.classList.remove('selected'));
-        btn.classList.add('selected');
-        state.servingsOptions = [parseInt(btn.dataset.servings)];
-      });
-    });
-
-    // Meal type buttons — single-select, deselectable
+    // Meal type buttons — single-select, deselectable (ninguno = cualquier comida)
     document.querySelectorAll('.meal-option').forEach(opt => {
       opt.addEventListener('click', () => {
         const meal = opt.dataset.meal;
         const wasSelected = opt.classList.contains('selected');
         document.querySelectorAll('.meal-option').forEach(o => o.classList.remove('selected'));
-        if (!wasSelected) {
-          opt.classList.add('selected');
-          state.mealTypes = [meal];
-        } else {
-          state.mealTypes = [];
-        }
+        if (!wasSelected) { opt.classList.add('selected'); state.mealTypes = [meal]; }
+        else state.mealTypes = [];
       });
     });
 
-    // Setup next
-    document.getElementById('setupNextBtn').addEventListener('click', () => {
-      const prefs = {
-        timeLimits: state.timeLimits,
-        servingsOptions: state.servingsOptions,
-        mealTypes: state.mealTypes,
-        dietPrefs: state.dietPrefs
-      };
-      localStorage.setItem('fridgeshot_prefs', JSON.stringify(prefs));
-      syncPrefsToCloud();
-      showScreen('upload');
+    document.getElementById('setupNextBtn').addEventListener('click', showIngredientsScreen);
+    const search = document.getElementById('ingSearch');
+    search.addEventListener('input', renderIngSearch);
+    search.addEventListener('keydown', e => {
+      if (e.key !== 'Enter') return;
+      const first = document.querySelector('#ingSearchResults .ing-chip:not(.on)');
+      if (first) { first.click(); search.value = ''; renderIngSearch(); }
     });
 
-    // File inputs (two separate: gallery for multi-select, camera for capture)
-    document.getElementById('fileInputGallery').addEventListener('change', handleFileSelect);
-    document.getElementById('fileInputCamera').addEventListener('change', handleFileSelect);
+    loadCatalog().catch(() => {}); // precarga: al llegar a ingredientes ya estará descargado
 
-    // Analyze button
-    document.getElementById('analyzeBtn').addEventListener('click', analyzeImage);
-
-    // Drag & drop
-    const zone = document.getElementById('uploadZone');
-    zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
-    zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
-    zone.addEventListener('drop', e => {
-      e.preventDefault();
-      zone.classList.remove('dragover');
-      Array.from(e.dataTransfer.files).forEach(file => processFile(file));
-    });
-
-    // Add ingredient on Enter
-    document.getElementById('newIngredient').addEventListener('keydown', e => {
-      if (e.key === 'Enter') addIngredient();
-    });
-
-    // Add pantry item on Enter
-    document.getElementById('newPantryItem').addEventListener('keydown', e => {
-      if (e.key === 'Enter') addPantryItem();
-    });
-
-    // Init pantry setup card
-    renderPantrySetupCard();
-
-    // Manejar retorno desde Stripe
+    // Manejar retorno desde Stripe (Pro dormido, se mantiene para reactivarlo)
     const _urlParams = new URLSearchParams(window.location.search);
     if (_urlParams.get('pro') === 'success') {
       window.history.replaceState({}, '', '/app');
@@ -3866,7 +3608,7 @@
   // ─────────────────────────────────────────────────────────
   //  SCREEN NAVIGATION (with iOS-style directional transitions)
   // ─────────────────────────────────────────────────────────
-  const SCREEN_FLOW = ['setup', 'upload', 'loading', 'ingredients', 'recipes', 'detail'];
+  const SCREEN_FLOW = ['setup', 'ingredients', 'recipes', 'detail'];
   let _currentScreen = 'setup';
   let _navTransitionTimer = null;
 
@@ -3940,9 +3682,6 @@
     }
 
     window.scrollTo(0, 0);
-    if (name === 'setup') renderPantrySetupCard();
-    if (name === 'upload') { renderUploadHistory(); posthog.capture('upload_screen_viewed'); }
-    if (name === 'ingredients') showStarHintIfNeeded();
   }
 
   // ─────────────────────────────────────────────────────────
@@ -3962,708 +3701,243 @@
   });
 
   // ─────────────────────────────────────────────────────────
-  //  FILE HANDLING
+  //  INGREDIENTES — selector (sin fotos ni IA)
   // ─────────────────────────────────────────────────────────
-  function triggerFilePicker() {
-    if (state.images.length >= 5) return;
-    document.getElementById('fileInputGallery').click();
-  }
-
-  function triggerCamera() {
-    if (state.images.length >= 5) return;
-    document.getElementById('fileInputCamera').click();
-  }
-
-  function handleFileSelect(e) {
-    Array.from(e.target.files || []).forEach(file => processFile(file));
-    // Reset so the same file can be re-added after removal
-    e.target.value = '';
-  }
-
-  function processFile(file) {
-    const ext = file.name.split('.').pop().toLowerCase();
-    const isHeic = ext === 'heic' || ext === 'heif';
-    if (!file.type.startsWith('image/') && !isHeic) {
-      showError('uploadError', 'Por favor sube una imagen (JPG, PNG, HEIC).');
-      return;
-    }
-    if (file.size > 10 * 1024 * 1024) {
-      showError('uploadError', 'La imagen es demasiado grande. Máximo 10 MB por foto.');
-      return;
-    }
-    if (state.images.length >= 5) {
-      showError('uploadError', 'Máximo 5 fotos. Elimina alguna para añadir más.');
-      return;
-    }
-    hideError('uploadError');
-
-    const id = Date.now() + '-' + Math.floor(Math.random() * 10000);
-    const entry = { id, file, base64: null, preview: null };
-    state.images.push(entry);
-
-    const reader = new FileReader();
-    reader.onload = async (evt) => {
-      entry.preview = evt.target.result;
-      renderPhotoGrid();                      // show thumbnail immediately
-      entry.base64 = await resizeImage(file, 1024);
-      if (!entry.base64) {
-        state.images = state.images.filter(img => img.id !== entry.id);
-        renderPhotoGrid();
-        showError('uploadError', 'No se pudo procesar esta imagen. Prueba con JPG o PNG.');
-        return;
-      }
-      updateAnalyzeBtn();                     // enable once base64 is ready
-    };
-    reader.readAsDataURL(file);
-  }
-
-  function removeImage(id) {
-    state.images = state.images.filter(img => img.id !== id);
-    renderPhotoGrid();
-    updateAnalyzeBtn();
-  }
-
-  function renderPhotoGrid() {
-    const grid = document.getElementById('photoGrid');
-    const thumbs = document.getElementById('photoThumbnails');
-    const count = state.images.length;
-
-    document.getElementById('photoCount').textContent = count;
-    thumbs.innerHTML = '';
-
-    if (count === 0) {
-      grid.style.display = 'none';
-    } else {
-      grid.style.display = 'block';
-      state.images.forEach((img, idx) => {
-        const div = document.createElement('div');
-        div.className = 'photo-thumb';
-        const imgEl = document.createElement('img');
-        imgEl.src = img.preview || '';
-        imgEl.alt = 'Foto ' + (idx + 1);
-        const btn = document.createElement('button');
-        btn.className = 'photo-thumb-remove';
-        btn.title = 'Eliminar foto';
-        btn.textContent = '✕';
-        btn.onclick = (e) => { e.stopPropagation(); removeImage(img.id); };
-        const num = document.createElement('span');
-        num.className = 'photo-thumb-num';
-        num.textContent = idx + 1;
-        div.appendChild(imgEl);
-        div.appendChild(btn);
-        div.appendChild(num);
-        thumbs.appendChild(div);
-      });
-    }
-
-    // Dim add zone when at max capacity
-    const zone = document.getElementById('uploadZone');
-    const title = document.getElementById('uploadZoneTitle');
-    if (count >= 5) {
-      zone.classList.add('maxed');
-      title.textContent = 'Máximo alcanzado (5/5)';
-    } else {
-      zone.classList.remove('maxed');
-      title.textContent = count === 0 ? 'Toca para subir foto' : 'Añadir otra foto';
-    }
-  }
-
-  function updateAnalyzeBtn() {
-    const ready = state.images.filter(img => img.base64 !== null).length;
-    const btn = document.getElementById('analyzeBtn');
-    btn.disabled = ready === 0;
-    const span = document.getElementById('analyzeBtnCount');
-    if (ready === 0) {
-      span.textContent = '';
-    } else {
-      span.textContent = ready + ' foto' + (ready > 1 ? 's' : '');
-    }
-  }
-
-  // ─────────────────────────────────────────────────────────
-  //  LOADING — step-based animated progress
-  // ─────────────────────────────────────────────────────────
-  let loadingInterval = null;
-  let loadingTimeout = null;
-
-  const LOADING_STEPS = {
-    analyze: [
-      { icon: '📸', label: 'Procesando imágenes' },
-      { icon: '🔍', label: 'Identificando ingredientes' },
-      { icon: '🏷️', label: 'Detectando marcas y estado' },
-      { icon: '📋', label: 'Preparando lista' },
-    ],
-    recipes: [
-      { icon: '📝', label: 'Revisando ingredientes' },
-      { icon: '👨‍🍳', label: 'Pensando recetas' },
-      { icon: '⏱️', label: 'Ajustando a tus tiempos' },
-      { icon: '🍽️', label: 'Preparando menú' },
-    ],
+  const GROUP_EMOJI = {
+    'Verduras y hortalizas': '🥕', 'Carne': '🥩', 'Pescado y marisco': '🐟', 'Huevos y lácteos': '🥚',
+    'Despensa': '🫙', 'Fruta': '🍋', 'Especias y hierbas': '🌿', 'Otros': '🧺'
   };
+  const GROUP_LIMIT = { 'Otros': 30 };
+  const _openGroups = new Set(['Verduras y hortalizas', 'Carne', 'Huevos y lácteos']);
+  const _norm = FridgeMatch.norm;
+  const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 
-  function renderLoadingSteps(steps, activeIdx) {
-    const el = document.getElementById('loadingSteps');
-    if (!el) return;
-    el.innerHTML = steps.map((s, i) => {
-      const cls = i < activeIdx ? 'step-done' : i === activeIdx ? 'step-active' : '';
-      return `<div class="loading-step ${cls}">
-        <span class="loading-step-dot"></span>
-        <span class="loading-step-icon">${s.icon}</span>
-        <span class="loading-step-label">${s.label}</span>
-        <span class="loading-step-check">✓</span>
+  async function showIngredientsScreen() {
+    showScreen('ingredients');
+    if (!CATALOG) document.getElementById('ingGroups').innerHTML = '<p class="ing-loading">Cargando recetario…</p>';
+    try {
+      await loadCatalog();
+    } catch (e) {
+      document.getElementById('ingGroups').innerHTML = '';
+      showErrorScreen({
+        icon: '📡',
+        title: 'No pudimos cargar las recetas',
+        msg: navigator.onLine
+          ? 'Inténtalo de nuevo en unos segundos.'
+          : 'Sin conexión. Conéctate una vez para descargar el recetario; después funciona sin internet.',
+        detail: e.message,
+        returnScreen: 'setup'
+      });
+      return;
+    }
+    // Ingredientes guardados que ya no existen en el catálogo (versiones antiguas, nube)
+    const before = state.selected.length;
+    state.selected = state.selected.filter(i => CATALOG.known.has(i));
+    if (state.selected.length !== before) persistFridge();
+    renderIngredientPicker();
+  }
+
+  function chipHtml(name) {
+    const on = state.selected.includes(name);
+    return `<button type="button" class="ing-chip${on ? ' on' : ''}" data-ing="${escapeHtml(name)}" onclick="toggleIngredient(this.dataset.ing)">${on ? '✓ ' : ''}${escapeHtml(cap(name))}</button>`;
+  }
+
+  function renderIngredientPicker() {
+    if (!CATALOG) return;
+    document.getElementById('ingSelectedCount').textContent = state.selected.length;
+    document.getElementById('ingSelected').innerHTML = state.selected.length
+      ? state.selected.map(chipHtml).join('') + '<button type="button" class="ing-clear" onclick="clearIngredients()">Vaciar</button>'
+      : '<p class="ing-empty">Toca los ingredientes que tienes en casa.</p>';
+
+    const byGroup = {};
+    for (const v of CATALOG.vocabulary) (byGroup[v.group] ||= []).push(v.name);
+    document.getElementById('ingGroups').innerHTML = CATALOG.groups.filter(g => byGroup[g]?.length).map(g => {
+      const list = byGroup[g].slice(0, GROUP_LIMIT[g] || 80);
+      const n = byGroup[g].filter(i => state.selected.includes(i)).length;
+      const open = _openGroups.has(g);
+      return `<div class="ing-group${open ? ' open' : ''}">
+        <button type="button" class="ing-group-head" data-group="${escapeHtml(g)}" onclick="toggleGroup(this.dataset.group)" aria-expanded="${open}">
+          <span>${GROUP_EMOJI[g] || '🧺'} ${escapeHtml(g)}</span>
+          <span class="ing-group-meta">${n ? `<b>${n}</b> · ` : ''}${open ? '▴' : '▾'}</span>
+        </button>
+        ${open ? `<div class="ing-chips">${list.map(chipHtml).join('')}</div>` : ''}
       </div>`;
     }).join('');
+    renderIngSearch();
+    updateRecipesButton();
   }
 
-  function startLoading(mode, photoCount) {
-    showScreen('loading');
-    const steps = LOADING_STEPS[mode] || LOADING_STEPS.analyze;
-    const isRecipes = mode === 'recipes';
-    const countText = photoCount > 1 ? `${photoCount} fotos` : 'tu foto';
-
-    const must = state.mustUseTools;
-    const applianceEmoji = must.includes('thermomix') ? '🤖'
-                         : must.includes('airfryer') ? '🌬️' : '👨‍🍳';
-
-    document.getElementById('loadingEmoji').textContent = isRecipes ? applianceEmoji : '🔍';
-    document.getElementById('loadingTitle').textContent = isRecipes
-      ? (must.includes('thermomix') ? 'Configurando Thermomix...'
-       : must.includes('airfryer') ? 'Adaptando para Air Fryer...'
-       : 'Pensando recetas...')
-      : `Analizando ${countText}...`;
-    document.getElementById('loadingMsg').textContent = steps[0].label + '...';
-
-    let stepIdx = 0;
-    renderLoadingSteps(steps, stepIdx);
-
-    clearInterval(loadingInterval);
-    loadingInterval = setInterval(() => {
-      stepIdx = Math.min(stepIdx + 1, steps.length - 1);
-      document.getElementById('loadingMsg').textContent = steps[stepIdx].label + '...';
-      renderLoadingSteps(steps, stepIdx);
-    }, 1900);
-
-    clearTimeout(loadingTimeout);
-    loadingTimeout = setTimeout(() => {
-      stopLoading();
-      showErrorScreen({
-        icon: '⏱️',
-        title: 'Esto está tardando demasiado',
-        msg: 'El servidor no ha respondido a tiempo. Comprueba tu conexión e inténtalo de nuevo.',
-        retryLabel: 'Intentar de nuevo',
-        returnScreen: mode === 'recipes' ? 'ingredients' : 'upload'
-      });
-    }, 75000); // red de seguridad: por encima de API_TIMEOUTS (65s)
+  function toggleGroup(g) {
+    if (_openGroups.has(g)) _openGroups.delete(g); else _openGroups.add(g);
+    renderIngredientPicker();
   }
 
-  function stopLoading() {
-    if (loadingInterval) { clearInterval(loadingInterval); loadingInterval = null; }
-    if (loadingTimeout) { clearTimeout(loadingTimeout); loadingTimeout = null; }
+  function toggleIngredient(name) {
+    const i = state.selected.indexOf(name);
+    if (i >= 0) state.selected.splice(i, 1); else state.selected.push(name);
+    persistFridge();
+    renderIngredientPicker();
   }
 
-  // ─────────────────────────────────────────────────────────
-  //  STEP 1: ANALYZE IMAGES (detect ingredients)
-  // ─────────────────────────────────────────────────────────
-  let _analyzingImages = false;
-
-  async function analyzeImage() {
-    if (_analyzingImages) return;
-    const readyImages = state.images.filter(img => img.base64 !== null);
-    if (readyImages.length === 0) return;
-    _analyzingImages = true;
-    posthog.capture('analyze_started', { photo_count: readyImages.length });
-    if (!navigator.onLine) {
-      _analyzingImages = false;
-      showErrorScreen({ icon: '📡', title: 'Sin conexión', msg: 'Conéctate a internet para analizar las fotos.', retryLabel: 'Intentar de nuevo', returnScreen: 'upload' });
-      return;
-    }
-    startLoading('analyze', readyImages.length);
-
-    try {
-      const imagesBase64 = readyImages.map(img => img.base64);
-      const data = await callAnalyze(imagesBase64);
-
-      stopLoading();
-      state.ingredients = deduplicateIngredients(data.all_ingredients || []);
-      state.detectedBrands = data.detected_brands || [];
-
-      posthog.capture('photo_analyzed', {
-        photo_count: imagesBase64.length,
-        ingredients_found: state.ingredients.length
-      });
-
-      renderIngredients();
-      renderPantryInIngredients();
-      showScreen('ingredients');
-      saveSession();
-      if (state.ingredients.length === 0) {
-        showToast('No hemos reconocido ingredientes en la foto. Añádelos a mano o prueba con otra foto con más luz.');
-      }
-
-    } catch (err) {
-      stopLoading();
-      if (err.isRateLimit) {
-        showErrorScreen({
-          icon: '⏳',
-          title: 'Demasiadas peticiones',
-          msg: err.message,
-          retryLabel: 'Volver',
-          returnScreen: 'upload'
-        });
-        return;
-      }
-      showErrorScreen({
-        icon: '📸',
-        title: 'No pudimos analizar las fotos',
-        msg: 'Asegúrate de tener conexión a internet e inténtalo de nuevo. Si el problema persiste, prueba con otras imágenes.',
-        detail: err.message,
-        retryLabel: 'Subir otras fotos',
-        returnScreen: 'upload'
-      });
-    } finally {
-      _analyzingImages = false;
-    }
+  function clearIngredients() {
+    const prev = state.selected.slice();
+    state.selected = [];
+    persistFridge();
+    renderIngredientPicker();
+    showUndoToast('Lista vaciada', () => { state.selected = prev; persistFridge(); renderIngredientPicker(); });
   }
 
-  // ─────────────────────────────────────────────────────────
-  //  STEP 2: GENERATE RECIPES
-  // ─────────────────────────────────────────────────────────
-  let _generatingRecipes = false;
-
-  async function generateRecipes() {
-    if (_generatingRecipes) return;
-    if (state.ingredients.length === 0) {
-      showError('ingredientsError', 'Añade al menos un ingrediente.');
-      return;
-    }
-    hideError('ingredientsError');
-    if (!navigator.onLine) {
-      showError('ingredientsError', '📡 Sin conexión. Conéctate a internet para generar recetas.');
-      return;
-    }
-    _generatingRecipes = true;
-    startLoading('recipes');
-
-    const dietText = state.dietPrefs.length > 0
-      ? `Preferencias dietéticas: ${state.dietPrefs.join(', ')}.`
-      : 'Sin restricciones dietéticas.';
-
-
-    try {
-      const pantry = getPantry();
-      const data = await callRecipes({
-        ingredients: deduplicateIngredients([...state.ingredients, ...pantry]),
-        mustInclude: state.mustInclude,
-        dietPrefs: state.dietPrefs,
-        timeLimits: state.timeLimits,
-        servingsOptions: state.servingsOptions,
-        mealTypes: state.mealTypes,
-        tools: getTools(),
-        mustUseTools: state.mustUseTools
-      });
-
-      stopLoading();
-      state.recipes = data.recipes || [];
-      updateSessionWithRecipes(state.recipes);
-
-      posthog.capture('recipes_generated', {
-        recipe_count: state.recipes.length,
-        tools: getTools(),
-        must_use_tools: state.mustUseTools,
-        diet_prefs: state.dietPrefs,
-        time_limit: Math.max(...state.timeLimits)
-      });
-
-      renderRecipes();
-      showScreen('recipes');
-
-    } catch (err) {
-      stopLoading();
-      showErrorScreen({
-        icon: '🍳',
-        title: 'No pudimos generar recetas',
-        msg: 'Hubo un problema al conectar con el chef IA. Comprueba tu conexión e inténtalo de nuevo.',
-        detail: err.message,
-        retryLabel: 'Intentar de nuevo',
-        returnScreen: 'ingredients'
-      });
-    } finally {
-      _generatingRecipes = false;
-    }
+  function renderIngSearch() {
+    const box = document.getElementById('ingSearchResults');
+    const q = _norm(document.getElementById('ingSearch').value.trim());
+    if (!q || !CATALOG) { box.innerHTML = ''; return; }
+    const hits = CATALOG.vocabulary
+      .filter(v => _norm(v.name).includes(q))
+      .sort((a, b) => (_norm(a.name).startsWith(q) ? 0 : 1) - (_norm(b.name).startsWith(q) ? 0 : 1) || b.count - a.count)
+      .slice(0, 16);
+    box.innerHTML = hits.length
+      ? hits.map(v => chipHtml(v.name)).join('')
+      : '<p class="ing-empty">Ninguna receta usa ese ingrediente.</p>';
   }
 
-  // ─────────────────────────────────────────────────────────
-  //  BACKEND API CALLS
-  // ─────────────────────────────────────────────────────────
-  // Timeouts del cliente: siempre un poco MÁS que el maxDuration de la función en vercel.json
-  // (analyze/recipes/image 60s, chat 30s), para que sea el servidor quien corte y devuelva
-  // un error JSON legible en lugar de abortar a ciegas mientras la IA aún está respondiendo.
-  const API_TIMEOUTS = { analyze: 65000, recipes: 65000, image: 65000, chat: 32000 };
-
-  function statusMessage(status) {
-    if (status === 413) return 'Las fotos pesan demasiado. Prueba con menos fotos.';
-    if (status === 504) return 'La IA está tardando más de lo normal. Inténtalo de nuevo en unos segundos.';
-    if (status === 429) return 'Demasiadas peticiones. Espera un momento e inténtalo de nuevo.';
-    if (status >= 500) return 'El servidor ha tenido un problema. Inténtalo de nuevo.';
-    return 'Error al conectar con el servidor.';
-  }
-
-  // POST JSON con timeout y un reintento automático ante fallos transitorios
-  // (corte de red móvil, 502/503 de la plataforma). No reintenta timeouts ni 504:
-  // el servidor ya ha reintentado contra OpenAI y repetir solo duplica la espera.
-  async function apiPost(url, payload, { timeoutMs = 30000, retries = 1 } = {}) {
-    for (let attempt = 0; ; attempt++) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      let res;
-      try {
-        res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-          signal: controller.signal
-        });
-      } catch (e) {
-        clearTimeout(timer);
-        if (e.name === 'AbortError') {
-          throw new Error('La solicitud tardó demasiado. Comprueba tu conexión e inténtalo de nuevo.');
-        }
-        if (attempt < retries && navigator.onLine) { await new Promise(r => setTimeout(r, 1200)); continue; }
-        throw new Error(navigator.onLine
-          ? 'No se pudo conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo.'
-          : 'Sin conexión. Conéctate a internet e inténtalo de nuevo.');
-      }
-      clearTimeout(timer);
-
-      // Vercel devuelve páginas de error en texto/HTML (413, 504, 502...): no asumir JSON
-      const data = await res.json().catch(() => null);
-      if (res.ok) {
-        if (!data) throw new Error('Respuesta inesperada del servidor. Inténtalo de nuevo.');
-        return data;
-      }
-      if ((res.status === 502 || res.status === 503) && attempt < retries) {
-        await new Promise(r => setTimeout(r, 1500));
-        continue;
-      }
-      const e = new Error(data?.error || statusMessage(res.status));
-      e.status = res.status;
-      e.retryAfter = data?.retry_after || Number(res.headers.get('Retry-After')) || null;
-      e.isRateLimit = res.status === 429;
-      throw e;
-    }
-  }
-
-  function withRetryHint(e) {
-    if (e.isRateLimit && e.retryAfter) {
-      const mins = Math.ceil(e.retryAfter / 60);
-      e.message += mins > 60 ? ` Podrás volver a intentarlo en ~${Math.ceil(mins / 60)} h.` : ` Podrás volver a intentarlo en ~${mins} min.`;
-    }
-    return e;
-  }
-
-  async function callAnalyze(imagesBase64) {
-    try {
-      return await apiPost('/api/analyze', { imagesBase64 }, { timeoutMs: API_TIMEOUTS.analyze });
-    } catch (e) { throw withRetryHint(e); }
-  }
-
-  async function callRecipes(payload) {
-    try {
-      return await apiPost('/api/recipes', payload, { timeoutMs: API_TIMEOUTS.recipes });
-    } catch (e) { throw withRetryHint(e); }
-  }
-
-  // ─────────────────────────────────────────────────────────
-  //  IMAGE RESIZE (para no superar el límite del backend)
-  // ─────────────────────────────────────────────────────────
-  function resizeImage(file, maxDim) {
-    return new Promise((resolve) => {
-      const img = new Image();
-      const url = URL.createObjectURL(file);
-      img.onload = () => {
-        let w = img.width, h = img.height;
-        if (w > maxDim || h > maxDim) {
-          if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
-          else { w = Math.round(w * maxDim / h); h = maxDim; }
-        }
-        const canvas = document.createElement('canvas');
-        canvas.width = w;
-        canvas.height = h;
-        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-        URL.revokeObjectURL(url);
-        resolve(canvas.toDataURL('image/jpeg', 0.85).split(',')[1]);
-      };
-      img.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
-      img.src = url;
-    });
-  }
-
-  // ─────────────────────────────────────────────────────────
-  //  CATEGORIZE INGREDIENT
-  // ─────────────────────────────────────────────────────────
-  const ING_CATEGORIES = [
-    { key: 'proteinas', emoji: '🥩', label: 'Proteínas',        words: ['pollo','pechuga','muslo','ternera','carne','cerdo','lomo','solomillo','salmón','salmon','atún','atun','merluza','bacalao','gambas','langostinos','pavo','jamón','jamon','salchichón','chorizo','morcilla','filete','costilla','buey','cordero','conejo','pato','anchoas','sardinas','boquerones','sepia','calamar','mejillones','almejas','rape','lubina','dorada','trucha','huevo','huevos','clara','yema'] },
-    { key: 'lacteos',   emoji: '🥛', label: 'Lácteos',          words: ['leche','nata','mantequilla','queso','yogur','yogurt','mozzarella','crème','kéfir','ricotta','parmesano','manchego','brie','camembert','requesón','cuajada','batido','lácteo','lacteo'] },
-    { key: 'verduras',  emoji: '🥦', label: 'Verduras',         words: ['tomate','cebolla','ajo','puerro','pimiento','zanahoria','calabacín','berenjena','brócoli','brocoli','coliflor','espinacas','lechuga','pepino','champiñón','champiñon','seta','patata','boniato','maíz','maiz','guisantes','alcachofa','apio','nabo','remolacha','col','repollo','acelgas','espárrago','rúcula','canonigos','endivia','hinojo','calabaza','judías verdes','habas','cebolleta','cebollino','perejil','cilantro','albahaca','menta','jengibre','verdura','vegetal'] },
-    { key: 'frutas',    emoji: '🍎', label: 'Frutas',           words: ['limón','limon','naranja','manzana','plátano','platano','aguacate','fresa','mango','piña','pina','uva','pera','melocotón','melocoton','sandía','sandia','melón','melon','kiwi','cereza','frambuesa','arándano','arandano','mora','papaya','coco','granada','higo','pomelo','mandarina','ciruela','albaricoque','dátil','datil','fruta'] },
-    { key: 'granos',    emoji: '🌾', label: 'Cereales & Pan',   words: ['arroz','pasta','macarrones','espaguetis','espagueti','pan','harina','avena','lentejas','garbanzos','alubias','judías','soja','quinoa','cuscús','bulgur','mijo','trigo','centeno','cebada','farro','polenta','sémola','semola','noodles','fideos','cereal','galleta','biscote','crackers','copos','legumbre'] },
-    { key: 'condimentos',emoji: '🧂', label: 'Condimentos',     words: ['aceite','sal','pimienta','pimentón','pimenton','comino','orégano','oregano','tomillo','curry','mostaza','ketchup','mayonesa','vinagre','salsa','tahini','miso','sriracha','tabasco','caldo','azúcar','azucar','miel','sirope','mermelada','canela','vainilla','laurel','romero','estragón','cúrcuma','curcuma','cardamomo','clavo','guindilla','chile','paprika','especias','condimento','aceitunas','alcaparras','pepinillos'] },
-    { key: 'bebidas',   emoji: '🧃', label: 'Bebidas',          words: ['zumo','agua','vino','cerveza','refresco','té','te','café','cafe','bebida','jugo','limonada','horchata','leche vegetal','batido','smoothie'] },
-    { key: 'conservas', emoji: '🥫', label: 'Conservas',        words: ['conserva','lata','bote','tomate frito','tomate triturado','cocido','escabeche'] },
-  ];
-
-  function categorizeIngredient(name) {
-    const n = name.toLowerCase();
-    for (const cat of ING_CATEGORIES) {
-      if (cat.words.some(w => n.includes(w))) return cat;
-    }
-    return { key: 'otros', emoji: '📦', label: 'Otros', words: [] };
-  }
-
-  // ─────────────────────────────────────────────────────────
-  //  RENDER INGREDIENTS
-  // ─────────────────────────────────────────────────────────
-  function renderIngredients() {
-    const list = document.getElementById('ingList');
-    list.querySelectorAll('.ing-category').forEach(c => c.remove());
-    const addRow = list.querySelector('.ing-add-row');
-
-    // Group by category preserving insertion order
-    const groups = new Map();
-    state.ingredients.forEach((ing, i) => {
-      const cat = categorizeIngredient(ing);
-      if (!groups.has(cat.key)) groups.set(cat.key, { meta: cat, items: [] });
-      groups.get(cat.key).items.push({ ing, index: i });
-    });
-
-    groups.forEach(({ meta, items }) => {
-      const brandChip = (ing) => {
-        const b = state.detectedBrands.find(d => d.ingredient.toLowerCase() === ing.toLowerCase());
-        if (!b) return '';
-        const label = b.brand && b.store && b.brand !== b.store ? `${b.brand}·${b.store}` : (b.store || b.brand);
-        return `<span class="ing-chip-brand">🏪 ${escapeHtml(label)}</span>`;
-      };
-
-      const section = document.createElement('div');
-      section.className = 'ing-category';
-      section.innerHTML = `
-        <div class="ing-category-header">
-          <span class="ing-category-emoji">${meta.emoji}</span>
-          <span class="ing-category-name">${meta.label}</span>
-          <span class="ing-category-count">${items.length}</span>
-        </div>
-        <div class="ing-chips-grid">
-          ${items.map(({ ing, index }) => `
-            <div class="ing-chip${state.mustInclude.includes(ing) ? ' must' : ''}" data-index="${index}">
-              <button class="ing-chip-star" onclick="toggleMustInclude('fridge',${index})" title="Obligatorio en receta">★</button>
-              <span class="ing-chip-name">${escapeHtml(ing)}</span>
-              ${brandChip(ing)}
-              <button class="ing-chip-remove" onclick="removeIngredient(${index})" title="Eliminar">✕</button>
-            </div>
-          `).join('')}
-        </div>
-      `;
-      list.insertBefore(section, addRow);
-    });
-
-    updateExpireNote();
-  }
-
-  function dismissStarHint() {
-    const el = document.getElementById('starHint');
-    if (el) el.style.display = 'none';
-    localStorage.setItem('fridgeshot_star_hint_seen', '1');
-  }
-
-  function showStarHintIfNeeded() {
-    if (!localStorage.getItem('fridgeshot_star_hint_seen')) {
-      const el = document.getElementById('starHint');
-      if (el) el.style.display = 'flex';
-    }
-  }
-
-  function toggleMustInclude(source, identifier) {
-    // source: 'fridge' (identifier = array index) | 'pantry' (identifier = item name)
-    const ing = source === 'fridge' ? state.ingredients[identifier] : identifier;
-    if (!ing) return;
-    dismissStarHint(); // dismiss hint on first use
-    if (state.mustInclude.includes(ing)) {
-      state.mustInclude = state.mustInclude.filter(e => e !== ing);
-    } else {
-      state.mustInclude.push(ing);
-    }
-    const isActive = state.mustInclude.includes(ing);
-    if (source === 'fridge') {
-      const chip = document.querySelector(`.ing-chip[data-index="${identifier}"]`);
-      if (chip) {
-        chip.classList.toggle('must', isActive);
-        const btn = chip.querySelector('.ing-chip-star');
-        if (btn) btn.classList.toggle('active', isActive);
-      }
-    } else {
-      // Pantry row identified by data attribute
-      const row = document.querySelector(`.ing-row[data-pantry="${CSS.escape ? CSS.escape(ing) : ing}"]`);
-      if (row) {
-        const btn = row.querySelector('.ing-must-btn');
-        if (btn) { btn.classList.toggle('active', isActive); }
-      }
-    }
-    updateExpireNote();
-  }
-
-  function removeIngredient(index) {
-    const ing = state.ingredients[index];
-    const wasMust = state.mustInclude.includes(ing);
-    state.ingredients.splice(index, 1);
-    state.mustInclude = state.mustInclude.filter(e => e !== ing);
-    renderIngredients();
-    showUndoToast(`"${ing}" eliminado`, () => {
-      state.ingredients.splice(index, 0, ing);
-      if (wasMust) state.mustInclude.push(ing);
-      renderIngredients();
-    });
-  }
-
-  function addIngredient() {
-    const input = document.getElementById('newIngredient');
-    const val = input.value.trim();
-    if (!val) return;
-    if (!state.ingredients.includes(val)) {
-      state.ingredients.push(val);
-      renderIngredients();
-    }
-    input.value = '';
-    input.focus();
-  }
-
-  function updateExpireNote() {
+  function updateRecipesButton() {
+    if (!CATALOG) return;
+    const hint = document.getElementById('ingReadyHint');
     const btn = document.getElementById('generateBtn');
-    if (!btn) return;
-    const mustNames = [...state.mustInclude, ...state.mustUseTools.map(id => kitchenTool(id)?.label || id)];
-    if (mustNames.length > 0) {
-      btn.textContent = 'Generar recetas ★';
-      btn.title = `Incluir sí o sí: ${mustNames.join(', ')}`;
-    } else {
-      btn.textContent = 'Generar recetas 🍽️';
-      btn.title = '';
+    if (!state.selected.length) {
+      hint.textContent = '';
+      btn.textContent = 'Ver ideas de recetas 🍽️';
+      return;
     }
+    const results = matchRecipes();
+    const ready = results.filter(x => !x.missing.length).length;
+    hint.textContent = results.length
+      ? `${results.length} recetas · ${ready} con todo lo que tienes`
+      : 'Aún ninguna receta encaja: añade algún ingrediente más';
+    btn.textContent = 'Ver recetas 🍽️';
   }
 
-
   // ─────────────────────────────────────────────────────────
-  //  RENDER RECIPES
+  //  EMPAREJAMIENTO — qué recetas puedes hacer con lo que tienes
   // ─────────────────────────────────────────────────────────
-  function renderRecipeCards() {
-    const container = document.getElementById('recipeCards');
-    container.innerHTML = '';
-    const recipes = state.recipes;
+  const currentMeal = () => state.mealTypes[0] || null;
 
-    recipes.forEach((recipe) => {
-      const i = state.recipes.indexOf(recipe);
-      const diffClass = recipe.difficulty === 'fácil' ? 'badge-diff-easy'
-        : recipe.difficulty === 'difícil' ? 'badge-diff-hard'
-        : 'badge-diff-medium';
-      const diffEmoji = recipe.difficulty === 'fácil' ? '😊' : recipe.difficulty === 'difícil' ? '💪' : '🤔';
-      const heartIcon = isSaved(recipe) ? '❤️' : '🤍';
-      const diffCardClass = recipe.difficulty === 'fácil' ? 'diff-easy'
-        : recipe.difficulty === 'difícil' ? 'diff-hard'
-        : 'diff-medium';
+  // Lógica en /assets/match.js (compartida con los tests)
+  const matchRecipes = () => FridgeMatch.matchRecipes(CATALOG, state.selected, currentMeal());
 
-      const card = document.createElement('div');
-      card.className = `recipe-card recipe-card-new ${diffCardClass}`;
-      card.style.animationDelay = `${i * 0.12}s`;
-      card.dataset.recipeIndex = i;
-      card.innerHTML = `
-        <div class="recipe-card-top">
-          <div class="recipe-name" style="cursor:pointer" onclick="showRecipeDetail(${i})">${escapeHtml(recipe.name)}</div>
-          <div style="display:flex;align-items:center;gap:6px">
-            <span class="badge badge-time">⏱️ ${recipe.time_minutes} min</span>
-            <button class="save-btn" onclick="event.stopPropagation();toggleSaveByIndex(${i},this)" title="Guardar">${heartIcon}</button>
-          </div>
-        </div>
-        <div class="recipe-meta" onclick="showRecipeDetail(${i})" style="cursor:pointer">
-          <span class="badge ${diffClass}">${diffEmoji} ${escapeHtml(recipe.difficulty)}</span>
-          ${toolBadgesHtml(recipe)}
-        </div>
-        <div class="recipe-key-ingredients" onclick="showRecipeDetail(${i})" style="cursor:pointer">
-          ${(recipe.key_ingredients || []).map(k => escapeHtml(k)).join(' · ')}
-        </div>
-        <div class="recipe-card-footer">
-          <span class="recipe-arrow" onclick="showRecipeDetail(${i})" style="cursor:pointer">Ver receta completa →</span>
-          <button class="recipe-change-btn" onclick="event.stopPropagation();replaceRecipe(${i})" title="Cambiar esta receta">↻ Cambiar</button>
-        </div>
-      `;
-      container.appendChild(card);
+  // Nombre histórico (antes llamaba a la IA): ahora busca en el catálogo, al instante
+  async function generateRecipes() {
+    try { await loadCatalog(); } catch { showIngredientsScreen(); return; }
+    state.results = matchRecipes();
+    state.shown = 0;
+    state.recipes = [];
+    posthog.capture('recipes_generated', {
+      recipe_count: state.results.length,
+      ready_count: state.results.filter(x => !x.missing.length).length,
+      ingredients_selected: state.selected.length,
+      meal: currentMeal() || 'cualquiera'
     });
+    renderRecipes();
+    showScreen('recipes');
+  }
+
+  const diffLabel = d => !d ? null : d <= 2 ? 'fácil' : d === 3 ? 'medio' : 'difícil';
+  const diffBadgeClass = d => d === 'fácil' ? 'badge-diff-easy' : d === 'difícil' ? 'badge-diff-hard' : 'badge-diff-medium';
+
+  // Receta del catálogo → formato que usan detalle, guardadas, compartir y lista de la compra
+  function toAppRecipe(r, missing = null) {
+    return {
+      id: r.id,
+      name: r.name,
+      time_minutes: r.time || null,
+      difficulty: diffLabel(r.difficulty),
+      key_ingredients: r.ingredients.filter(i => !CATALOG?.basicSet.has(i)).slice(0, 4).map(cap),
+      all_ingredients: r.lines,
+      steps: r.steps,
+      servings: r.servings || null,
+      image: r.image || null,
+      source: r.source,
+      meals: r.meals,
+      ingredients: r.ingredients,
+      missing
+    };
   }
 
   function renderRecipes() {
-    const subtitle = document.getElementById('recipesSubtitle');
-
-    const timeTxt = state.timeLimits.sort((a,b)=>a-b).join('/') + ' min';
-    const servingsTxt = state.servingsOptions.sort((a,b)=>a-b).join('-') + ' pers.';
-    const mealTxt = state.mealTypes.length > 0 ? ` · ${state.mealTypes.join('/')}` : '';
-    const dietNote = state.dietPrefs.length > 0 ? ` · ${state.dietPrefs.join(', ')}` : '';
-    const applianceTxt = state.mustUseTools.map(id => kitchenTool(id))
-      .filter(Boolean).map(t => ` · ${t.emoji} ${t.label}`).join('');
-    subtitle.textContent = `${state.ingredients.length} ingredientes · ${timeTxt} · ${servingsTxt}${mealTxt}${dietNote}${applianceTxt}`;
-
-    renderRecipeCards();
+    const meal = currentMeal();
+    const mealTxt = meal ? `${MEALS[meal].emoji} ${MEALS[meal].label}` : '🍽️ Cualquier comida';
+    const ready = state.results.filter(x => !x.missing.length).length;
+    document.getElementById('recipesSubtitle').textContent = !state.selected.length
+      ? `${mealTxt} · ${state.results.length} ideas para inspirarte`
+      : state.results.length
+        ? `${mealTxt} · ${state.results.length} recetas · ${ready} con todo lo que tienes`
+        : mealTxt;
+    const container = document.getElementById('recipeCards');
+    container.innerHTML = state.results.length ? '' : `
+      <div class="empty-state">
+        <div class="empty-state-icon">🤷</div>
+        <p>No hay recetas con esos ingredientes${meal ? ' para ' + MEALS[meal].label.toLowerCase() : ''}.<br>
+        Añade alguno más${meal ? ' o prueba con otra comida' : ''}.</p>
+      </div>`;
+    renderMoreRecipes();
   }
 
-  // ─────────────────────────────────────────────────────────
-  //  REPLACE SINGLE RECIPE
-  // ─────────────────────────────────────────────────────────
-  async function replaceRecipe(index) {
-    const card = document.querySelector(`.recipe-card[data-recipe-index="${index}"]`);
-    if (!card) return;
-
-    const btn = card.querySelector('.recipe-change-btn');
-    const originalBtnText = btn ? btn.textContent : '';
-    if (btn) { btn.disabled = true; btn.textContent = '...'; }
-    card.style.opacity = '0.45';
-    card.style.pointerEvents = 'none';
-
-    const excludeNames = state.recipes.map(r => r.name);
-
-    try {
-      const pantry = getPantry();
-      const data = await callRecipes({
-        ingredients: deduplicateIngredients([...state.ingredients, ...pantry]),
-        mustInclude: state.mustInclude,
-        dietPrefs: state.dietPrefs,
-        timeLimits: state.timeLimits,
-        servingsOptions: state.servingsOptions,
-        mealTypes: state.mealTypes,
-        tools: getTools(),
-        mustUseTools: state.mustUseTools,
-        count: 1,
-        excludeNames
-      });
-
-      if (data.recipes && data.recipes[0]) {
-        state.recipes[index] = data.recipes[0];
-        renderRecipes();
-      } else {
-        throw new Error('Respuesta vacía');
-      }
-    } catch (err) {
-      showToast(err?.status ? err.message : 'No se pudo cambiar la receta. Inténtalo de nuevo.');
-      if (card.isConnected) {
-        card.style.opacity = '';
-        card.style.pointerEvents = '';
-        if (btn) { btn.disabled = false; btn.textContent = originalBtnText; }
-      }
+  function renderMoreRecipes() {
+    const container = document.getElementById('recipeCards');
+    const next = state.results.slice(state.shown, state.shown + PAGE_SIZE);
+    for (const { recipe, missing } of next) {
+      const i = state.recipes.push(toAppRecipe(recipe, state.selected.length ? missing : null)) - 1;
+      container.appendChild(recipeCardEl(state.recipes[i], i));
     }
+    state.shown += next.length;
+    const more = document.getElementById('moreRecipesBtn');
+    const left = state.results.length - state.shown;
+    more.style.display = left > 0 ? '' : 'none';
+    more.textContent = `Ver más recetas (${left})`;
+  }
+
+  function recipeThumbHtml(recipe, cls = 'recipe-thumb') {
+    const ph = (recipe.meals || [])[0] === 'desayuno' && (recipe.meals || []).length === 1 ? '🥐' : '🍽️';
+    if (!recipe.image?.url) return `<div class="${cls} recipe-thumb-ph">${ph}</div>`;
+    return `<img class="${cls}" src="${escapeHtml(recipe.image.url)}" alt="" loading="lazy" decoding="async"
+      onerror="this.outerHTML='<div class=&quot;${cls} recipe-thumb-ph&quot;>${ph}</div>'">`;
+  }
+
+  function recipeCardEl(recipe, i) {
+    const card = document.createElement('div');
+    card.className = 'recipe-card catalog-card';
+    card.dataset.recipeIndex = i;
+    const m = recipe.missing;
+    const status = m === null
+      ? `<span class="rc-key">${recipe.key_ingredients.map(escapeHtml).join(' · ')}</span>`
+      : !m.length
+        ? '<span class="rc-ok">✅ Tienes todo</span>'
+        : `<span class="rc-missing">Te falta: ${m.slice(0, 3).map(escapeHtml).join(', ')}${m.length > 3 ? '…' : ''}</span>`;
+    card.innerHTML = `
+      ${recipeThumbHtml(recipe)}
+      <div class="rc-body">
+        <div class="recipe-name">${escapeHtml(recipe.name)}</div>
+        <div class="rc-meta">
+          ${recipe.time_minutes ? `<span class="badge badge-time">⏱️ ${recipe.time_minutes} min</span>` : ''}
+          ${recipe.difficulty ? `<span class="badge ${diffBadgeClass(recipe.difficulty)}">${escapeHtml(recipe.difficulty)}</span>` : ''}
+        </div>
+        ${status}
+      </div>
+      <button class="save-btn" title="Guardar">${isSaved(recipe) ? '❤️' : '🤍'}</button>`;
+    card.addEventListener('click', () => { state.detailReturn = 'recipes'; showRecipeDetail(i); });
+    card.querySelector('.save-btn').addEventListener('click', e => {
+      e.stopPropagation();
+      toggleSaveByIndex(i, e.currentTarget);
+    });
+    return card;
   }
 
   // ─────────────────────────────────────────────────────────
   //  RECIPE DETAIL
   // ─────────────────────────────────────────────────────────
-  // ─── Servings scaler state ───────────────────────────────
   let _detailRecipeIndex = null;
-  let _baseServings = 2;
-  let _currentServings = 2;
+  let _baseServings = 4;
+  let _currentServings = 4;
   let _baseIngredients = [];
 
   function scaleIngredientStr(str, from, to) {
@@ -4674,43 +3948,60 @@
       if (isNaN(val) || val === 0) return match;
       const scaled = val * ratio;
       if (scaled === Math.floor(scaled)) return scaled.toString();
-      // Round to nearest quarter
       const q = Math.round(scaled * 4) / 4;
       if (q === Math.floor(q)) return q.toString();
       return (Math.round(scaled * 10) / 10).toString();
     });
   }
 
+  // Ingredientes que faltan para esta receta (según lo marcado en Mi nevera)
+  function recipeMissing(recipe) {
+    if (Array.isArray(recipe.missing)) return recipe.missing;
+    const have = new Set(state.selected);
+    const basics = CATALOG?.basicSet || new Set();
+    return (recipe.ingredients || []).filter(i => !basics.has(i) && !have.has(i));
+  }
+  const lineIsMissing = FridgeMatch.lineIsMissing;
+  function ingredientItemsHtml(recipe, lines) {
+    const missing = Array.isArray(recipe.missing) ? recipe.missing : null;
+    return lines.map(l => {
+      const cls = !missing ? '' : lineIsMissing(l, missing) ? ' class="ing-missing"' : ' class="ing-have"';
+      return `<li${cls}>${escapeHtml(l)}</li>`;
+    }).join('');
+  }
+
   function changeServings(delta) {
     const next = _currentServings + delta;
-    if (next < 1 || next > 12) return;
+    if (next < 1 || next > 20) return;
     _currentServings = next;
-    // Update label
     const lbl = document.getElementById('scalerLabel');
-    if (lbl) lbl.textContent = `${_currentServings} persona${_currentServings !== 1 ? 's' : ''}`;
-    // Rescale ingredient list
+    if (lbl) lbl.textContent = `👤 ${_currentServings} persona${_currentServings !== 1 ? 's' : ''}`;
     const listEl = document.getElementById('detailIngList');
-    if (listEl) {
-      listEl.innerHTML = _baseIngredients
-        .map(i => `<li>${escapeHtml(scaleIngredientStr(i, _baseServings, _currentServings))}</li>`)
-        .join('');
+    const recipe = state.recipes[_detailRecipeIndex];
+    if (listEl && recipe) {
+      listEl.innerHTML = ingredientItemsHtml(recipe, _baseIngredients.map(i => scaleIngredientStr(i, _baseServings, _currentServings)));
     }
+  }
+
+  function wikibooksUrl(source) {
+    return 'https://es.wikibooks.org/wiki/' + source.split('/').map(p => encodeURIComponent(p.replace(/ /g, '_'))).join('/');
+  }
+
+  function renderRecipePhotoSection(recipe) {
+    const el = document.getElementById('recipePhotoSection');
+    el.innerHTML = recipe?.image?.url
+      ? `<img class="detail-hero" src="${escapeHtml(recipe.image.url)}" alt="${escapeHtml(recipe.name)}" onerror="this.remove()">`
+      : '';
   }
 
   function showRecipeDetail(index) {
     const recipe = state.recipes[index];
+    if (!recipe) return;
     state.currentRecipeIndex = index;
     _detailRecipeIndex = index;
-    _baseServings = state.servingsOptions[0] || 2;
+    _baseServings = recipe.servings || 4;
     _currentServings = _baseServings;
     _baseIngredients = recipe.all_ingredients || [];
-    resetChat();
-
-    const diffClass = recipe.difficulty === 'fácil' ? 'badge-diff-easy'
-      : recipe.difficulty === 'difícil' ? 'badge-diff-hard'
-      : 'badge-diff-medium';
-
-    const ingredientsHtml = _baseIngredients.map(i => `<li>${escapeHtml(i)}</li>`).join('');
 
     const stepsHtml = (recipe.steps || [])
       .map((step, i) => `
@@ -4720,15 +4011,26 @@
         </li>
       `).join('');
 
-    const applianceBadge = toolBadgesHtml(recipe, true);
+    const missing = recipe.missing;
+    const missingBanner = !Array.isArray(missing) ? ''
+      : missing.length
+        ? `<div class="missing-banner">🛒 Te falta: <b>${missing.map(escapeHtml).join(', ')}</b></div>`
+        : '<div class="missing-banner ok">✅ Tienes todo lo necesario</div>';
+    const mealBadges = (recipe.meals || []).map(m => MEALS[m] ? `<span class="badge badge-white">${MEALS[m].emoji} ${MEALS[m].label}</span>` : '').join('');
+    const credits = recipe.source ? `
+      <p class="recipe-credits">
+        Receta de <a href="${wikibooksUrl(recipe.source)}" target="_blank" rel="noopener">Wikilibros</a> (autores de Wikilibros),
+        licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Formato adaptado.
+        ${recipe.image ? `<br>Foto: ${escapeHtml(recipe.image.author)} · <a href="${escapeHtml(recipe.image.page)}" target="_blank" rel="noopener">${escapeHtml(recipe.image.license)}</a>, vía Wikimedia Commons.` : ''}
+      </p>` : '';
 
     document.getElementById('detailContent').innerHTML = `
       <div class="recipe-detail-header">
         <div class="recipe-detail-name">${escapeHtml(recipe.name)}</div>
         <div class="recipe-detail-meta">
-          <span class="badge badge-white">⏱️ ${recipe.time_minutes} min</span>
-          <span class="badge badge-white">${escapeHtml(recipe.difficulty)}</span>
-          ${applianceBadge}
+          ${recipe.time_minutes ? `<span class="badge badge-white">⏱️ ${recipe.time_minutes} min</span>` : ''}
+          ${recipe.difficulty ? `<span class="badge badge-white">${escapeHtml(recipe.difficulty)}</span>` : ''}
+          ${mealBadges}
         </div>
         <div class="servings-scaler">
           <button class="servings-scaler-btn" onclick="changeServings(-1)">−</button>
@@ -4737,11 +4039,13 @@
         </div>
       </div>
 
+      ${missingBanner}
+
       <div class="section-card">
         <h3>🛒 Ingredientes</h3>
-        <ul class="ingredient-list" id="detailIngList">${ingredientsHtml}</ul>
+        <ul class="ingredient-list" id="detailIngList">${ingredientItemsHtml(recipe, _baseIngredients)}</ul>
         <button class="btn-secondary" style="margin-top:14px;font-size:14px;padding:10px" onclick="showShoppingList(${index})">
-          🛍️ ¿Qué me falta?
+          🛍️ Lista de la compra
         </button>
       </div>
 
@@ -4757,13 +4061,14 @@
       <button class="btn-secondary" style="width:100%;margin-top:4px;font-size:15px;padding:14px;display:flex;align-items:center;justify-content:center;gap:8px" onclick="shareCurrentRecipe()">
         📤 Compartir receta
       </button>
+      ${credits}
     `;
 
-    // Update save heart in header
     document.getElementById('detailSaveBtn').textContent = isSaved(recipe) ? '❤️' : '🤍';
-    renderRecipePhotoSection(recipe.name);
+    document.getElementById('detailBackBtn').onclick = () => showScreen(state.detailReturn || 'recipes');
+    renderRecipePhotoSection(recipe);
 
-    posthog.capture('recipe_detail_opened', { recipe_name: recipe.name, tools_used: recipe.tools_used || [] });
+    posthog.capture('recipe_detail_opened', { recipe_name: recipe.name, recipe_id: recipe.id || null, missing: Array.isArray(missing) ? missing.length : null });
     showScreen('detail');
     requestWakeLock();
   }
@@ -4951,141 +4256,19 @@
   function isSaved(recipe) {
     return getSavedRecipes().some(r => r.name === recipe.name);
   }
-  // ─── RECIPE PHOTOS ──────────────────────────────────────
-  function getRecipePhotos() { return JSON.parse(localStorage.getItem('fridgeshot_recipe_photos') || '{}'); }
-  function getRecipePhoto(name) { return getRecipePhotos()[name] || null; }
-  function saveRecipePhotoData(name, base64) {
-    const p = getRecipePhotos(); p[name] = base64;
-    try {
-      localStorage.setItem('fridgeshot_recipe_photos', JSON.stringify(p));
-      return true;
-    } catch (e) {
-      // QuotaExceededError: localStorage lleno (~5 MB). No romper el flujo.
-      console.error('saveRecipePhotoData:', e);
-      return false;
-    }
+  // Las guardadas en la nube no llevan foto ni fuente: se completan desde el catálogo
+  function enrichFromCatalog(recipe) {
+    const c = CATALOG && (CATALOG.byId.get(recipe.id) || CATALOG.byName.get(String(recipe.name || '').toLowerCase()));
+    if (!c) return recipe;
+    const base = toAppRecipe(c);
+    return { ...base, ...recipe, image: recipe.image || base.image, source: recipe.source || base.source,
+      meals: recipe.meals || base.meals, servings: recipe.servings || base.servings, ingredients: recipe.ingredients || base.ingredients };
   }
-  function getRecipePhotoUrls() { return JSON.parse(localStorage.getItem('fridgeshot_recipe_photo_urls') || '{}'); }
-  function getRecipePhotoUrl(name) { return getRecipePhotoUrls()[name] || null; }
-  function saveRecipePhotoUrl(name, url) {
-    const u = getRecipePhotoUrls(); u[name] = url;
-    localStorage.setItem('fridgeshot_recipe_photo_urls', JSON.stringify(u));
-  }
-  function removeRecipePhotoUrl(name) {
-    const u = getRecipePhotoUrls(); delete u[name];
-    localStorage.setItem('fridgeshot_recipe_photo_urls', JSON.stringify(u));
-  }
-  function slugifyRecipeName(name) {
-    return name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '_').substring(0, 80);
-  }
-  function base64ToBlob(b64, mime) {
-    const bytes = atob(b64);
-    const arr = new Uint8Array(bytes.length);
-    for (let i = 0; i < bytes.length; i++) arr[i] = bytes.charCodeAt(i);
-    return new Blob([arr], { type: mime });
-  }
-  async function uploadPhotoToSupabase(recipeName, base64) {
-    if (!_currentUser) return null;
-    try {
-      const blob = base64ToBlob(base64, 'image/jpeg');
-      const path = `${_currentUser.id}/${slugifyRecipeName(recipeName)}.jpg`;
-      const { error } = await _supabase.storage.from('recipe-photos').upload(path, blob, { upsert: true, contentType: 'image/jpeg' });
-      if (error) { console.error('Photo upload:', error); showToast('Foto guardada localmente (fallo al subir a la nube)'); return null; }
-      return _supabase.storage.from('recipe-photos').getPublicUrl(path).data.publicUrl;
-    } catch (e) { console.error('Photo upload:', e); return null; }
-  }
-  async function deletePhotoFromSupabase(recipeName) {
-    if (!_currentUser) return;
-    try {
-      const path = `${_currentUser.id}/${slugifyRecipeName(recipeName)}.jpg`;
-      await _supabase.storage.from('recipe-photos').remove([path]);
-    } catch (e) { console.error('Photo delete:', e); }
-  }
-  function openRecipePhotoPicker() { document.getElementById('recipePhotoInput').click(); }
-  function handleRecipePhotoFile(file) {
-    if (!file || state.currentRecipeIndex === null) return;
-    const name = state.recipes[state.currentRecipeIndex].name;
-    resizeImage(file, 900).then(async base64 => {
-      if (!base64) { showToast('No se pudo procesar la imagen. Prueba con JPG o PNG.'); return; }
-      saveRecipePhotoData(name, base64);
-      renderRecipePhotoSection(name);
-      renderSavedList();
-      if (_currentUser) {
-        const url = await uploadPhotoToSupabase(name, base64);
-        if (url) {
-          saveRecipePhotoUrl(name, url);
-          _supabase.from('saved_recipes').update({ photo_url: url })
-            .eq('user_id', _currentUser.id).eq('name', name).then(() => {});
-        }
-      }
-    });
-  }
-  function renderRecipePhotoSection(recipeName) {
-    const container = document.getElementById('recipePhotoSection');
-    if (!container) return;
-    const photo = getRecipePhoto(recipeName);
-    const photoUrl = getRecipePhotoUrl(recipeName);
-    const photoSrc = photo ? `data:image/jpeg;base64,${photo}` : photoUrl;
-    if (photoSrc) {
-      container.innerHTML = `
-        <div class="recipe-photo-banner" onclick="openRecipePhotoPicker()">
-          <img src="${photoSrc}" alt="Foto del plato">
-          <button class="recipe-photo-change" onclick="event.stopPropagation();openRecipePhotoPicker()">📸 Cambiar foto</button>
-        </div>`;
-    } else {
-      container.innerHTML = `
-        <div class="recipe-photo-banner" onclick="openRecipePhotoPicker()">
-          <div class="recipe-photo-banner-empty">
-            <span>📸</span>
-            <span>Añade una foto de tu plato</span>
-          </div>
-        </div>
-        <button class="generate-photo-btn" id="generatePhotoBtn" onclick="generateRecipePhoto()">✨ Generar foto con IA</button>`;
-    }
-  }
-
-  async function generateRecipePhoto() {
-    if (state.currentRecipeIndex === null) return;
-    const recipe = state.recipes[state.currentRecipeIndex];
-    const btn = document.getElementById('generatePhotoBtn');
-    if (btn) { btn.disabled = true; btn.textContent = '⏳ Generando...'; }
-
-    try {
-      const data = await apiPost('/api/image', {
-        recipeName: recipe.name,
-        ingredients: recipe.key_ingredients?.length ? recipe.key_ingredients : (recipe.all_ingredients || [])
-      }, { timeoutMs: API_TIMEOUTS.image, retries: 0 });
-      if (!data.b64) throw new Error('Respuesta inesperada del servidor.');
-      // Recomprimir a 900px JPEG antes de guardar: localStorage tiene ~5 MB en total
-      const blob = base64ToBlob(data.b64, data.mime || 'image/jpeg');
-      const base64 = await resizeImage(blob, 900) || data.b64;
-      if (state.recipes[state.currentRecipeIndex]?.name !== recipe.name) return; // el usuario cambió de receta
-      if (!saveRecipePhotoData(recipe.name, base64)) {
-        showToast('No queda espacio en el dispositivo para guardar la foto. Borra alguna receta guardada.');
-      }
-      renderRecipePhotoSection(recipe.name);
-      renderSavedList();
-      posthog.capture('recipe_photo_generated', { recipe_name: recipe.name });
-      if (_currentUser && isSaved(recipe)) {
-        const url = await uploadPhotoToSupabase(recipe.name, base64);
-        if (url) {
-          saveRecipePhotoUrl(recipe.name, url);
-          _supabase.from('saved_recipes').update({ photo_url: url })
-            .eq('user_id', _currentUser.id).eq('name', recipe.name).then(() => {});
-        }
-      }
-    } catch (e) {
-      showToast(e.message || 'No se pudo generar la foto. Inténtalo de nuevo.');
-      if (btn) { btn.disabled = false; btn.textContent = '✨ Generar foto con IA'; }
-    }
-  }
-
   function toggleSaveCurrentRecipe() {
     if (state.currentRecipeIndex === null) return;
     const recipe = state.recipes[state.currentRecipeIndex];
     toggleSave(recipe);
     document.getElementById('detailSaveBtn').textContent = isSaved(recipe) ? '❤️' : '🤍';
-    renderRecipePhotoSection(recipe.name);
   }
   function toggleSaveByIndex(index, btn) {
     const recipe = state.recipes[index];
@@ -5096,16 +4279,15 @@
     let saved = getSavedRecipes();
     if (saved.some(r => r.name === recipe.name)) {
       saved = saved.filter(r => r.name !== recipe.name);
-      removeRecipePhotoUrl(recipe.name);
       showToast('Receta eliminada de guardadas');
       posthog.capture('recipe_unsaved', { recipe_name: recipe.name });
       if (_currentUser) {
         _supabase.from('saved_recipes').delete()
           .eq('user_id', _currentUser.id).eq('name', recipe.name).then(() => {});
-        deletePhotoFromSupabase(recipe.name);
       }
     } else {
-      saved.push({ ...recipe, savedAt: new Date().toISOString() });
+      const { missing, ...toStore } = recipe; // "lo que falta" depende del momento, no se guarda
+      saved.push({ ...toStore, savedAt: new Date().toISOString() });
       showToast('¡Receta guardada! ❤️');
       posthog.capture('recipe_saved', { recipe_name: recipe.name, difficulty: recipe.difficulty, time_minutes: recipe.time_minutes });
       if (_currentUser) {
@@ -5113,7 +4295,7 @@
           user_id: _currentUser.id, name: recipe.name,
           time_minutes: recipe.time_minutes || null, difficulty: recipe.difficulty || null,
           key_ingredients: recipe.key_ingredients || [], all_ingredients: recipe.all_ingredients || [],
-          steps: recipe.steps || [], appliance: recipe.appliance || 'ninguno'
+          steps: recipe.steps || [], appliance: 'ninguno'
         }, { onConflict: 'user_id,name' }).then(() => {});
       }
     }
@@ -5128,50 +4310,43 @@
     renderSavedList();
   }
   function renderSavedList() {
-    const all = getSavedRecipes().slice().reverse();
+    const all = getSavedRecipes().slice().reverse().map(enrichFromCatalog);
     const list = document.getElementById('savedList');
     const empty = document.getElementById('savedEmpty');
-    const search = (document.getElementById('savedSearch')?.value || '').toLowerCase().trim();
+    const search = _norm((document.getElementById('savedSearch')?.value || '').trim());
     let filtered = all;
     if (savedFilter === 'fácil') filtered = filtered.filter(r => r.difficulty === 'fácil');
     else if (savedFilter === 'medio') filtered = filtered.filter(r => r.difficulty === 'medio');
     else if (savedFilter === 'difícil') filtered = filtered.filter(r => r.difficulty === 'difícil');
-    else if (savedFilter === 'rapidas') filtered = filtered.filter(r => r.time_minutes <= 20);
-    if (search) filtered = filtered.filter(r => r.name.toLowerCase().includes(search));
+    else if (savedFilter === 'rapidas') filtered = filtered.filter(r => r.time_minutes && r.time_minutes <= 20);
+    if (search) filtered = filtered.filter(r => _norm(r.name).includes(search));
     list.innerHTML = '';
     if (filtered.length === 0) {
       empty.style.display = 'block';
       empty.querySelector('p').innerHTML = all.length === 0
-        ? 'Aún no has guardado recetas.<br>Toca ❤️ en cualquier receta para guardarla.'
+        ? 'Aún no has guardado recetas.<br>Toca 🤍 en cualquier receta para guardarla.'
         : 'No hay recetas que coincidan con el filtro.';
-    } else {
-      empty.style.display = 'none';
-      filtered.forEach(recipe => {
-        const diffClass = recipe.difficulty === 'fácil' ? 'badge-diff-easy'
-          : recipe.difficulty === 'difícil' ? 'badge-diff-hard' : 'badge-diff-medium';
-        const card = document.createElement('div');
-        card.className = 'recipe-card';
-        const savedPhoto = getRecipePhoto(recipe.name);
-        const savedPhotoUrl = getRecipePhotoUrl(recipe.name);
-        const thumbSrc = savedPhoto ? `data:image/jpeg;base64,${savedPhoto}` : savedPhotoUrl;
-        const thumbHtml = thumbSrc ? `<img class="saved-card-thumb" src="${thumbSrc}" alt="">` : '';
-        card.innerHTML = `
-          <div class="recipe-card-top">
-            ${thumbHtml}
-            <div style="flex:1;min-width:0">
-              <div class="recipe-name">${escapeHtml(recipe.name)}</div>
-              <div class="recipe-key-ingredients">${(recipe.key_ingredients || []).map(k => escapeHtml(k)).join(' · ')}</div>
-            </div>
-            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0">
-              <button class="save-btn" onclick="event.stopPropagation();removeSavedByName('${escapeHtml(recipe.name)}',this)" title="Eliminar">❤️</button>
-              <span class="badge badge-time">⏱️ ${recipe.time_minutes} min</span>
-            </div>
-          </div>
-          <div class="recipe-meta"><span class="badge ${diffClass}">${escapeHtml(recipe.difficulty)}</span></div>
-        `;
-        list.appendChild(card);
-      });
+      return;
     }
+    empty.style.display = 'none';
+    filtered.forEach(recipe => {
+      const card = document.createElement('div');
+      card.className = 'recipe-card catalog-card';
+      card.innerHTML = `
+        ${recipeThumbHtml(recipe)}
+        <div class="rc-body">
+          <div class="recipe-name">${escapeHtml(recipe.name)}</div>
+          <div class="rc-meta">
+            ${recipe.time_minutes ? `<span class="badge badge-time">⏱️ ${recipe.time_minutes} min</span>` : ''}
+            ${recipe.difficulty ? `<span class="badge ${diffBadgeClass(recipe.difficulty)}">${escapeHtml(recipe.difficulty)}</span>` : ''}
+          </div>
+          <span class="rc-key">${(recipe.key_ingredients || []).map(k => escapeHtml(k)).join(' · ')}</span>
+        </div>
+        <button class="save-btn" title="Quitar de guardadas">❤️</button>`;
+      card.addEventListener('click', () => openSavedRecipe(recipe.name));
+      card.querySelector('.save-btn').addEventListener('click', e => { e.stopPropagation(); removeSavedByName(recipe.name); });
+      list.appendChild(card);
+    });
   }
   function showSavedScreen() {
     savedFilter = 'todas';
@@ -5182,12 +4357,21 @@
     if (searchEl) searchEl.value = '';
     renderSavedList();
     showScreen('saved');
+    if (!CATALOG) loadCatalog().then(renderSavedList).catch(() => {}); // añade fotos al cargar
   }
-  function removeSavedByName(name, btn) {
-    let saved = getSavedRecipes().filter(r => r.name !== name);
-    persistSaved(saved);
+  function openSavedRecipe(name) {
+    const r = getSavedRecipes().find(x => x.name === name);
+    if (!r) return;
+    const i = state.recipes.push({ ...enrichFromCatalog(r), missing: null }) - 1;
+    state.detailReturn = 'saved';
+    showRecipeDetail(i);
+  }
+  function removeSavedByName(name) {
+    const r = getSavedRecipes().find(x => x.name === name);
+    if (!r) return;
+    toggleSave(r);
     renderSavedList();
-    showToast('Receta eliminada');
+    showUndoToast('Receta eliminada', () => { toggleSave(r); renderSavedList(); });
   }
 
   // ─────────────────────────────────────────────────────────
@@ -5201,13 +4385,16 @@
     posthog.capture('recipe_shared', { recipe_name: recipe.name });
     const text = [
       `🍽️ ${recipe.name}`,
-      `⏱️ ${recipe.time_minutes} min · ${recipe.difficulty}`,
+      [recipe.time_minutes && `⏱️ ${recipe.time_minutes} min`, recipe.difficulty].filter(Boolean).join(' · '),
       '',
       '🛒 Ingredientes:',
       ...(recipe.all_ingredients || []).map(i => `• ${i}`),
       '',
       '👨‍🍳 Preparación:',
-      ...(recipe.steps || []).map((s, i) => `${i + 1}. ${s.replace(/^Paso \d+:\s*/i, '')}`)
+      ...(recipe.steps || []).map((s, i) => `${i + 1}. ${s.replace(/^Paso \d+:\s*/i, '')}`),
+      '',
+      recipe.source ? `Receta de Wikilibros (CC BY-SA 4.0): ${wikibooksUrl(recipe.source)}` : '',
+      'Más recetas con lo que tienes en la nevera: https://fridgeshot.app'
     ].join('\n');
 
     const copyToClipboard = () => navigator.clipboard.writeText(text)
@@ -5242,36 +4429,17 @@
 
   function showShoppingList(index) {
     const recipe = state.recipes[index];
-    const allRecipeItems = recipe.all_ingredients || [];
-    const pantry = getPantry();
-    const available = new Set([
-      ...state.ingredients.map(i => i.toLowerCase().trim()),
-      ...pantry.map(i => i.toLowerCase().trim())
-    ]);
-
-    shoppingMissingItems = [];
-    let html = '';
-
-    allRecipeItems.forEach(item => {
-      const nameOnly = normalizeIngName(item);
-      // Check if any available ingredient covers this recipe item
-      const have = [...available].some(a => {
-        const normA = normalizeIngName(a);
-        // Direct containment match (bidirectional)
-        if (normA.includes(nameOnly) || nameOnly.includes(normA)) return true;
-        // Word overlap: any significant word from nameOnly found in available
-        return nameOnly.split(/\s+/).some(w => w.length > 3 && normA.includes(w));
-      });
-
-      if (!have) shoppingMissingItems.push(item);
-      html += `<div class="shopping-item">
+    const lines = recipe.all_ingredients || [];
+    const missing = recipeMissing(recipe);
+    shoppingMissingItems = lines.filter(l => lineIsMissing(l, missing));
+    const html = lines.map(item => {
+      const have = !lineIsMissing(item, missing);
+      return `<div class="shopping-item">
         <div class="shopping-dot ${have ? 'dot-have' : 'dot-missing'}"></div>
         <span>${escapeHtml(item)}</span>
       </div>`;
-    });
-
-    if (html === '') html = '<p style="color:var(--text-muted);font-size:14px;padding:12px 0">¡Tienes todos los ingredientes! 🎉</p>';
-
+    }).join('') + (shoppingMissingItems.length ? '' :
+      '<p style="color:var(--text-muted);font-size:14px;padding:12px 0">¡Tienes todos los ingredientes! 🎉</p>');
     document.getElementById('shoppingContent').innerHTML = html;
     document.getElementById('shoppingModal').classList.add('show');
   }
@@ -5288,452 +4456,18 @@
   }
 
   // ─────────────────────────────────────────────────────────
-  //  PANTRY (despensa permanente)
+  //  NAVEGACIÓN
   // ─────────────────────────────────────────────────────────
-  const PANTRY_SUGGESTIONS = [
-    'Aceite de oliva','Sal','Pimienta','Ajo','Cebolla','Pimentón','Comino',
-    'Orégano','Tomillo','Vinagre','Azúcar','Harina','Arroz','Pasta',
-    'Tomate frito','Caldo de pollo','Leche de coco','Salsa de soja',
-    'Mostaza','Ketchup','Mayonesa','Curry','Canela','Laurel','Perejil'
-  ];
-
-  const PANTRY_EMOJIS = {
-    'aceite de oliva':'🫙','sal':'🧂','pimienta':'🌶️','ajo':'🧄',
-    'cebolla':'🧅','pimentón':'🌶️','comino':'🌿','orégano':'🌿',
-    'tomillo':'🌿','laurel':'🍃','perejil':'🌿','curry':'🟡',
-    'canela':'🍂','vinagre':'🍶','azúcar':'🍬','harina':'🌾',
-    'arroz':'🍚','pasta':'🍝','tomate frito':'🍅','caldo de pollo':'🍲',
-    'leche de coco':'🥥','salsa de soja':'🥢','mostaza':'🟡',
-    'ketchup':'🍅','mayonesa':'🥄','mantequilla':'🧈','huevos':'🥚',
-    'leche':'🥛','queso':'🧀','limón':'🍋','tomate':'🍅','patata':'🥔',
-    'zanahoria':'🥕','cebollino':'🌿','cilantro':'🌿'
-  };
-  function getPantryEmoji(name) {
-    return PANTRY_EMOJIS[name.toLowerCase()] || '🧺';
-  }
-
-  function getPantry() {
-    return JSON.parse(localStorage.getItem('fridgeshot_pantry') || '[]');
-  }
-  function persistPantry(arr) {
-    localStorage.setItem('fridgeshot_pantry', JSON.stringify(arr));
-    if (_currentUser) syncPantryToCloud(arr);
-  }
-
-  async function syncPantryToCloud(pantryItems) {
-    const { error } = await _supabase.from('user_preferences').upsert({
-      user_id: _currentUser.id,
-      pantry_items: pantryItems
-    }, { onConflict: 'user_id' });
-    if (error) console.error('Error sincronizando despensa:', error.message);
-  }
-
-  let _kitchenReturnScreen = 'setup';
-  function showPantryScreen(returnTo = 'setup') {
-    _kitchenReturnScreen = returnTo;
-    renderPantryScreen();
-    showScreen('pantry');
-  }
-  function closeKitchenScreen() {
-    if (_kitchenReturnScreen === 'ingredients') renderPantryInIngredients();
-    showScreen(_kitchenReturnScreen);
-  }
-
-  function renderPantryScreen() {
-    const pantry = getPantry();
-    document.getElementById('pantryCount').textContent = pantry.length;
-    renderPantrySetupCard(); // keep setup card in sync
-    renderKitchenTools();
-
-    // Suggestions (skip already added)
-    const sugRow = document.getElementById('pantrySuggestions');
-    sugRow.innerHTML = '';
-    PANTRY_SUGGESTIONS.filter(s => !pantry.some(p => p.toLowerCase() === s.toLowerCase())).forEach(s => {
-      const btn = document.createElement('button');
-      btn.className = 'suggestion-chip';
-      btn.textContent = '+ ' + s;
-      btn.onclick = () => { addPantryByName(s); renderPantryScreen(); };
-      sugRow.appendChild(btn);
-    });
-
-    // Items grid
-    const container = document.getElementById('pantryItemsContainer');
-    container.innerHTML = '';
-    if (pantry.length === 0) {
-      container.innerHTML = `
-        <div class="pantry-empty">
-          <div class="pantry-empty-icon">🧺</div>
-          <p>Aún no tienes nada en la despensa.<br>Añade especias, aceites o básicos.</p>
-        </div>`;
-      return;
-    }
-    const grid = document.createElement('div');
-    grid.className = 'pantry-grid';
-    pantry.forEach((item, i) => {
-      const card = document.createElement('div');
-      card.className = 'pantry-item-card';
-      card.innerHTML = `
-        <span class="pantry-item-emoji">${getPantryEmoji(item)}</span>
-        <span class="pantry-item-name">${escapeHtml(item)}</span>
-        <button class="pantry-item-del" onclick="removePantryItem(${i})" title="Eliminar">✕</button>
-      `;
-      grid.appendChild(card);
-    });
-    container.appendChild(grid);
-  }
-
-  function updatePantryBadge(count) {
-    const badge = document.getElementById('pantryBadge');
-    if (!badge) return;
-    if (count > 0) {
-      badge.textContent = count;
-      badge.style.display = 'inline-block';
-    } else {
-      badge.style.display = 'none';
-    }
-  }
-
-  function renderPantrySetupCard() {
-    const pantry = getPantry();
-    const tools = getTools().map(kitchenTool).filter(Boolean);
-    updatePantryBadge(pantry.length + tools.length);
-    const preview = document.getElementById('pantrySetupPreview');
-    const sub = document.getElementById('pantrySetupSub');
-    if (!preview || !sub) return;
-    if (pantry.length === 0 && tools.length === 0) {
-      sub.textContent = 'Tus utensilios y básicos de despensa';
-      preview.innerHTML = '<span class="pantry-card-empty">Toca para añadir tus utensilios, especias y más...</span>';
-      return;
-    }
-    const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
-    sub.textContent = [
-      tools.length ? plural(tools.length, 'utensilio', 'utensilios') : '',
-      pantry.length ? plural(pantry.length, 'básico', 'básicos') : ''
-    ].filter(Boolean).join(' · ');
-    const chips = [...tools.map(t => `${t.emoji} ${t.label}`), ...pantry];
-    const MAX = 4;
-    const rest = chips.length - MAX;
-    preview.innerHTML = chips.slice(0, MAX).map(i => `<span class="pantry-preview-chip">${escapeHtml(i)}</span>`).join('') +
-      (rest > 0 ? `<span class="pantry-preview-more">+${rest} más</span>` : '');
-  }
-
-  function addPantryItem() {
-    const input = document.getElementById('newPantryItem');
-    const val = input.value.trim();
-    if (!val) return;
-    addPantryByName(val);
-    input.value = '';
-    input.focus();
-    renderPantryScreen();
-  }
-
-  function addPantryByName(name) {
-    const pantry = getPantry();
-    if (!pantry.some(p => p.toLowerCase() === name.toLowerCase())) {
-      pantry.push(name);
-      persistPantry(pantry);
-    }
-  }
-
-  function removePantryItem(index) {
-    const pantry = getPantry();
-    pantry.splice(index, 1);
-    persistPantry(pantry);
-    renderPantryScreen();
-    renderPantryInIngredients();
-  }
-
-  function renderPantryInIngredients() {
-    renderToolsInIngredients();
-    const pantry = getPantry();
-    const section = document.getElementById('pantryIngredientSection');
-    const list = document.getElementById('pantryIngList');
-
-    if (pantry.length === 0) { section.style.display = 'none'; return; }
-    section.style.display = 'block';
-    list.innerHTML = '';
-    pantry.forEach(item => {
-      const isMust = state.mustInclude.includes(item);
-      const row = document.createElement('div');
-      row.className = 'ing-row pantry';
-      row.dataset.pantry = item;
-      row.innerHTML = `
-        <button class="ing-must-btn${isMust ? ' active' : ''}"
-                onclick="toggleMustInclude('pantry','${escapeHtml(item).replace(/'/g, "\\'")}')"
-                title="Incluir sí o sí en la receta">★</button>
-        <div class="ing-row-main"><span class="ing-name">${escapeHtml(item)}</span></div>
-      `;
-      list.appendChild(row);
-    });
-  }
-
-  // ─────────────────────────────────────────────────────────
-  //  MI COCINA — utensilios (los ids deben coincidir con TOOLS en api/recipes.js)
-  // ─────────────────────────────────────────────────────────
-  const KITCHEN_TOOLS = [
-    { id: 'placa',      emoji: '🍳', label: 'Fuegos' },
-    { id: 'horno',      emoji: '♨️', label: 'Horno' },
-    { id: 'microondas', emoji: '⏲️', label: 'Microondas' },
-    { id: 'airfryer',   emoji: '🌬️', label: 'Air Fryer' },
-    { id: 'thermomix',  emoji: '🤖', label: 'Thermomix' },
-    { id: 'olla',       emoji: '🍲', label: 'Olla exprés' },
-    { id: 'batidora',   emoji: '🥤', label: 'Batidora' },
-  ];
-  function kitchenTool(id) { return KITCHEN_TOOLS.find(t => t.id === id); }
-
-  function getTools() {
-    try {
-      const arr = JSON.parse(localStorage.getItem('fridgeshot_tools') || '[]');
-      return Array.isArray(arr) ? arr.filter(id => kitchenTool(id)) : [];
-    } catch { return []; }
-  }
-  function persistTools(arr) {
-    localStorage.setItem('fridgeshot_tools', JSON.stringify(arr));
-    if (_currentUser) syncToolsToCloud(arr);
-  }
-  async function syncToolsToCloud(tools) {
-    const { error } = await _supabase.from('user_preferences').upsert({
-      user_id: _currentUser.id,
-      kitchen_tools: tools
-    }, { onConflict: 'user_id' });
-    if (error) console.error('Error sincronizando utensilios:', error.message);
-  }
-
-  function toggleKitchenTool(id) {
-    const tools = getTools();
-    const next = tools.includes(id) ? tools.filter(t => t !== id) : [...tools, id];
-    persistTools(next);
-    // Un utensilio que ya no tienes no puede ser obligatorio
-    state.mustUseTools = state.mustUseTools.filter(t => next.includes(t));
-    renderKitchenTools();
-    renderPantrySetupCard();
-    renderToolsInIngredients();
-    updateExpireNote();
-  }
-
-  function renderKitchenTools() {
-    const grid = document.getElementById('kitchenToolsGrid');
-    if (!grid) return;
-    const tools = getTools();
-    grid.innerHTML = KITCHEN_TOOLS.map(t => `
-      <div class="appliance-option${tools.includes(t.id) ? ' selected' : ''}" onclick="toggleKitchenTool('${t.id}')">
-        <span class="appliance-icon">${t.emoji}</span>
-        <span class="appliance-label">${t.label}</span>
-      </div>`).join('');
-  }
-
-  // Utensilios en la pantalla de ingredientes, con ★ para exigirlos en esta receta
-  function renderToolsInIngredients() {
-    const list = document.getElementById('toolsIngList');
-    if (!list) return;
-    const tools = getTools();
-    if (tools.length === 0) {
-      list.innerHTML = `
-        <div class="ing-row pantry" onclick="showPantryScreen('ingredients')" style="cursor:pointer">
-          <div class="ing-row-main"><span class="ing-name">+ Añade tus utensilios para recetas adaptadas a tu cocina</span></div>
-        </div>`;
-      return;
-    }
-    list.innerHTML = tools.map(kitchenTool).map(t => `
-      <div class="ing-row pantry" data-tool="${t.id}">
-        <button class="ing-must-btn${state.mustUseTools.includes(t.id) ? ' active' : ''}"
-                onclick="toggleMustUseTool('${t.id}')" title="Usar sí o sí en la receta">★</button>
-        <div class="ing-row-main"><span class="ing-name">${t.emoji} ${t.label}</span></div>
-      </div>`).join('');
-  }
-
-  function toggleMustUseTool(id) {
-    dismissStarHint();
-    state.mustUseTools = state.mustUseTools.includes(id)
-      ? state.mustUseTools.filter(t => t !== id)
-      : [...state.mustUseTools, id];
-    const btn = document.querySelector(`.ing-row[data-tool="${id}"] .ing-must-btn`);
-    if (btn) btn.classList.toggle('active', state.mustUseTools.includes(id));
-    updateExpireNote();
-  }
-
-  // Badges de los utensilios que usa una receta. Las guardadas antes de Mi cocina solo tienen `appliance`.
-  function toolBadgesHtml(recipe, white = false) {
-    const ids = recipe.tools_used?.length ? recipe.tools_used
-      : (recipe.appliance && recipe.appliance !== 'ninguno' ? [recipe.appliance] : []);
-    return ids.filter(id => id !== 'placa').map(kitchenTool).filter(Boolean).map(t => {
-      const cls = white ? 'badge-white' : t.id === 'thermomix' ? 'badge-appliance-thermomix' : 'badge-appliance';
-      return `<span class="badge ${cls}">${t.emoji} ${t.label}</span>`;
-    }).join('');
-  }
-
-  // ─────────────────────────────────────────────────────────
-  //  SESSION HISTORY
-  // ─────────────────────────────────────────────────────────
-  function getSessions() {
-    return JSON.parse(localStorage.getItem('fridgeshot_history') || '[]');
-  }
-  function persistSessions(arr) {
-    localStorage.setItem('fridgeshot_history', JSON.stringify(arr));
-  }
-
-  async function makeThumbnail(previewDataUrl) {
-    return new Promise(resolve => {
-      const img = new Image();
-      img.onload = () => {
-        const size = 60;
-        const canvas = document.createElement('canvas');
-        canvas.width = size; canvas.height = size;
-        const ctx = canvas.getContext('2d');
-        // cover crop
-        const ratio = Math.max(size / img.width, size / img.height);
-        const w = img.width * ratio, h = img.height * ratio;
-        ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
-        resolve(canvas.toDataURL('image/jpeg', 0.5));
-      };
-      img.onerror = () => resolve(null);
-      img.src = previewDataUrl;
-    });
-  }
-
-  async function saveSession() {
-    if (state.ingredients.length === 0) return;
-    const sessions = getSessions();
-    const thumbnail = state.images[0]?.preview
-      ? await makeThumbnail(state.images[0].preview)
-      : null;
-    const session = {
-      id: Date.now().toString(),
-      date: new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }),
-      photoCount: state.images.length,
-      thumbnail,
-      ingredients: [...state.ingredients],
-      recipes: []   // recipes added later when generated
-    };
-    // Remove oldest if >5
-    sessions.unshift(session);
-    if (sessions.length > 5) sessions.pop();
-    persistSessions(sessions);
-  }
-
-  function updateSessionWithRecipes(recipes) {
-    const sessions = getSessions();
-    if (sessions.length === 0) return;
-    sessions[0].recipes = recipes.map(r => ({ ...r }));
-    persistSessions(sessions);
-  }
-
-  function renderUploadHistory() {
-    const sessions = getSessions();
-    const section = document.getElementById('uploadHistorySection');
-    const list = document.getElementById('uploadHistoryList');
-    if (sessions.length === 0) { section.style.display = 'none'; return; }
-    section.style.display = 'block';
-    list.innerHTML = '';
-    sessions.slice(0, 3).forEach(session => {
-      const card = document.createElement('div');
-      card.className = 'upload-history-card';
-      card.onclick = () => loadSession(session);
-      const recipeLabel = session.recipes && session.recipes.length > 0
-        ? session.recipes.slice(0, 2).map(r => escapeHtml(r.name)).join(' · ') + (session.recipes.length > 2 ? ' +' + (session.recipes.length - 2) : '')
-        : escapeHtml(session.ingredients.slice(0, 4).join(', ')) + (session.ingredients.length > 4 ? '…' : '');
-      card.innerHTML = `
-        <div class="upload-history-thumb">${session.thumbnail ? `<img src="${escapeHtml(session.thumbnail)}" alt="">` : '🧊'}</div>
-        <div class="upload-history-info">
-          <div class="upload-history-date">${escapeHtml(session.date)} · ${session.photoCount} foto${session.photoCount > 1 ? 's' : ''}</div>
-          <div class="upload-history-ings">${recipeLabel}</div>
-        </div>
-        <span style="opacity:0.4;font-size:18px">›</span>
-      `;
-      list.appendChild(card);
-    });
-  }
-
-  function showHistoryScreen() {
-    const sessions = getSessions();
-    const list = document.getElementById('historyList');
-    const empty = document.getElementById('historyEmpty');
-    list.innerHTML = '';
-
-    if (sessions.length === 0) {
-      empty.style.display = 'block';
-    } else {
-      empty.style.display = 'none';
-      sessions.forEach(session => {
-        const card = document.createElement('div');
-        card.className = 'history-card';
-        card.onclick = () => loadSession(session);
-
-        const thumb = document.createElement('div');
-        thumb.className = 'history-thumb';
-        if (session.thumbnail) {
-          thumb.innerHTML = `<img src="${session.thumbnail}" alt="">`;
-        } else {
-          thumb.textContent = '🧊';
-        }
-
-        const info = document.createElement('div');
-        info.className = 'history-info';
-        const hasRecipes = session.recipes && session.recipes.length > 0;
-        const recipeNames = hasRecipes
-          ? session.recipes.map(r => escapeHtml(r.name)).join(' · ')
-          : '';
-        info.innerHTML = `
-          <div class="history-date">${escapeHtml(session.date)} · ${session.photoCount} foto${session.photoCount > 1 ? 's' : ''}</div>
-          <div class="history-ings">${escapeHtml(session.ingredients.slice(0, 5).join(', '))}${session.ingredients.length > 5 ? '…' : ''}</div>
-          ${hasRecipes ? `<div class="history-meta" style="color:var(--green);font-weight:600">🍽 ${recipeNames}</div>` : `<div class="history-meta">${session.ingredients.length} ingredientes · toca para regenerar</div>`}
-        `;
-
-        card.appendChild(thumb);
-        card.appendChild(info);
-        list.appendChild(card);
-      });
-    }
-    showScreen('history');
-  }
-
-  function loadSession(session) {
-    state.ingredients = [...session.ingredients];
-    state.mustInclude = [];
-    state.mustUseTools = [];
-    state.images = [];
-    if (session.recipes && session.recipes.length > 0) {
-      state.recipes = session.recipes;
-      renderRecipes();
-      showScreen('recipes');
-    } else {
-      state.recipes = [];
-      renderIngredients();
-      renderPantryInIngredients();
-      showScreen('ingredients');
-    }
-  }
-
   function startOver() {
-    state.images = [];
-    state.ingredients = [];
-    state.mustInclude = [];
-    state.mustUseTools = [];
-    state.recipes = [];
-    renderPhotoGrid();
-    document.getElementById('fileInputGallery').value = '';
-    document.getElementById('fileInputCamera').value = '';
-    showScreen('upload');
-  }
-
-  function goManual() {
-    state.images = [];
-    state.ingredients = [];
-    state.mustInclude = [];
-    state.mustUseTools = [];
-    state.recipes = [];
-    renderIngredients();
-    renderPantryInIngredients();
-    showScreen('ingredients');
-    setTimeout(() => document.getElementById('newIngredient')?.focus(), 400);
+    showIngredientsScreen();
   }
 
   // ─────────────────────────────────────────────────────────
   //  PANTALLA DE ERROR
   // ─────────────────────────────────────────────────────────
-  let errorReturnScreen = 'upload';
+  let errorReturnScreen = 'setup';
 
-  function showErrorScreen({ icon = '😵', title = 'Algo salió mal', msg, detail, retryLabel = 'Intentar de nuevo', returnScreen = 'upload' }) {
+  function showErrorScreen({ icon = '😵', title = 'Algo salió mal', msg, detail, retryLabel = 'Intentar de nuevo', returnScreen = 'setup' }) {
     errorReturnScreen = returnScreen;
     document.getElementById('error-screen-icon').textContent = icon;
     document.getElementById('error-screen-title').textContent = title;
@@ -5825,115 +4559,6 @@
     const banner = document.getElementById('installBanner');
     if (banner) banner.classList.remove('visible');
     localStorage.setItem('pwa_dismissed', '1');
-  }
-
-  // ─────────────────────────────────────────────────────────
-  //  CHAT
-  // ─────────────────────────────────────────────────────────
-  let _chatMessages = [];
-  let _chatRecipe = null;
-  let _chatSending = false;
-
-  function openChat() {
-    const recipe = state.recipes[_detailRecipeIndex];
-    if (!recipe) return;
-    posthog.capture('chat_opened', { recipe_name: recipe.name });
-    _chatRecipe = recipe;
-    document.getElementById('chatRecipeName').textContent = recipe.name;
-    document.getElementById('chatOverlay').classList.add('show');
-    setTimeout(() => document.getElementById('chatInput').focus(), 300);
-  }
-
-  function closeChat() {
-    document.getElementById('chatOverlay').classList.remove('show');
-  }
-
-  function resetChat() {
-    _chatMessages = [];
-    _chatRecipe = null;
-    const container = document.getElementById('chatMessages');
-    container.querySelectorAll('.chat-bubble-wrap').forEach(b => b.remove());
-    document.getElementById('chatEmpty').style.display = 'block';
-    document.getElementById('chatInput').value = '';
-    document.getElementById('chatSendBtn').disabled = true;
-  }
-
-  function renderChatMessages() {
-    const container = document.getElementById('chatMessages');
-    const empty = document.getElementById('chatEmpty');
-    container.querySelectorAll('.chat-bubble-wrap').forEach(b => b.remove());
-    if (_chatMessages.length === 0) {
-      empty.style.display = 'block';
-      return;
-    }
-    empty.style.display = 'none';
-    _chatMessages.forEach(msg => {
-      const wrap = document.createElement('div');
-      wrap.className = `chat-bubble-wrap ${msg.role === 'user' ? 'user' : 'bot'}`;
-      const bubble = document.createElement('div');
-      bubble.className = `chat-bubble ${msg.role === 'user' ? 'user' : 'bot'}`;
-      bubble.textContent = msg.content;
-      wrap.appendChild(bubble);
-      container.appendChild(wrap);
-    });
-    container.scrollTop = container.scrollHeight;
-  }
-
-  function addTypingIndicator() {
-    const container = document.getElementById('chatMessages');
-    document.getElementById('chatEmpty').style.display = 'none';
-    const wrap = document.createElement('div');
-    wrap.className = 'chat-bubble-wrap bot';
-    wrap.id = 'chatTyping';
-    const bubble = document.createElement('div');
-    bubble.className = 'chat-bubble typing';
-    bubble.textContent = 'El chef está pensando...';
-    wrap.appendChild(bubble);
-    container.appendChild(wrap);
-    container.scrollTop = container.scrollHeight;
-  }
-
-  function removeTypingIndicator() {
-    const el = document.getElementById('chatTyping');
-    if (el) el.remove();
-  }
-
-  async function sendChatMessage() {
-    const input = document.getElementById('chatInput');
-    const text = input.value.trim();
-    if (!text || _chatSending || !_chatRecipe) return;
-
-    _chatSending = true;
-    input.value = '';
-    document.getElementById('chatSendBtn').disabled = true;
-    input.disabled = true;
-
-    _chatMessages.push({ role: 'user', content: text });
-    renderChatMessages();
-    addTypingIndicator();
-
-    try {
-      const historyWithoutLast = _chatMessages.slice(0, -1);
-      const reply = await callChat(_chatRecipe, historyWithoutLast, text);
-      removeTypingIndicator();
-      _chatMessages.push({ role: 'assistant', content: reply });
-      renderChatMessages();
-    } catch (err) {
-      removeTypingIndicator();
-      _chatMessages.push({ role: 'assistant', content: 'Lo siento, no pude responder. ' + (err?.message || 'Inténtalo de nuevo.') });
-      renderChatMessages();
-    } finally {
-      _chatSending = false;
-      input.disabled = false;
-      document.getElementById('chatSendBtn').disabled = !input.value.trim();
-      input.focus();
-    }
-  }
-
-  async function callChat(recipe, messages, userMessage) {
-    const data = await apiPost('/api/chat', { recipe, messages, userMessage }, { timeoutMs: API_TIMEOUTS.chat });
-    if (!data.reply) throw new Error('No pude responder, inténtalo de nuevo.');
-    return data.reply;
   }
 
   // Cookie consent

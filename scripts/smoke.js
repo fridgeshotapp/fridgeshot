@@ -49,22 +49,25 @@ const checks = [
     const r = await req('GET', '/sw.js');
     if (r.status !== 200 || !/fridgeshot-v\d+/.test(r.text)) throw new Error(`HTTP ${r.status}`);
   }],
+  ['GET /data/recipes.json  (catálogo de recetas)', async () => {
+    const r = await req('GET', '/data/recipes.json');
+    if (r.status !== 200 || !r.json) throw new Error(`HTTP ${r.status}`);
+    const n = r.json.recipes?.length || 0;
+    if (n < 300) throw new Error(`solo ${n} recetas`);
+    return `${n} recetas`;
+  }],
   ['GET /manifest.json', async () => {
     const r = await req('GET', '/manifest.json');
     if (r.status !== 200 || !r.json) throw new Error(`HTTP ${r.status}`);
   }],
   ...[
-    ['/api/analyze', { imagesBase64: [] }],
-    ['/api/recipes', { ingredients: [] }],
-    ['/api/chat', {}],
-    ['/api/image', {}],
     ['/api/waitlist', { email: 'no-es-un-email' }],
   ].map(([path, body]) => [`POST ${path}  (validación → 400)`, async () => {
     const r = await req('POST', path, body);
     if (r.status === 429) return 'rate limited (ok)';
     if (r.status !== 400) throw new Error(`esperaba 400, recibido ${r.status}: ${r.text.slice(0, 150)}`);
   }]),
-  ['GET /api/health  (Supabase, Redis, OpenAI, env vars)', async () => {
+  ['GET /api/health  (Supabase, Redis, env vars)', async () => {
     const r = await req('GET', '/api/health');
     if (!r.json) throw new Error(`HTTP ${r.status}, respuesta no JSON`);
     if (!r.json.ok) throw new Error(JSON.stringify(r.json.checks));

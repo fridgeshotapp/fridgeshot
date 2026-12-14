@@ -1,6 +1,6 @@
 // api/_ratelimit.js
 // Helper compartido de rate limiting usando Upstash Redis
-// Límites por IP y por día para proteger los costes de OpenAI
+// Límites por IP para frenar abusos (waitlist, errores del navegador)
 
 const { Ratelimit } = require('@upstash/ratelimit');
 const { Redis } = require('@upstash/redis');
@@ -32,7 +32,7 @@ function getLimiter(key, requests, window) {
 // ── Respaldo en memoria ────────────────────────────────────────────────
 // Si Redis no está disponible, aplicamos el mismo límite por IP en la memoria de la
 // instancia. No es global (cada instancia de Vercel cuenta por separado y se reinicia
-// en cold start), pero evita que un fallo de Upstash deje los costes de OpenAI sin techo.
+// en cold start), pero evita que un fallo de Upstash deje los endpoints sin ningún límite.
 const UNIT_MS = { ms: 1, s: 1_000, m: 60_000, h: 3_600_000, d: 86_400_000 };
 function windowToMs(window) {
   const m = String(window).trim().match(/^(\d+)\s*(ms|s|m|h|d)$/);

@@ -1,0 +1,439 @@
+#!/usr/bin/env node
+// scripts/build-catalog.js — genera data/recipes.json, el catálogo de recetas de la app (sin IA).
+//
+// Fuente: Wikilibros en español, libro "Artes culinarias" (es.wikibooks.org), ~1.000 recetas
+// con licencia CC BY-SA 4.0. Las páginas usan la plantilla {{Artes culinarias/Datos de receta}}
+// (comensales, tiempo, dificultad, ingredientes con {{ing|...}}, pasos numerados), así que se
+// pueden parsear de forma fiable.
+// Fotos: la de la propia receta o, si no tiene, la imagen principal del artículo de Wikipedia
+// del plato (elegida por editores). Todas vienen de Wikimedia Commons con licencia libre; se
+// guarda autor + licencia para mostrar la atribución, que es obligatoria.
+//
+// Uso:  node scripts/build-catalog.js            (usa la caché de scripts/.cache si existe)
+//       node scripts/build-catalog.js --refresh  (vuelve a descargar todo)
+//
+// Las APIs de Wikimedia limitan la frecuencia: el script espera 1,5 s entre peticiones y
+// reintenta con backoff ante 429. Una descarga completa tarda ~3-4 minutos.
+
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..');
+const CACHE = path.join(__dirname, '.cache');
+const OUT = path.join(ROOT, 'data', 'recipes.json');
+const REFRESH = process.argv.includes('--refresh');
+const UA = { 'User-Agent': 'FridgeShotCatalogBuilder/1.0 (offline recipe catalog build script)' };
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function api(host, params) {
+  const url = `https://${host}/w/api.php?` + new URLSearchParams({ format: 'json', formatversion: '2', maxlag: '5', ...params });
+  for (let attempt = 0; attempt < 8; attempt++) {
+    await sleep(1500);
+    const r = await fetch(url, { headers: UA });
+    const text = await r.text();
+    try { return JSON.parse(text); } catch {
+      console.warn(`  ${host}: HTTP ${r.status}, reintento en ${10 * (attempt + 1)}s`);
+      await sleep(10_000 * (attempt + 1));
+    }
+  }
+  throw new Error(`${host}: demasiados reintentos`);
+}
+
+async function cached(name, fn) {
+  const file = path.join(CACHE, name);
+  if (!REFRESH && fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
+  const data = await fn();
+  fs.mkdirSync(CACHE, { recursive: true });
+  fs.writeFileSync(file, JSON.stringify(data));
+  return data;
+}
+
+// ── 1. Descarga ────────────────────────────────────────────────────────────────
+async function downloadWikibooks() {
+  const host = 'es.wikibooks.org';
+  const titles = [];
+  let cont = {};
+  do {
+    const j = await api(host, { action: 'query', list: 'allpages', apprefix: 'Artes culinarias/Recetas/', aplimit: '500', apfilterredir: 'nonredirects', ...cont });
+    titles.push(...j.query.allpages.map(p => p.title));
+    cont = j.continue || null;
+  } while (cont);
+  console.log(`Wikilibros: ${titles.length} páginas`);
+  const pages = [];
+  for (let i = 0; i < titles.length; i += 50) {
+    const j = await api(host, {
+      action: 'query', prop: 'revisions|categories|pageimages', rvprop: 'content', rvslots: 'main',
+      cllimit: 'max', piprop: 'name', titles: titles.slice(i, i + 50).join('|'),
+    });
+    for (const p of j.query.pages) {
+      pages.push({
+        title: p.title,
+        cats: (p.categories || []).map(c => c.title.replace(/^Categoría:/, '')),
+        image: p.pageimage || null,
+        text: p.revisions?.[0]?.slots?.main?.content || '',
+      });
+    }
+    process.stdout.write('.');
+  }
+  console.log();
+  return pages;
+}
+
+// Imagen principal del artículo de Wikipedia (es) para cada título: { título: archivo }
+async function wikipediaImages(titles) {
+  const out = {};
+  for (let i = 0; i < titles.length; i += 50) {
+    const batch = titles.slice(i, i + 50);
+    const j = await api('es.wikipedia.org', { action: 'query', prop: 'pageimages', piprop: 'name', redirects: '1', titles: batch.join('|') });
+    const alias = {};
+    for (const n of [...(j.query.normalized || []), ...(j.query.redirects || [])]) alias[n.to] = n.from;
+    for (const p of j.query.pages || []) {
+      if (!p.pageimage) continue;
+      let t = p.title;
+      while (alias[t] && !batch.includes(t)) t = alias[t];
+      out[t] = p.pageimage;
+    }
+    process.stdout.write('.');
+  }
+  console.log();
+  return out;
+}
+
+// Fotos revisadas a mano que no muestran el plato (ilustraciones, lugares, otro plato).
+const BAD_IMAGES = ['Stock_help', 'Allium_sativum', 'Hallstatt', 'HK_SW_', 'MedinaSidonia', 'Instant_miso_soup', 'Cherry_Vanilla_Malt',
+  'Bandera_de', 'EspañaLoc', 'Pound_layer_cake', 'Iglesia', 'Escudo', 'Mapa', 'Plaza', 'Retrato'];
+const isBadImage = f => BAD_IMAGES.some(b => f.replace(/ /g, '_').includes(b.replace(/ /g, '_')));
+
+// Búsqueda en Commons por nombre del plato. Solo acepta un archivo cuyo nombre EMPIECE por el
+// nombre del plato ("Pulpo a la gallega 2009.jpg" sí; "Iglesia colegial…" para "Colegial", no).
+const STOP = new Set(['de', 'del', 'la', 'el', 'los', 'las', 'con', 'en', 'al', 'a', 'y', 'o', 'estilo', 'olla', 'gm', 'microondas', 'receta', 'casero', 'casera']);
+const words = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 2 && !STOP.has(w) && !/^\d+$/.test(w));
+const plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\.[a-z]+$/, '').replace(/[^a-z0-9]+/g, ' ').trim();
+function goodSearchHit(name, file) {
+  if (!/\.(jpe?g|png|webp)$/i.test(file) || isBadImage(file)) return false;
+  return plain(file).startsWith(plain(name));
+}
+async function commonsSearch(names) {
+  const out = {};
+  for (const name of names) {
+    const want = words(name);
+    if (!want.length || want.length > 4) continue;
+    const j = await api('commons.wikimedia.org', { action: 'query', list: 'search', srsearch: `${name} filetype:bitmap`, srnamespace: '6', srlimit: '10' });
+    const hit = (j.query?.search || []).map(h => h.title.replace(/^File:/, ''))
+      .find(t => goodSearchHit(name, t));
+    if (hit) out[name] = hit;
+    process.stdout.write(hit ? '+' : '.');
+  }
+  console.log();
+  return out;
+}
+
+// Miniatura + autor + licencia de cada archivo de Commons: { archivo: {url, author, license, page} }
+async function commonsInfo(files) {
+  const out = {};
+  for (let i = 0; i < files.length; i += 50) {
+    const j = await api('commons.wikimedia.org', {
+      action: 'query', prop: 'imageinfo', iiprop: 'url|extmetadata|mime', iiurlwidth: '640',
+      iiextmetadatafilter: 'Artist|LicenseShortName|UsageTerms', titles: files.slice(i, i + 50).map(f => `File:${f}`).join('|'),
+    });
+    const alias = {};
+    for (const n of j.query.normalized || []) alias[n.to] = n.from;
+    for (const p of j.query.pages || []) {
+      const ii = p.imageinfo?.[0];
+      if (!ii || !/^image\/(jpeg|png|webp)/.test(ii.mime)) continue;
+      const m = ii.extmetadata || {};
+      const name = (alias[p.title] || p.title).replace(/^File:/, '');
+      out[name] = {
+        url: (ii.thumburl || ii.url).split('?')[0],
+        author: stripHtml(m.Artist?.value || '').slice(0, 80) || 'Autor desconocido',
+        license: m.LicenseShortName?.value || m.UsageTerms?.value || 'Licencia libre',
+        page: ii.descriptionurl,
+      };
+    }
+    process.stdout.write('.');
+  }
+  console.log();
+  return out;
+}
+
+// ── 2. Limpieza de wikitexto ───────────────────────────────────────────────────
+const stripHtml = s => s.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+
+// {{ing|nombre|texto}} → marcador ⟦nombre¦texto⟧ (se protege antes de partir por "|")
+const markIng = s => s.replace(/\{\{\s*ing\s*\|([^{}|]*)(?:\|([^{}]*))?\}\}/gi, (_, a, b) => `⟦${a.trim()}¦${(b || a).trim()}⟧`);
+
+function cleanText(s) {
+  s = s.replace(/<!--[\s\S]*?-->/g, '').replace(/<ref[^>]*\/>/gi, '').replace(/<ref[\s\S]*?<\/ref>/gi, '');
+  s = s.replace(/⟦[^¦⟧]*¦([^⟧]*)⟧/g, '$1');
+  for (let k = 0; k < 5; k++) s = s.replace(/\{\{[^{}]*\}\}/g, '');
+  s = s.replace(/\[\[(?:Archivo|File|Imagen|Image|Categoría|Category):[^\]]*\]\]/gi, '');
+  s = s.replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g, '$1').replace(/\[\[([^\]]*)\]\]/g, '$1');
+  s = s.replace(/\[https?:\/\/\S+\s+([^\]]*)\]/g, '$1').replace(/\[https?:\/\/\S+\]/g, '');
+  s = s.replace(/'''?/g, '').replace(/<br\s*\/?>/gi, ' ');
+  return stripHtml(s);
+}
+
+function templateParams(text) {
+  const start = text.search(/\{\{\s*Artes culinarias\/Datos de receta/i);
+  if (start < 0) return null;
+  // Fin de la plantilla: equilibrar llaves (dentro solo quedan {{...}} que no son ing)
+  let depth = 0, end = text.length;
+  for (let i = start; i < text.length - 1; i++) {
+    if (text[i] === '{' && text[i + 1] === '{') { depth++; i++; }
+    else if (text[i] === '}' && text[i + 1] === '}') { depth--; i++; if (depth === 0) { end = i - 1; break; } }
+  }
+  const body = text.slice(start, end);
+  const params = {};
+  const re = /\n\s*\|\s*([a-záéíóúñ ]+?)\s*=/gi;
+  const marks = [...body.matchAll(re)];
+  marks.forEach((m, idx) => {
+    const from = m.index + m[0].length;
+    const to = idx + 1 < marks.length ? marks[idx + 1].index : body.length;
+    params[m[1].toLowerCase().trim()] = body.slice(from, to).trim();
+  });
+  return { params, after: text.slice(end + 2) };
+}
+
+function parseMinutes(s) {
+  s = cleanText(s || '').toLowerCase();
+  if (!s) return null;
+  let min = 0, found = false;
+  const h = s.match(/(\d+(?:[.,]\d+)?)\s*(?:h\b|horas?)/);
+  if (h) { min += parseFloat(h[1].replace(',', '.')) * 60; found = true; }
+  if (/hora y media|h y media/.test(s)) { min += 30; }
+  const m = s.match(/(\d+)\s*(?:min|minutos?|')/);
+  if (m) { min += parseInt(m[1], 10); found = true; }
+  if (!found && /^\d+$/.test(s)) { min = parseInt(s, 10); found = true; }
+  if (!found && /media hora/.test(s)) { min = 30; found = true; }
+  if (!found && /(un|una) hora/.test(s)) { min = 60; found = true; }
+  if (/d[ií]as?\b/.test(s) && !h && !m) return null;
+  return found && min > 0 && min <= 24 * 60 ? Math.round(min) : null;
+}
+
+// ── 3. Ingredientes: normalización y grupos ────────────────────────────────────
+const SYNONYMS = {
+  'papa': 'patata', 'papas': 'patata', 'patatas': 'patata', 'aceite de oliva': 'aceite', 'aceite de girasol': 'aceite',
+  'aceite vegetal': 'aceite', 'huevos': 'huevo', 'yema': 'huevo', 'yemas': 'huevo', 'clara': 'huevo', 'claras': 'huevo',
+  'tomates': 'tomate', 'jitomate': 'tomate', 'cebollas': 'cebolla', 'cebolleta': 'cebolla', 'pimientos': 'pimiento',
+  'pimiento rojo': 'pimiento', 'pimiento verde': 'pimiento', 'morrón': 'pimiento', 'ajos': 'ajo', 'frijol': 'alubia',
+  'frijoles': 'alubia', 'judías': 'alubia', 'judía': 'alubia', 'alubias': 'alubia', 'porotos': 'alubia', 'poroto': 'alubia',
+  'garbanzos': 'garbanzo', 'lentejas': 'lenteja', 'guisantes': 'guisante', 'arvejas': 'guisante', 'arveja': 'guisante',
+  'ejote': 'judía verde', 'ejotes': 'judía verde', 'judías verdes': 'judía verde', 'vainita': 'judía verde', 'chaucha': 'judía verde',
+  'zanahorias': 'zanahoria', 'champiñones': 'champiñón', 'setas': 'seta', 'hongos': 'seta', 'calabacines': 'calabacín',
+  'zapallito': 'calabacín', 'zapallo': 'calabaza', 'berenjenas': 'berenjena', 'espinacas': 'espinaca', 'puerros': 'puerro',
+  'nata': 'nata', 'crema de leche': 'nata', 'crema': 'nata', 'manteca': 'mantequilla', 'margarina': 'mantequilla',
+  'queso rallado': 'queso', 'queso fresco': 'queso', 'queso parmesano': 'queso', 'parmesano': 'queso', 'mozzarella': 'queso',
+  'pollos': 'pollo', 'pechuga de pollo': 'pollo', 'pechuga': 'pollo', 'gallina': 'pollo', 'carne de res': 'ternera',
+  'res': 'ternera', 'vaca': 'ternera', 'carne picada': 'carne picada', 'carne molida': 'carne picada', 'carne': 'ternera',
+  'cerdo': 'cerdo', 'lomo': 'cerdo', 'costilla': 'cerdo', 'costillas': 'cerdo', 'panceta': 'beicon', 'bacon': 'beicon',
+  'tocino': 'beicon', 'jamón serrano': 'jamón', 'jamón york': 'jamón', 'jamón cocido': 'jamón', 'langostinos': 'gambas',
+  'langostino': 'gambas', 'gamba': 'gambas', 'camarones': 'gambas', 'camarón': 'gambas', 'almejas': 'almeja',
+  'mejillones': 'mejillón', 'calamares': 'calamar', 'limones': 'limón', 'naranjas': 'naranja', 'manzanas': 'manzana',
+  'plátanos': 'plátano', 'banana': 'plátano', 'guineo': 'plátano', 'aceitunas': 'aceituna', 'olivas': 'aceituna',
+  'pimienta negra': 'pimienta', 'pimienta blanca': 'pimienta', 'pimentón dulce': 'pimentón', 'pimentón picante': 'pimentón',
+  'ají': 'guindilla', 'chile': 'guindilla', 'chiles': 'guindilla', 'ají amarillo': 'guindilla', 'ají panca': 'guindilla',
+  'arroz blanco': 'arroz', 'fideos': 'pasta', 'macarrones': 'pasta', 'espaguetis': 'pasta', 'tallarines': 'pasta',
+  'spaghetti': 'pasta', 'harina de trigo': 'harina', 'pan rallado': 'pan rallado', 'miga de pan': 'pan', 'pan duro': 'pan',
+  'vino blanco': 'vino', 'vino tinto': 'vino', 'caldo de pollo': 'caldo', 'caldo de carne': 'caldo', 'caldo de verduras': 'caldo',
+  'pastilla de caldo': 'caldo', 'cubito de caldo': 'caldo', 'perejil fresco': 'perejil', 'hierbabuena': 'menta',
+  'maíz': 'maíz', 'choclo': 'maíz', 'elote': 'maíz', 'palta': 'aguacate', 'atún en lata': 'atún', 'bonito': 'atún',
+  'merluza': 'pescado blanco', 'pescadilla': 'pescado blanco', 'pescado': 'pescado blanco', 'leche entera': 'leche',
+  'yogures': 'yogur', 'yogurt': 'yogur', 'nueces': 'nuez', 'almendras': 'almendra', 'pasas': 'pasa', 'repollo': 'col',
+  'lombarda': 'col', 'pepinos': 'pepino', 'lechugas': 'lechuga', 'chorizos': 'chorizo', 'salchichas': 'salchicha',
+  'limon': 'limón', 'champiñon': 'champiñón', 'champignon': 'champiñón', 'champignones': 'champiñón', 'maizena': 'maicena',
+  'fideo': 'pasta', 'macarrón': 'pasta', 'piñones': 'piñón', 'carne de cerdo': 'cerdo', 'chuletas de cerdo': 'cerdo', 'chuleta de cerdo': 'cerdo',
+  'queso mozzarella': 'queso', 'clavo de olor': 'clavo', 'paprika': 'pimentón', 'cebollín': 'cebolla', 'cebolla china': 'cebolla',
+  'cebolla morada': 'cebolla', 'chalota': 'cebolla', 'habichuelas': 'judía verde', 'camote': 'boniato', 'batata': 'boniato',
+  'salsa de tomate': 'tomate frito', 'pasta de tomate': 'tomate frito', 'tomate triturado': 'tomate', 'soya': 'salsa de soja',
+  'sillao': 'salsa de soja', 'salsa de soya': 'salsa de soja', 'maní': 'cacahuete', 'ajonjolí': 'sésamo', 'manteca de cerdo': 'manteca de cerdo',
+  'polvo para hornear': 'levadura', 'polvo de hornear': 'levadura', 'jalapeño': 'guindilla', 'ñora': 'pimiento', 'kión': 'jengibre',
+  'choclo desgranado': 'maíz', 'harina de maíz': 'harina de maíz', 'perejil picado': 'perejil', 'ternasco': 'cordero', 'jarrete': 'ternera',
+  'azúcar moreno': 'azúcar', 'azúcar glas': 'azúcar', 'sal gruesa': 'sal', 'agua caliente': 'agua', 'agua fría': 'agua',
+};
+const IGNORE = new Set(['opcional', 'al gusto', 'hielo', 'agua', 'sal']);
+// Básicos que se suponen en cualquier cocina: no cuentan como "te falta".
+const BASICS = new Set(['sal', 'agua', 'aceite', 'pimienta', 'azúcar', 'vinagre', 'harina']);
+
+const GROUPS = {
+  'Verduras y hortalizas': ['tomate', 'cebolla', 'ajo', 'pimiento', 'patata', 'zanahoria', 'calabacín', 'berenjena', 'espinaca', 'lechuga', 'pepino', 'puerro', 'champiñón', 'seta', 'calabaza', 'col', 'coliflor', 'brócoli', 'judía verde', 'guisante', 'apio', 'alcachofa', 'espárrago', 'maíz', 'aguacate', 'nabo', 'remolacha', 'boniato', 'haba', 'acelga', 'rábano', 'yuca', 'guindilla'],
+  'Carne': ['pollo', 'ternera', 'cerdo', 'carne picada', 'cordero', 'conejo', 'pavo', 'chorizo', 'jamón', 'beicon', 'morcilla', 'salchicha', 'longaniza', 'butifarra', 'hígado', 'pato', 'cabrito', 'chicharrón'],
+  'Pescado y marisco': ['pescado blanco', 'bacalao', 'atún', 'salmón', 'sardina', 'anchoa', 'boquerón', 'gambas', 'calamar', 'sepia', 'pulpo', 'mejillón', 'almeja', 'surimi', 'trucha', 'dorada', 'lubina', 'caballa', 'rape'],
+  'Huevos y lácteos': ['huevo', 'leche', 'queso', 'nata', 'mantequilla', 'yogur'],
+  'Despensa': ['arroz', 'pasta', 'pan', 'pan rallado', 'garbanzo', 'lenteja', 'alubia', 'aceituna', 'caldo', 'tomate frito', 'harina', 'avena', 'levadura', 'maicena', 'mayonesa', 'mostaza', 'ketchup', 'vino', 'cerveza', 'almendra', 'nuez', 'pasa', 'cacao', 'chocolate', 'miel', 'mermelada', 'piñón', 'cacahuete', 'maní', 'sésamo', 'ajonjolí', 'tortilla de trigo'],
+  'Fruta': ['limón', 'naranja', 'manzana', 'plátano', 'pera', 'fresa', 'piña', 'melocotón', 'uva', 'mango', 'coco', 'cereza', 'kiwi', 'higo'],
+  'Especias y hierbas': ['perejil', 'laurel', 'pimentón', 'orégano', 'comino', 'canela', 'cilantro', 'azafrán', 'tomillo', 'romero', 'albahaca', 'menta', 'nuez moscada', 'clavo', 'jengibre', 'cúrcuma', 'anís', 'vainilla', 'curry', 'eneldo'],
+};
+const GROUP_OF = Object.fromEntries(Object.entries(GROUPS).flatMap(([g, list]) => list.map(i => [i, g])));
+
+function normIng(raw) {
+  let s = raw.toLowerCase().replace(/#.*$/, '').replace(/[()]/g, '').replace(/\s+/g, ' ').trim();
+  if (SYNONYMS[s]) return SYNONYMS[s];
+  if (GROUP_OF[s] || BASICS.has(s)) return s;
+  // plural simple: "zanahorias" → "zanahoria", "limones" → "limón" (si el singular es conocido)
+  const sing = [s.replace(/es$/, ''), s.replace(/s$/, '')].find(x => x !== s && (GROUP_OF[x] || SYNONYMS[x]));
+  if (sing) return SYNONYMS[sing] || sing;
+  // Prefijo conocido más largo: "carne picada de cerdo" → "carne picada", "jamón picado" → "jamón"
+  const w = s.split(' ');
+  for (let n = w.length - 1; n >= 1; n--) {
+    const pre = w.slice(0, n).join(' ');
+    if (SYNONYMS[pre] || GROUP_OF[pre] || BASICS.has(pre)) return SYNONYMS[pre] || pre;
+  }
+  return s;
+}
+
+// Para páginas sin {{ing}}: buscar ingredientes conocidos dentro de cada línea
+const KNOWN = [...new Set([...Object.keys(GROUP_OF), ...Object.keys(SYNONYMS), ...BASICS])].sort((a, b) => b.length - a.length);
+const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const KNOWN_RE = KNOWN.map(k => [k, new RegExp(`(^|[^a-záéíóúñü])${escapeRe(k)}($|[^a-záéíóúñü])`, 'i')]);
+function scanLine(line) {
+  let rest = line.toLowerCase();
+  const found = [];
+  for (const [k, re] of KNOWN_RE) if (re.test(rest)) { found.push(normIng(k)); rest = rest.replace(re, '$1 $2'); }
+  return found;
+}
+
+// ── 4. Clasificación: desayuno / comida / cena ─────────────────────────────────
+const EXCLUDE_CATS = new Set(['Postre', 'Bebidas', 'Bebidas alcohólicas', 'Salsa', 'Tarta', 'Conservación', 'Bechamel', 'Flan', 'Vino', 'Cócteles', 'Licores', 'Helados', 'Mermeladas', 'Dulces de Venezuela']);
+const EXCLUDE_TITLE = /\b(salsa|mermelada|licor|helado|compota|almíbar|cóctel|coctel|ponche|sangría|horchata|zumo|jugo|jarabe|refresco|limonada|batido de|aguardiente|mistela|vermut|conserva|encurtid|aceitunas?|mojo|alioli|ajoaceite|bechamel|mayonesa|vinagreta|aliño|adobo|adobado|turrón|mazapán|flan|natillas|arroz con leche|pudin|pudding|mousse|tarta|pastel|bombón|caramelo|dulce de|chicha|agua de|té |café|infusión|masa para|masa de|bizcocho borracho|sorbete|granizado|caldo de|fondo de|leche frita|crema catalana|torrijas|galletas? de navidad)\b/i;
+const BREAKFAST_CATS = new Set(['Bizcocho', 'Pan', 'Recetas de pan', 'Avena', 'Panificadora', 'Desayuno', 'Desayunos']);
+const BREAKFAST_TITLE = /\b(tostadas?|magdalenas?|churros?|porras|bizcochos?|tortitas?|crepes?|crêpes?|filloas?|porridge|gachas|avena|batido|huevos? revueltos?|sándwich|sandwich|mollete|pan con tomate|pan tumaca|galletas?|rosquillas?|rosquetes?|ensaimadas?|croissants?|cruasán|muffins?|granola|yogur|bollos?|panecillos?|buñuelos?|arepas?|empanadillas? dulces?|tortas? de aceite|pan de|pan casero|pan integral|bagels?|gofres?|waffles?|tortilla francesa|huevos? fritos?|huevos? pasados?|huevos? cocidos?|migas)\b/i;
+const HEAVY_CATS = new Set(['Legumbres', 'Platos de arroz', 'Arroz', 'Garbanzos', 'Lentejas', 'Judías', 'Recetas en olla a presión']);
+const HEAVY_TITLE = /\b(cocido|fabada|potaje|paella|arroz|guiso|guisado|estofado|lentejas|garbanzos|alubias|judiones|callos|olla|puchero|caldereta|asado|fideuá|migas|gazpacho manchego|cordero|cabrito|lechazo|rabo|carrillada|pote|escudella|feijoada|chili)\b/i;
+
+const HARD_EXCLUDE = /\b(salsa|flan|borracho|tocino de cielo|relleno|para sushi|arroz para|masa|natillas|tarta|mousse|helado|mermelada|licor|leche de|regañás|picatostes|croutons|caldo|fondo|sofrito|arroz con leche|dulce de leche|suspiros?|merengue|pasta brisa|pasta quebrada|hojaldre|arreglos|crema de mantequilla|crema inglesa|crema bávara|crema de limón|almíbar|glaseado|cobertura)\b/i;
+const MAIN_CATS = new Set(['Primer plato', 'Segundo plato', 'Plato único', 'Plato de destino']);
+// Bebidas, chucherías, compotas y postres que no son desayuno, comida ni cena
+const NOT_A_MEAL = /\b(bebida|refresco|naranjada|limonada|c[óo]cteles?|guarapita|submarino|papel[óo]n|atol|gominolas?|caramelo|confitura|crema pastelera|membrillos?|yemas|huevos reales|trufas|melocotones|peras al vino|manzanas asadas|wonderful|sour)\b/i;
+// Desayuno solo con prueba clara: el nombre EMPIEZA por algo típico de desayuno
+const BREAKFAST_START = /^(tostadas?|magdalenas?|churros?|porras|bizcoch|tortitas?|crepes?|cr[êe]pes?|filloas?|frixuelos?|porridge|gachas|avena|batido|huevos? (revueltos?|fritos?|pasados?|cocidos?|a la plancha)|revuelto|tortilla francesa|s[áa]ndwich|club sandwich|mollete|pan( |$)|panecillos?|galletas?|rosquill|rosquetes?|ensaimadas?|croissants?|cruas[áa]n|muffins?|granola|yogur|bollos?|bu[ñn]uelos?|arepas?|cocas?( |$)|mona( |$)|rollos?( |$)|fritillas?|orelletes?|mantecados?|polvorones?|pastelitos?|rosegones?|tortas?( |$)|dobladitas?|quesadilla|congretes?|leicaj|jal[áa]|chip[áa]|gofres?|waffles?|bagels?|pain )/i;
+const SAVORY_BREAKFAST = /^(huevos?|revuelto|tortilla|s[áa]ndwich|club|arepa|quesadilla|crep|pan (de|con) tomate|tostadas?)/i;
+const SAVORY_NAME = /\b(verduras?|cebolla|tomate|espinacas?|pimientos?|sardinas?|carne|at[úu]n|bacalao|jam[óo]n|chorizo|pollo|queso)\b/i;
+const SAVORY_VEG = new Set(['cebolla', 'tomate', 'espinaca', 'guisante', 'pimiento', 'calabacín', 'berenjena', 'acelga', 'puerro', 'col', 'alcachofa']);
+
+function classify(title, cats, ingredients) {
+  const c = new Set(cats);
+  const name = title.toLowerCase().trim();
+  if (HARD_EXCLUDE.test(name) || NOT_A_MEAL.test(name) || name.length < 4) return [];
+  const isMain = [...c].some(x => MAIN_CATS.has(x));
+  const meatFish = ingredients.some(i => ['Carne', 'Pescado y marisco'].includes(GROUP_OF[i]));
+  const heavy = [...c].some(x => HEAVY_CATS.has(x)) || HEAVY_TITLE.test(name);
+  const startsBreakfast = BREAKFAST_START.test(name) && !heavy;
+  const breakfastCat = [...c].some(x => BREAKFAST_CATS.has(x)) && !isMain && !meatFish;
+  const sweet = !isMain && !meatFish
+    && ingredients.some(i => ['azúcar', 'miel', 'chocolate', 'cacao', 'leche condensada'].includes(i))
+    && !ingredients.some(i => ['cebolla', 'ajo', 'pimiento', 'tomate'].includes(i));
+
+  // Dulces: solo si son de desayuno (bizcochos, rosquillas, magdalenas…); el resto son postres
+  if (sweet) return startsBreakfast || breakfastCat ? ['desayuno'] : [];
+  const excluded = [...c].some(x => EXCLUDE_CATS.has(x)) || EXCLUDE_TITLE.test(name);
+  if (excluded) return startsBreakfast ? ['desayuno'] : [];
+  // Salados de desayuno (huevos, sándwich, arepa…) también valen para cenar; los que llevan
+  // carne, pescado o verdura (cocas de verduras, pan de carne, torta de sardinas…) son comida/cena
+  if (startsBreakfast) {
+    if (SAVORY_BREAKFAST.test(name)) return ['desayuno', 'cena'];
+    if (meatFish || ingredients.some(i => SAVORY_VEG.has(i)) || SAVORY_NAME.test(name)) return ['comida', 'cena'];
+    return ['desayuno'];
+  }
+  return heavy ? ['comida'] : ['comida', 'cena'];
+}
+
+// ── 5. Parseo de cada receta ───────────────────────────────────────────────────
+const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+
+function parseRecipe(page) {
+  const name = page.title.split('/').pop().trim();
+  const marked = markIng(page.text);
+  const tp = templateParams(marked);
+  if (!tp) return null;
+  const { params, after } = tp;
+
+  const ingLines = (params.ingredientes || '').split('\n').map(l => l.trim()).filter(l => /^[*#]/.test(l));
+  const lines = [], ings = new Set();
+  for (const l of ingLines) {
+    const tagged = [...l.matchAll(/⟦([^¦⟧]*)¦/g)].map(m => normIng(m[1]));
+    const text = cleanText(l.replace(/^[*#:\s]+/, ''));
+    if (!text || text.length > 160) continue;
+    lines.push(text);
+    for (const i of (tagged.length ? tagged : scanLine(text))) if (i && !IGNORE.has(i) && i.length < 30) ings.add(i);
+  }
+
+  let procText = params.procedimiento || params.preparación || params.preparacion || '';
+  if (!cleanText(procText)) {
+    const sec = after.match(/==+\s*(?:Prepara|Elabora|Procedimiento|Modo de prepara)[^=]*==+([\s\S]*?)(?:\n==|$)/i);
+    if (sec) procText = sec[1];
+  }
+  let steps = procText.split('\n').filter(l => /^\s*#/.test(l)).map(l => cleanText(l.replace(/^\s*#+[:*]?/, '')));
+  if (!steps.length) steps = procText.split(/\n\s*\n|\n\*/).map(cleanText);
+  steps = steps.filter(s => s.length > 8);
+
+  if (lines.length < 2 || ings.size < 2 || !steps.length) return null;
+  const meals = classify(name, page.cats, [...ings]);
+  if (!meals.length) return null;
+
+  const servings = parseInt(cleanText(params.comensales || '').match(/\d+/)?.[0] || '', 10) || null;
+  const difficulty = Math.min(5, Math.max(1, parseInt(cleanText(params.dificultad || '').match(/\d/)?.[0] || '', 10) || 0)) || null;
+  const imgFile = page.image || marked.match(/\[\[(?:Archivo|File|Imagen|Image):([^|\]]+)/i)?.[1]?.trim() || null;
+  const wikipedia = marked.match(/\{\{\s*wikipedia\s*\|([^}|]+)/i)?.[1]?.trim() || name;
+
+  return {
+    id: slug(name), name, meals,
+    time: parseMinutes(params.tiempo), servings: servings && servings <= 30 ? servings : null, difficulty,
+    ingredients: [...ings], lines, steps,
+    source: page.title, _img: imgFile, _wp: wikipedia,
+    region: page.cats.find(c => /^(Gastronomía|Cocina) d/.test(c))?.replace(/^(Gastronomía|Cocina) (de |del |de la )?/, '') || null,
+  };
+}
+
+// ── main ───────────────────────────────────────────────────────────────────────
+(async () => {
+  const pages = await cached('wikibooks.json', downloadWikibooks);
+  let recipes = pages.map(parseRecipe).filter(Boolean);
+  // ids únicos
+  const seen = new Set();
+  recipes = recipes.filter(r => !seen.has(r.id) && seen.add(r.id));
+  console.log(`Recetas válidas: ${recipes.length} de ${pages.length} páginas`);
+
+  const needWp = [...new Set(recipes.filter(r => !r._img).map(r => r._wp))];
+  const wp = await cached('wikipedia-images.json', () => { console.log(`Wikipedia: buscando foto para ${needWp.length} platos`); return wikipediaImages(needWp); });
+  for (const r of recipes) if (!r._img && wp[r._wp] && !isBadImage(wp[r._wp])) r._img = wp[r._wp];
+  const needSearch = recipes.filter(r => !r._img).map(r => r.name);
+  const cs = await cached('commons-search.json', () => { console.log(`Commons: buscando foto para ${needSearch.length} platos`); return commonsSearch(needSearch); });
+  for (const r of recipes) if (!r._img && cs[r.name] && goodSearchHit(r.name, cs[r.name])) r._img = cs[r.name];
+
+  const files = [...new Set(recipes.map(r => r._img).filter(Boolean))].map(f => f.replace(/_/g, ' '));
+  const info = await cached('commons-info.json', () => { console.log(`Commons: licencia de ${files.length} fotos`); return commonsInfo(files); });
+  for (const r of recipes) {
+    const i = r._img && info[r._img.replace(/_/g, ' ')];
+    if (i) r.image = { url: i.url, author: i.author, license: i.license, page: i.page };
+    delete r._img; delete r._wp;
+  }
+
+  // Vocabulario de ingredientes (con nº de recetas) para el selector de la app
+  const count = {};
+  for (const r of recipes) for (const i of r.ingredients) count[i] = (count[i] || 0) + 1;
+  const vocabulary = Object.entries(count)
+    .filter(([i, n]) => n >= 2 || GROUP_OF[i])
+    .sort((a, b) => b[1] - a[1])
+    .map(([name, n]) => ({ name, group: GROUP_OF[name] || (BASICS.has(name) ? 'Básicos' : 'Otros'), count: n }));
+
+  const byMeal = m => recipes.filter(r => r.meals.includes(m)).length;
+  const catalog = {
+    version: 1,
+    generated: new Date().toISOString().slice(0, 10),
+    license: {
+      recipes: 'Recetas de Wikilibros (es.wikibooks.org, libro "Artes culinarias"), CC BY-SA 4.0. Texto adaptado (formato).',
+      recipesUrl: 'https://creativecommons.org/licenses/by-sa/4.0/deed.es',
+      images: 'Fotos de Wikimedia Commons; autor y licencia en cada receta.',
+    },
+    basics: [...BASICS],
+    groups: [...Object.keys(GROUPS), 'Otros'],
+    vocabulary,
+    recipes,
+  };
+  fs.mkdirSync(path.dirname(OUT), { recursive: true });
+  fs.writeFileSync(OUT, JSON.stringify(catalog));
+  const kb = Math.round(fs.statSync(OUT).size / 1024);
+  console.log(`\n✔ ${OUT} — ${recipes.length} recetas (${kb} KB)`);
+  console.log(`  desayuno ${byMeal('desayuno')} · comida ${byMeal('comida')} · cena ${byMeal('cena')}`);
+  console.log(`  con foto ${recipes.filter(r => r.image).length} · con tiempo ${recipes.filter(r => r.time).length} · ingredientes en selector ${vocabulary.length}`);
+})().catch(err => { console.error(err); process.exit(1); });

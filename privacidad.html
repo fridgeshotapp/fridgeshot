@@ -114,10 +114,10 @@
 
 <main>
   <h1>Política de Privacidad</h1>
-  <p class="updated">Última actualización: 22 de abril de 2026</p>
+  <p class="updated">Última actualización: 14 de diciembre de 2026</p>
 
   <div class="highlight-box">
-    <strong>Resumen rápido:</strong> Tus fotos no se almacenan — se envían a la IA y se descartan al instante. Solo guardamos los datos mínimos necesarios para que la app funcione. Puedes eliminar tu cuenta y todos tus datos en cualquier momento.
+    <strong>Resumen rápido:</strong> FridgeShot no usa inteligencia artificial ni te pide fotos: las recetas salen de un recetario que ya está en la app. Solo guardamos los datos mínimos necesarios para que la app funcione. Puedes eliminar tu cuenta y todos tus datos en cualquier momento.
   </div>
 
   <h2>1. Responsable del tratamiento</h2>
@@ -143,14 +143,9 @@
       <td>Identificarte y sincronizar tus datos</td>
     </tr>
     <tr>
-      <td>Fotos de tu nevera / ingredientes</td>
-      <td>Al usar la función de análisis</td>
-      <td>Detectar ingredientes con IA. <strong>No se almacenan.</strong></td>
-    </tr>
-    <tr>
-      <td>Preferencias de cocina</td>
-      <td>Al configurar la app</td>
-      <td>Personalizar las recetas</td>
+      <td>Ingredientes que marcas («Mi nevera»)</td>
+      <td>Al elegir ingredientes</td>
+      <td>Recordarlos entre visitas y buscar recetas (en tu dispositivo; en la nube solo si inicias sesión)</td>
     </tr>
     <tr>
       <td>Recetas guardadas y despensa</td>
@@ -183,14 +178,8 @@
     </tr>
   </table>
 
-  <h2>3. Tus fotos y la IA</h2>
-  <p>Cuando haces una foto a tu nevera, ocurre lo siguiente:</p>
-  <ol>
-    <li>La imagen se envía desde tu dispositivo directamente a los servidores de OpenAI (GPT-4o Vision).</li>
-    <li>OpenAI devuelve la lista de ingredientes detectados.</li>
-    <li>La imagen <strong>no se almacena en ningún servidor de FridgeShot</strong>.</li>
-  </ol>
-  <p>OpenAI aplica su propia política de privacidad al procesar las imágenes. Puedes consultarla en <a href="https://openai.com/privacy" target="_blank" rel="noopener">openai.com/privacy</a>. OpenAI no utiliza las imágenes enviadas a través de la API para entrenar sus modelos.</p>
+  <h2>3. Recetas y fotos de los platos</h2>
+  <p>La búsqueda de recetas se hace <strong>en tu propio dispositivo</strong>: los ingredientes que marcas no se envían a ningún servicio para buscar recetas. Las recetas proceden de Wikilibros y las fotos de los platos se cargan desde los servidores de Wikimedia Commons (Fundación Wikimedia), que, como cualquier web, recibe tu dirección IP al servir la imagen. Consulta su política en <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy/es" target="_blank" rel="noopener">foundation.wikimedia.org</a>.</p>
 
   <h2>4. Cookies y tecnologías similares</h2>
   <p>FridgeShot usa las siguientes tecnologías de almacenamiento local:</p>
@@ -199,10 +188,10 @@
   <p>Guardamos en tu navegador preferencias, estado de la sesión y datos de la app. Esto es <strong>estrictamente necesario</strong> para el funcionamiento de la app y no requiere consentimiento.</p>
 
   <h3>4.2 Analytics (PostHog) — requiere consentimiento</h3>
-  <p>Si aceptas las cookies analíticas, PostHog registra eventos de uso anónimos (como «foto analizada» o «receta generada»). Estos datos nos ayudan a mejorar la app.</p>
+  <p>Si aceptas las cookies analíticas, PostHog registra eventos de uso anónimos (como «recetas buscadas» o «receta abierta»). Estos datos nos ayudan a mejorar la app.</p>
   <ul>
     <li>Datos enviados a servidores en la UE (<code>eu.i.posthog.com</code>)</li>
-    <li>No incluyen el contenido de tus fotos ni de tus recetas</li>
+    <li>No incluyen la lista de ingredientes que marcas</li>
     <li>Puedes rechazar estas cookies en cualquier momento desde el banner de cookies</li>
   </ul>
 
@@ -215,10 +204,6 @@
     <tr>
       <td>Cuenta y datos de usuario</td>
       <td>Ejecución del contrato (prestación del servicio)</td>
-    </tr>
-    <tr>
-      <td>Procesamiento de fotos por la IA</td>
-      <td>Ejecución del contrato</td>
     </tr>
     <tr>
       <td>Datos de pago (Stripe)</td>
@@ -242,13 +227,13 @@
       <th>Política</th>
     </tr>
     <tr>
-      <td><strong>OpenAI</strong></td>
-      <td>Imágenes enviadas para análisis (no almacenadas)</td>
-      <td><a href="https://openai.com/privacy" target="_blank" rel="noopener">openai.com/privacy</a></td>
+      <td><strong>Wikimedia Commons</strong></td>
+      <td>Dirección IP al cargar las fotos de los platos</td>
+      <td><a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy/es" target="_blank" rel="noopener">foundation.wikimedia.org</a></td>
     </tr>
     <tr>
       <td><strong>Supabase</strong></td>
-      <td>Cuenta, recetas guardadas, preferencias, despensa</td>
+      <td>Cuenta, recetas guardadas e ingredientes marcados</td>
       <td><a href="https://supabase.com/privacy" target="_blank" rel="noopener">supabase.com/privacy</a></td>
     </tr>
     <tr>
@@ -279,10 +264,6 @@
     <tr>
       <th>Dato</th>
       <th>Retención</th>
-    </tr>
-    <tr>
-      <td>Fotos / imágenes</td>
-      <td>No se almacenan — se procesan y descartan al instante</td>
     </tr>
     <tr>
       <td>Cuenta de usuario</td>
@@ -329,7 +310,7 @@
   </ul>
 
   <h2>10. Transferencias internacionales</h2>
-  <p>Algunos de nuestros proveedores procesan datos fuera de la Unión Europea (OpenAI, Stripe, Vercel). Estas transferencias se realizan bajo las garantías adecuadas del RGPD: cláusulas contractuales tipo (CCT) aprobadas por la Comisión Europea o mecanismos equivalentes.</p>
+  <p>Algunos de nuestros proveedores procesan datos fuera de la Unión Europea (Stripe, Vercel, Wikimedia). Estas transferencias se realizan bajo las garantías adecuadas del RGPD: cláusulas contractuales tipo (CCT) aprobadas por la Comisión Europea o mecanismos equivalentes.</p>
 
   <h2>11. Menores de edad</h2>
   <p>FridgeShot no está dirigido a menores de 16 años. No recopilamos datos de personas menores de esa edad de forma consciente. Si crees que un menor ha creado una cuenta, contáctanos en <a href="mailto:fridgeshotapp@gmail.com">fridgeshotapp@gmail.com</a> y lo eliminaremos de inmediato.</p>

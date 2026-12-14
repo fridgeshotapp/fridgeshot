@@ -5,7 +5,6 @@
 // Se carga desde _sentry.js, que importan todos los endpoints.
 
 const REQUIRED = [
-  'OPENAI_API_KEY',
   'SUPABASE_URL',
   'SUPABASE_ANON_KEY',
   'SUPABASE_SERVICE_ROLE_KEY',
@@ -15,14 +14,9 @@ const REQUIRED = [
 ];
 
 const OPTIONAL = [
-  'SPOONACULAR_API_KEY',
   'STRIPE_SECRET_KEY',
   'STRIPE_WEBHOOK_SECRET',
   'STRIPE_PRICE_ID',
-  'OPENAI_MODEL_VISION',
-  'OPENAI_MODEL_RECIPES',
-  'OPENAI_MODEL_CHAT',
-  'OPENAI_MODEL_IMAGE',
 ];
 
 for (const key of [...REQUIRED, ...OPTIONAL]) {
