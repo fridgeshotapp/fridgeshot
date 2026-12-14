@@ -9,6 +9,11 @@
 // del plato (elegida por editores). Todas vienen de Wikimedia Commons con licencia libre; se
 // guarda autor + licencia para mostrar la atribución, que es obligatoria.
 //
+// Recetas originales: scripts/originals/*.json (escritas para FridgeShot, propias) se añaden al
+// catálogo con origin 'fridgeshot'. Formato: {name, meals, time, servings, difficulty 1-3,
+// ingredients, lines, steps}.
+// Fotos extra: si no hay foto en Commons/Wikipedia, se busca en Openverse (fotos CC de Flickr).
+//
 // Uso:  node scripts/build-catalog.js            (usa la caché de scripts/.cache si existe)
 //       node scripts/build-catalog.js --refresh  (vuelve a descargar todo)
 //
@@ -44,7 +49,7 @@ async function cached(name, fn) {
   if (!REFRESH && fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
   const data = await fn();
   fs.mkdirSync(CACHE, { recursive: true });
-  fs.writeFileSync(file, JSON.stringify(data));
+  saveJson(file, data);
   return data;
 }
 
@@ -113,18 +118,94 @@ function goodSearchHit(name, file) {
   if (!/\.(jpe?g|png|webp)$/i.test(file) || isBadImage(file)) return false;
   return plain(file).startsWith(plain(name));
 }
-async function commonsSearch(names) {
-  const out = {};
-  for (const name of names) {
-    const want = words(name);
-    if (!want.length || want.length > 4) continue;
-    const j = await api('commons.wikimedia.org', { action: 'query', list: 'search', srsearch: `${name} filetype:bitmap`, srnamespace: '6', srlimit: '10' });
-    const hit = (j.query?.search || []).map(h => h.title.replace(/^File:/, ''))
-      .find(t => goodSearchHit(name, t));
-    if (hit) out[name] = hit;
-    process.stdout.write(hit ? '+' : '.');
+// Caché por clave: solo consulta las claves nuevas (p. ej. recetas originales añadidas después).
+async function cachedLookup(name, keys, lookupOne) {
+  const file = path.join(CACHE, name);
+  const data = !REFRESH && fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+  const todo = keys.filter(k => !(k in data));
+  if (todo.length) console.log(`${name}: ${todo.length} consultas nuevas`);
+  for (const [n, k] of todo.entries()) {
+    data[k] = (await lookupOne(k)) ?? null;
+    process.stdout.write(data[k] ? '+' : '.');
+    if (n % 25 === 24) saveJson(file, data);   // guardado parcial: se puede interrumpir y seguir
   }
-  console.log();
+  if (todo.length) { saveJson(file, data); console.log(); }
+  return data;
+}
+
+// Escritura atómica con reintentos: OneDrive/Dropbox bloquean a veces el archivo mientras sincronizan (EPERM).
+function saveJson(file, data) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const tmp = `${file}.${process.pid}.tmp`;
+  for (let attempt = 0; ; attempt++) {
+    try {
+      fs.writeFileSync(tmp, JSON.stringify(data));
+      fs.renameSync(tmp, file);
+      return;
+    } catch (e) {
+      if (attempt >= 10 || !['EPERM', 'EBUSY', 'EACCES'].includes(e.code)) throw e;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500 * (attempt + 1));
+    }
+  }
+}
+
+async function commonsSearchOne(name) {
+  const want = words(name);
+  if (!want.length || want.length > 4) return null;
+  const j = await api('commons.wikimedia.org', { action: 'query', list: 'search', srsearch: `${name} filetype:bitmap`, srnamespace: '6', srlimit: '10' });
+  return (j.query?.search || []).map(h => h.title.replace(/^File:/, '')).find(t => goodSearchHit(name, t)) || null;
+}
+
+// Openverse (api.openverse.org): fotos CC agregadas, sobre todo de Flickr. Mismo criterio estricto:
+// el título debe empezar por el nombre del plato. Solo Flickr (un único host que permitir en la CSP)
+// y licencias que permiten uso comercial y modificación (by, by-sa, cc0, pdm).
+// Fotos de Openverse revisadas a mano que no muestran el plato (personas, mesas, dibujos, otro plato).
+// Los nombres de una sola palabra fallan mucho más: revisa sus fotos al añadir recetas nuevas.
+const OV_REJECT = new Set(['Colegial', 'Gato Rojo', 'Moje', 'Pastela', 'Chapaleles', 'Dobladitas', 'Tahini', 'Pizza2',
+  'Ratatouille 2', 'Escaldón', 'Brochetas de carne', 'Ajiaco', 'Salteña', 'Tiramisú', 'Arroz negro', 'Fideuá', 'Tarator', 'Ensaimada']);
+const OV_LICENSES = { by: 'CC BY', 'by-sa': 'CC BY-SA', cc0: 'CC0', pdm: 'Dominio público' };
+async function openverseOne(name) {
+  if (!words(name).length || /\d/.test(name)) return null;
+  const url = 'https://api.openverse.org/v1/images/?' + new URLSearchParams({ q: name, license: Object.keys(OV_LICENSES).join(','), source: 'flickr', page_size: '20', mature: 'false' });
+  for (let attempt = 0; attempt < 5; attempt++) {
+    await sleep(800);
+    const r = await fetch(url, { headers: UA });
+    if (r.status === 429) { await sleep(30_000 * (attempt + 1)); continue; }
+    if (!r.ok) return null;
+    const hit = ((await r.json()).results || []).find(x =>
+      /^https:\/\/live\.staticflickr\.com\/.+_b\.jpg$/.test(x.url) && plain(x.title || '').startsWith(plain(name)) && !isBadImage(x.title || ''));
+    if (!hit) return null;
+    return {
+      url: hit.url.replace(/_b\.jpg$/, '_z.jpg'),   // 640 px
+      author: String(hit.creator || 'Autor desconocido').slice(0, 80),
+      license: `${OV_LICENSES[hit.license] || hit.license.toUpperCase()}${hit.license_version && !['cc0', 'pdm'].includes(hit.license) ? ' ' + hit.license_version : ''}`,
+      page: hit.foreign_landing_url,
+      via: 'Flickr',
+    };
+  }
+  return null;
+}
+
+// Recetas escritas para FridgeShot (texto propio).
+function loadOriginals() {
+  const dir = path.join(__dirname, 'originals');
+  if (!fs.existsSync(dir)) return [];
+  const out = [];
+  for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort()) {
+    for (const r of JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))) {
+      const ingredients = [...new Set(r.ingredients.map(normIng).filter(i => i && !BASICS.has(i)))];
+      if (!r.name || !r.meals?.length || !ingredients.length || r.lines?.length < 2 || !r.steps?.length) {
+        console.warn(`  original descartada (incompleta): ${r.name} [${f}]`);
+        continue;
+      }
+      out.push({
+        id: slug(r.name), name: r.name, meals: r.meals.filter(m => ['desayuno', 'comida', 'cena'].includes(m)),
+        time: r.time || null, servings: r.servings || null, difficulty: { 1: 1, 2: 3, 3: 5 }[r.difficulty] || null,
+        ingredients, lines: r.lines, steps: r.steps, source: 'fridgeshot', origin: 'fridgeshot', region: null,
+        _img: null, _wp: null,
+      });
+    }
+  }
   return out;
 }
 
@@ -248,7 +329,8 @@ const SYNONYMS = {
   'sillao': 'salsa de soja', 'salsa de soya': 'salsa de soja', 'maní': 'cacahuete', 'ajonjolí': 'sésamo', 'manteca de cerdo': 'manteca de cerdo',
   'polvo para hornear': 'levadura', 'polvo de hornear': 'levadura', 'jalapeño': 'guindilla', 'ñora': 'pimiento', 'kión': 'jengibre',
   'choclo desgranado': 'maíz', 'harina de maíz': 'harina de maíz', 'perejil picado': 'perejil', 'ternasco': 'cordero', 'jarrete': 'ternera',
-  'azúcar moreno': 'azúcar', 'azúcar glas': 'azúcar', 'sal gruesa': 'sal', 'agua caliente': 'agua', 'agua fría': 'agua',
+  'pan de molde': 'pan', 'queso crema': 'queso', 'pimiento choricero': 'pimiento', 'tinta de calamar': 'calamar',
+  'boquerones': 'boquerón', 'azúcar moreno': 'azúcar', 'azúcar glas': 'azúcar', 'sal gruesa': 'sal', 'agua caliente': 'agua', 'agua fría': 'agua',
 };
 const IGNORE = new Set(['opcional', 'al gusto', 'hielo', 'agua', 'sal']);
 // Básicos que se suponen en cualquier cocina: no cuentan como "te falta".
@@ -256,10 +338,10 @@ const BASICS = new Set(['sal', 'agua', 'aceite', 'pimienta', 'azúcar', 'vinagre
 
 const GROUPS = {
   'Verduras y hortalizas': ['tomate', 'cebolla', 'ajo', 'pimiento', 'patata', 'zanahoria', 'calabacín', 'berenjena', 'espinaca', 'lechuga', 'pepino', 'puerro', 'champiñón', 'seta', 'calabaza', 'col', 'coliflor', 'brócoli', 'judía verde', 'guisante', 'apio', 'alcachofa', 'espárrago', 'maíz', 'aguacate', 'nabo', 'remolacha', 'boniato', 'haba', 'acelga', 'rábano', 'yuca', 'guindilla'],
-  'Carne': ['pollo', 'ternera', 'cerdo', 'carne picada', 'cordero', 'conejo', 'pavo', 'chorizo', 'jamón', 'beicon', 'morcilla', 'salchicha', 'longaniza', 'butifarra', 'hígado', 'pato', 'cabrito', 'chicharrón'],
+  'Carne': ['pollo', 'ternera', 'cerdo', 'carne picada', 'cordero', 'conejo', 'pavo', 'chorizo', 'jamón', 'beicon', 'morcilla', 'salchicha', 'longaniza', 'butifarra', 'hígado', 'pato', 'cabrito', 'chicharrón', 'lacón', 'sobrasada'],
   'Pescado y marisco': ['pescado blanco', 'bacalao', 'atún', 'salmón', 'sardina', 'anchoa', 'boquerón', 'gambas', 'calamar', 'sepia', 'pulpo', 'mejillón', 'almeja', 'surimi', 'trucha', 'dorada', 'lubina', 'caballa', 'rape'],
   'Huevos y lácteos': ['huevo', 'leche', 'queso', 'nata', 'mantequilla', 'yogur'],
-  'Despensa': ['arroz', 'pasta', 'pan', 'pan rallado', 'garbanzo', 'lenteja', 'alubia', 'aceituna', 'caldo', 'tomate frito', 'harina', 'avena', 'levadura', 'maicena', 'mayonesa', 'mostaza', 'ketchup', 'vino', 'cerveza', 'almendra', 'nuez', 'pasa', 'cacao', 'chocolate', 'miel', 'mermelada', 'piñón', 'cacahuete', 'maní', 'sésamo', 'ajonjolí', 'tortilla de trigo'],
+  'Despensa': ['arroz', 'pasta', 'pan', 'pan rallado', 'garbanzo', 'lenteja', 'alubia', 'aceituna', 'caldo', 'tomate frito', 'harina', 'avena', 'levadura', 'maicena', 'mayonesa', 'mostaza', 'ketchup', 'vino', 'cerveza', 'almendra', 'nuez', 'pasa', 'cacao', 'chocolate', 'miel', 'mermelada', 'piñón', 'cacahuete', 'maní', 'sésamo', 'ajonjolí', 'tortilla de trigo', 'hojaldre', 'masa quebrada', 'leche de coco'],
   'Fruta': ['limón', 'naranja', 'manzana', 'plátano', 'pera', 'fresa', 'piña', 'melocotón', 'uva', 'mango', 'coco', 'cereza', 'kiwi', 'higo'],
   'Especias y hierbas': ['perejil', 'laurel', 'pimentón', 'orégano', 'comino', 'canela', 'cilantro', 'azafrán', 'tomillo', 'romero', 'albahaca', 'menta', 'nuez moscada', 'clavo', 'jengibre', 'cúrcuma', 'anís', 'vainilla', 'curry', 'eneldo'],
 };
@@ -396,17 +478,34 @@ function parseRecipe(page) {
   const needWp = [...new Set(recipes.filter(r => !r._img).map(r => r._wp))];
   const wp = await cached('wikipedia-images.json', () => { console.log(`Wikipedia: buscando foto para ${needWp.length} platos`); return wikipediaImages(needWp); });
   for (const r of recipes) if (!r._img && wp[r._wp] && !isBadImage(wp[r._wp])) r._img = wp[r._wp];
+
+  // Recetas originales: si un nombre coincide con otro ya existente, se unen las comidas.
+  const byId = new Map(recipes.map(r => [r.id, r]));
+  let nOrig = 0;
+  for (const o of loadOriginals()) {
+    const prev = byId.get(o.id);
+    if (prev) { prev.meals = [...new Set([...prev.meals, ...o.meals])]; continue; }
+    byId.set(o.id, o); recipes.push(o); nOrig++;
+  }
+  console.log(`Recetas originales de FridgeShot: ${nOrig}`);
+
   const needSearch = recipes.filter(r => !r._img).map(r => r.name);
-  const cs = await cached('commons-search.json', () => { console.log(`Commons: buscando foto para ${needSearch.length} platos`); return commonsSearch(needSearch); });
+  const cs = await cachedLookup('commons-search.json', needSearch, commonsSearchOne);
   for (const r of recipes) if (!r._img && cs[r.name] && goodSearchHit(r.name, cs[r.name])) r._img = cs[r.name];
 
   const files = [...new Set(recipes.map(r => r._img).filter(Boolean))].map(f => f.replace(/_/g, ' '));
-  const info = await cached('commons-info.json', () => { console.log(`Commons: licencia de ${files.length} fotos`); return commonsInfo(files); });
+  const info = await cached('commons-info.json', () => commonsInfo(files));
+  const missingInfo = files.filter(f => !info[f]);
+  if (missingInfo.length) Object.assign(info, await commonsInfo(missingInfo));
+  saveJson(path.join(CACHE, 'commons-info.json'), info);
   for (const r of recipes) {
     const i = r._img && info[r._img.replace(/_/g, ' ')];
     if (i) r.image = { url: i.url, author: i.author, license: i.license, page: i.page };
     delete r._img; delete r._wp;
   }
+
+  const ov = await cachedLookup('openverse.json', recipes.filter(r => !r.image).map(r => r.name), openverseOne);
+  for (const r of recipes) if (!r.image && ov[r.name] && !OV_REJECT.has(r.name)) r.image = ov[r.name];
 
   // Vocabulario de ingredientes (con nº de recetas) para el selector de la app
   const count = {};
@@ -421,9 +520,9 @@ function parseRecipe(page) {
     version: 1,
     generated: new Date().toISOString().slice(0, 10),
     license: {
-      recipes: 'Recetas de Wikilibros (es.wikibooks.org, libro "Artes culinarias"), CC BY-SA 4.0. Texto adaptado (formato).',
+      recipes: 'Recetas de Wikilibros (es.wikibooks.org, libro "Artes culinarias"), CC BY-SA 4.0. Texto adaptado (formato). Las recetas con origin "fridgeshot" son originales de FridgeShot.',
       recipesUrl: 'https://creativecommons.org/licenses/by-sa/4.0/deed.es',
-      images: 'Fotos de Wikimedia Commons; autor y licencia en cada receta.',
+      images: 'Fotos de Wikimedia Commons y Flickr (vía Openverse) con licencias libres; autor y licencia en cada receta.',
     },
     basics: [...BASICS],
     groups: [...Object.keys(GROUPS), 'Otros'],
@@ -431,7 +530,7 @@ function parseRecipe(page) {
     recipes,
   };
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
-  fs.writeFileSync(OUT, JSON.stringify(catalog));
+  saveJson(OUT, catalog);
   const kb = Math.round(fs.statSync(OUT).size / 1024);
   console.log(`\n✔ ${OUT} — ${recipes.length} recetas (${kb} KB)`);
   console.log(`  desayuno ${byMeal('desayuno')} · comida ${byMeal('comida')} · cena ${byMeal('cena')}`);

@@ -1,0 +1,226 @@
+[
+  {"name": "Huevos revueltos con jamón", "meals": ["desayuno","cena"], "time": 10, "servings": 2, "difficulty": 1,
+   "ingredients": ["huevo","jamón","mantequilla","pan"],
+   "lines": ["4 huevos", "60 g de jamón serrano en tiras", "1 cucharada de mantequilla", "2 rebanadas de pan", "Sal y pimienta"],
+   "steps": ["Bate los huevos en un bol con una pizca de sal y pimienta, sin batir en exceso.", "Derrite la mantequilla en una sartén antiinadherente a fuego medio-bajo y saltea el jamón 1 minuto.", "Vierte los huevos y remueve despacio con una espátula, llevando la parte cuajada del borde hacia el centro.", "Retira del fuego cuando aún estén jugosos (unos 2-3 minutos): el calor residual termina de cuajarlos.", "Sírvelos enseguida sobre el pan tostado."]},
+
+  {"name": "Huevos a la plancha con beicon", "meals": ["desayuno","cena"], "time": 12, "servings": 2, "difficulty": 1,
+   "ingredients": ["huevo","beicon","pan"],
+   "lines": ["4 huevos", "6 lonchas de beicon", "2 rebanadas de pan", "1 cucharadita de aceite", "Sal y pimienta"],
+   "steps": ["Pon una sartén o plancha a fuego medio y dora el beicon 2-3 minutos por cada lado, sin aceite, hasta que quede crujiente. Resérvalo sobre papel de cocina.", "Retira casi toda la grasa que haya soltado, dejando solo una película, y añade la cucharadita de aceite.", "Casca los huevos con cuidado y cocínalos a fuego medio 3-4 minutos, hasta que la clara esté cuajada y la yema siga líquida.", "Salpimienta y sirve con el beicon y el pan tostado."]},
+
+  {"name": "Huevos benedictinos", "meals": ["desayuno"], "time": 30, "servings": 2, "difficulty": 3,
+   "ingredients": ["huevo","pan","jamón","mantequilla","limón"],
+   "lines": ["4 huevos para pochar", "2 yemas para la salsa", "2 panecillos ingleses o 4 rebanadas de pan", "4 lonchas de jamón cocido", "100 g de mantequilla", "1 cucharada de zumo de limón", "1 chorrito de vinagre", "Sal y pimienta"],
+   "steps": ["Para la salsa holandesa, derrite la mantequilla. Al baño maría, bate las 2 yemas con el zumo de limón y 1 cucharada de agua hasta que espesen y doblen su volumen.", "Sin dejar de batir, añade la mantequilla derretida en hilo fino hasta obtener una salsa cremosa. Sala y mantenla templada fuera del fuego.", "Calienta agua con el chorrito de vinagre hasta que apenas hierva. Haz un remolino, deja caer un huevo en el centro y cuécelo 3 minutos. Repite con los demás y escúrrelos.", "Tuesta el pan y dora ligeramente el jamón en una sartén.", "Monta cada tostada con jamón, un huevo pochado y una cucharada generosa de holandesa. Termina con pimienta recién molida."]},
+
+  {"name": "Shakshuka", "meals": ["desayuno","cena"], "time": 30, "servings": 2, "difficulty": 2,
+   "ingredients": ["huevo","tomate","pimiento","cebolla","ajo","comino","pimentón"],
+   "lines": ["4 huevos", "400 g de tomate triturado", "1 pimiento rojo", "1 cebolla", "2 dientes de ajo", "1 cucharadita de comino molido", "1 cucharadita de pimentón dulce", "2 cucharadas de aceite de oliva", "Perejil o cilantro fresco", "Sal y pimienta"],
+   "steps": ["Pica la cebolla, el pimiento y el ajo. Sofríe la cebolla y el pimiento en el aceite a fuego medio 8 minutos, hasta que estén blandos.", "Añade el ajo, el comino y el pimentón y remueve 30 segundos sin que se queme.", "Incorpora el tomate, salpimienta y cuece 10 minutos a fuego suave hasta que espese.", "Haz cuatro huecos en la salsa y casca un huevo en cada uno. Tapa y cocina 5-7 minutos, hasta que las claras cuajen y las yemas sigan blandas.", "Espolvorea hierba fresca picada y sirve en la misma sartén con pan para mojar."]},
+
+  {"name": "Huevos turcos con yogur", "meals": ["desayuno","cena"], "time": 15, "servings": 2, "difficulty": 2,
+   "ingredients": ["huevo","yogur","ajo","mantequilla","pimentón","pan"],
+   "lines": ["4 huevos", "250 g de yogur griego", "1 diente de ajo", "30 g de mantequilla", "1 cucharadita de pimentón (dulce o picante)", "1 chorrito de vinagre", "Pan para acompañar", "Sal"],
+   "steps": ["Ralla el ajo y mézclalo con el yogur y una pizca de sal. Déjalo a temperatura ambiente mientras preparas lo demás.", "Pocha los huevos: cuécelos 3 minutos en agua casi hirviendo con un chorrito de vinagre y escúrrelos.", "Derrite la mantequilla en un cazo, apaga el fuego y añade el pimentón, removiendo.", "Reparte el yogur en dos platos hondos, coloca encima los huevos y riega con la mantequilla al pimentón. Sirve con pan tostado."]},
+
+  {"name": "Tostada de aguacate y huevo pochado", "meals": ["desayuno","cena"], "time": 15, "servings": 2, "difficulty": 2,
+   "ingredients": ["aguacate","huevo","pan","limón"],
+   "lines": ["2 rebanadas grandes de pan de hogaza", "1 aguacate maduro", "2 huevos", "1 cucharadita de zumo de limón", "1 chorrito de vinagre", "Aceite de oliva", "Sal y pimienta (o escamas de guindilla)"],
+   "steps": ["Tuesta el pan y riégalo con un hilo de aceite.", "Machaca el aguacate con un tenedor junto con el zumo de limón, sal y pimienta.", "Calienta agua con vinagre hasta que apenas hierva, haz un remolino y cuece cada huevo 3 minutos. Sácalo con una espumadera.", "Unta el aguacate sobre las tostadas, coloca el huevo encima y termina con sal y pimienta."]},
+
+  {"name": "Tostada de queso fresco con miel y nueces", "meals": ["desayuno"], "time": 5, "servings": 2, "difficulty": 1,
+   "ingredients": ["pan","queso","miel","nuez"],
+   "lines": ["2 rebanadas de pan", "150 g de queso fresco (tipo Burgos o requesón)", "2 cucharadas de miel", "1 puñado de nueces", "1 pizca de canela (opcional)"],
+   "steps": ["Tuesta el pan hasta que quede dorado y crujiente.", "Desmenuza o unta el queso fresco sobre las tostadas.", "Trocea las nueces con las manos y repártelas por encima.", "Riega con la miel y, si te gusta, espolvorea una pizca de canela."]},
+
+  {"name": "Tostada de salmón ahumado y queso crema", "meals": ["desayuno","cena"], "time": 5, "servings": 2, "difficulty": 1,
+   "ingredients": ["pan","salmón","queso crema","limón"],
+   "lines": ["2 rebanadas de pan de centeno o de hogaza", "100 g de salmón ahumado", "4 cucharadas de queso crema", "Unas gotas de zumo de limón", "Eneldo o cebollino (opcional)", "Pimienta negra"],
+   "steps": ["Tuesta ligeramente el pan.", "Unta una capa generosa de queso crema en cada rebanada.", "Coloca encima las lonchas de salmón ahumado formando ondas.", "Termina con unas gotas de limón, pimienta recién molida y eneldo picado si tienes."]},
+
+  {"name": "Tostada de champiñones al ajillo", "meals": ["desayuno","cena"], "time": 15, "servings": 2, "difficulty": 1,
+   "ingredients": ["champiñón","ajo","perejil","pan"],
+   "lines": ["250 g de champiñones", "2 dientes de ajo", "1 cucharada de perejil picado", "2 rebanadas grandes de pan", "2 cucharadas de aceite de oliva", "Sal y pimienta"],
+   "steps": ["Limpia los champiñones y córtalos en láminas. Pela y lamina los ajos.", "Dora los ajos en el aceite a fuego medio 1 minuto y añade los champiñones.", "Saltéalos a fuego vivo 6-8 minutos, hasta que suelten el agua y se doren. Salpimienta y añade el perejil.", "Tuesta el pan y reparte los champiñones por encima con su aceite."]},
+
+  {"name": "Tostada de crema de cacahuete y plátano", "meals": ["desayuno"], "time": 5, "servings": 2, "difficulty": 1,
+   "ingredients": ["pan","cacahuete","plátano","miel"],
+   "lines": ["2 rebanadas de pan integral", "2 cucharadas de crema de cacahuete", "1 plátano", "1 cucharadita de miel", "1 pizca de canela"],
+   "steps": ["Tuesta el pan.", "Unta la crema de cacahuete sobre las tostadas aún calientes para que se funda un poco.", "Corta el plátano en rodajas y colócalas encima.", "Termina con un hilo de miel y una pizca de canela."]},
+
+  {"name": "Pancakes americanos", "meals": ["desayuno"], "time": 25, "servings": 4, "difficulty": 1,
+   "ingredients": ["huevo","leche","mantequilla","levadura","miel"],
+   "lines": ["250 g de harina", "2 huevos", "300 ml de leche", "40 g de mantequilla derretida", "1 sobre de levadura química (16 g)", "2 cucharadas de azúcar", "1 pizca de sal", "Miel o sirope para servir"],
+   "steps": ["Mezcla en un bol la harina, la levadura, el azúcar y la sal.", "En otro bol bate los huevos con la leche y la mantequilla derretida.", "Une ambas mezclas con unas varillas sin batir de más: algunos grumos pequeños están bien. Deja reposar 5 minutos.", "Calienta una sartén antiadherente a fuego medio, engrásala ligeramente y vierte un cucharón de masa.", "Cuando salgan burbujas en la superficie (1-2 minutos), dale la vuelta y cocina 1 minuto más. Sírvelos apilados con miel o sirope."]},
+
+  {"name": "Tortitas de avena y plátano", "meals": ["desayuno"], "time": 15, "servings": 2, "difficulty": 1,
+   "ingredients": ["avena","plátano","huevo","leche","canela"],
+   "lines": ["1 plátano maduro", "2 huevos", "80 g de copos de avena", "60 ml de leche", "1 cucharadita de levadura química", "1 pizca de canela", "Aceite o mantequilla para la sartén"],
+   "steps": ["Tritura todos los ingredientes con la batidora hasta obtener una masa espesa y homogénea.", "Calienta una sartén antiadherente a fuego medio-bajo y úntala con un poco de aceite o mantequilla.", "Vierte cucharadas de masa formando tortitas de unos 10 cm y cocínalas 2 minutos, hasta que cuajen por los bordes.", "Dales la vuelta y cocina 1 minuto más. Sírvelas con fruta, yogur o miel."]},
+
+  {"name": "Crepes de jamón y queso", "meals": ["desayuno","cena"], "time": 30, "servings": 4, "difficulty": 2,
+   "ingredients": ["huevo","leche","jamón","queso","mantequilla"],
+   "lines": ["125 g de harina", "2 huevos", "300 ml de leche", "20 g de mantequilla derretida", "8 lonchas de jamón cocido", "8 lonchas de queso", "1 pizca de sal"],
+   "steps": ["Bate los huevos con la leche, la harina, la mantequilla derretida y la sal hasta que no queden grumos. Deja reposar la masa 10 minutos.", "Calienta una sartén antiadherente de 20-24 cm a fuego medio y úntala con un poco de mantequilla.", "Vierte un cucharón pequeño de masa y gira la sartén para cubrir el fondo con una capa fina. Cocina 1 minuto, dale la vuelta y cocina 30 segundos más.", "Coloca en media crepe una loncha de jamón y otra de queso, dóblala en cuatro y déjala en la sartén 1 minuto más para que el queso se funda.", "Repite con el resto y sirve calientes."]},
+
+  {"name": "Gofres caseros", "meals": ["desayuno"], "time": 30, "servings": 4, "difficulty": 2,
+   "ingredients": ["huevo","leche","mantequilla","levadura","vainilla"],
+   "lines": ["250 g de harina", "2 huevos", "350 ml de leche", "80 g de mantequilla derretida", "1 sobre de levadura química (16 g)", "2 cucharadas de azúcar", "1 cucharadita de esencia de vainilla", "1 pizca de sal"],
+   "steps": ["Separa las claras de las yemas. Monta las claras a punto de nieve con la pizca de sal.", "Mezcla la harina, la levadura y el azúcar. Añade las yemas, la leche, la mantequilla y la vainilla y bate hasta tener una masa lisa.", "Incorpora las claras con movimientos envolventes para que la masa quede aireada.", "Precalienta la gofrera, engrásala y vierte masa hasta cubrir las placas. Cocina 3-4 minutos, hasta que estén dorados.", "Sírvelos recién hechos con fruta, nata, chocolate o azúcar glas."]},
+
+  {"name": "Porridge de avena con plátano y canela", "meals": ["desayuno"], "time": 10, "servings": 2, "difficulty": 1,
+   "ingredients": ["avena","leche","plátano","canela","miel"],
+   "lines": ["80 g de copos de avena", "400 ml de leche", "1 plátano", "1/2 cucharadita de canela", "1 cucharada de miel", "1 puñado de nueces o almendras (opcional)"],
+   "steps": ["Pon la avena y la leche en un cazo a fuego medio con la canela.", "Cuece 5-6 minutos removiendo a menudo, hasta que espese y quede cremoso. Si se espesa demasiado, añade un chorrito de leche.", "Reparte en dos cuencos y coloca encima el plátano en rodajas.", "Termina con la miel y los frutos secos troceados."]},
+
+  {"name": "Avena remojada con yogur y fresas", "meals": ["desayuno"], "time": 5, "servings": 2, "difficulty": 1,
+   "ingredients": ["avena","yogur","leche","fresa","miel"],
+   "lines": ["80 g de copos de avena", "1 yogur natural", "150 ml de leche", "150 g de fresas", "1 cucharada de miel", "1 cucharada de semillas de chía (opcional)"],
+   "steps": ["Mezcla en un tarro o bol la avena, el yogur, la leche y la miel (y la chía, si la usas).", "Tapa y guárdalo en la nevera toda la noche, o al menos 4 horas.", "Por la mañana remueve; si ha quedado muy espeso, añade un chorrito de leche.", "Sirve con las fresas troceadas por encima."]},
+
+  {"name": "Bowl de yogur con granola y fruta", "meals": ["desayuno"], "time": 5, "servings": 2, "difficulty": 1,
+   "ingredients": ["yogur","avena","plátano","fresa","miel"],
+   "lines": ["400 g de yogur griego o natural", "6 cucharadas de granola", "1 plátano", "100 g de fresas", "1 cucharada de miel"],
+   "steps": ["Reparte el yogur en dos cuencos.", "Corta el plátano en rodajas y las fresas en cuartos.", "Coloca la fruta y la granola encima del yogur, cada cosa en una zona del cuenco.", "Termina con un hilo de miel y sirve enseguida para que la granola siga crujiente."]},
+
+  {"name": "Granola casera", "meals": ["desayuno"], "time": 35, "servings": 8, "difficulty": 1,
+   "ingredients": ["avena","miel","almendra","nuez","canela"],
+   "lines": ["300 g de copos de avena", "100 g de almendras", "50 g de nueces", "100 g de miel", "3 cucharadas de aceite de girasol o de oliva suave", "1 cucharadita de canela", "1 pizca de sal", "50 g de pasas (opcional)"],
+   "steps": ["Precalienta el horno a 160 °C y forra una bandeja con papel de horno.", "Trocea los frutos secos y mézclalos en un bol con la avena, la canela y la sal.", "Calienta un poco la miel con el aceite, viértelo sobre la avena y mezcla hasta que todo quede impregnado.", "Extiende la mezcla en la bandeja y hornea 20-25 minutos, removiendo a mitad, hasta que esté dorada.", "Deja enfriar del todo (se vuelve crujiente al enfriarse), añade las pasas y guárdala en un tarro hermético hasta 2 semanas."]},
+
+  {"name": "Batido de plátano y cacao", "meals": ["desayuno"], "time": 5, "servings": 2, "difficulty": 1,
+   "ingredients": ["plátano","leche","cacao","miel"],
+   "lines": ["2 plátanos maduros", "400 ml de leche fría", "2 cucharadas de cacao en polvo", "1 cucharada de miel"],
+   "steps": ["Pela y trocea los plátanos. Si los congelas antes, el batido quedará más espeso y frío.", "Ponlos en el vaso de la batidora con la leche, el cacao y la miel.", "Tritura 1 minuto hasta que quede espumoso y sin grumos.", "Sirve inmediatamente."]},
+
+  {"name": "Smoothie verde de espinacas, manzana y plátano", "meals": ["desayuno"], "time": 5, "servings": 2, "difficulty": 1,
+   "ingredients": ["espinaca","manzana","plátano","limón","jengibre"],
+   "lines": ["2 puñados de espinacas frescas", "1 manzana verde", "1 plátano", "Zumo de 1/2 limón", "1 trocito de jengibre fresco (opcional)", "250 ml de agua fría"],
+   "steps": ["Lava las espinacas. Descorazona la manzana y trocéala sin pelar; pela el plátano.", "Pon todo en la batidora con el zumo de limón, el jengibre pelado y el agua.", "Tritura 1-2 minutos a máxima potencia hasta que quede liso. Añade más agua si lo quieres más ligero.", "Sirve al momento con hielo si te apetece."]},
+
+  {"name": "Zumo de naranja y zanahoria", "meals": ["desayuno"], "time": 10, "servings": 2, "difficulty": 1,
+   "ingredients": ["naranja","zanahoria","limón"],
+   "lines": ["4 naranjas", "2 zanahorias", "Zumo de 1/2 limón"],
+   "steps": ["Exprime las naranjas.", "Pela las zanahorias, trocéalas y tritúralas con la batidora junto con el zumo de naranja.", "Cuela el resultado con un colador fino, presionando con una cuchara, si lo prefieres sin pulpa.", "Añade el zumo de limón, remueve y bébelo recién hecho para que no pierda vitaminas."]},
+
+  {"name": "Batido de melocotón y yogur", "meals": ["desayuno"], "time": 5, "servings": 2, "difficulty": 1,
+   "ingredients": ["melocotón","yogur","leche","miel"],
+   "lines": ["2 melocotones maduros (o 4 mitades en almíbar escurridas)", "2 yogures naturales", "200 ml de leche fría", "1 cucharada de miel"],
+   "steps": ["Pela los melocotones, quítales el hueso y trocéalos.", "Ponlos en la batidora con los yogures, la leche y la miel.", "Tritura 1 minuto hasta que quede cremoso.", "Sirve frío, con unos cubitos si hace calor."]},
+
+  {"name": "Zumo de piña y naranja", "meals": ["desayuno"], "time": 10, "servings": 2, "difficulty": 1,
+   "ingredients": ["piña","naranja"],
+   "lines": ["1/2 piña natural", "3 naranjas", "Unas hojas de menta (opcional)", "Cubitos de hielo"],
+   "steps": ["Pela la piña, quítale el corazón duro y córtala en trozos.", "Exprime las naranjas.", "Tritura la piña con el zumo de naranja y la menta hasta que quede líquido.", "Cuela si lo quieres fino y sirve con hielo."]},
+
+  {"name": "Sándwich mixto", "meals": ["desayuno","cena"], "time": 10, "servings": 2, "difficulty": 1,
+   "ingredients": ["pan","jamón","queso","mantequilla"],
+   "lines": ["4 rebanadas de pan de molde", "4 lonchas de jamón cocido", "4 lonchas de queso para fundir", "1 cucharada de mantequilla"],
+   "steps": ["Monta cada sándwich con una rebanada de pan, una loncha de queso, dos de jamón, otra de queso y la segunda rebanada.", "Unta la cara exterior de los panes con una capa fina de mantequilla.", "Dóralos en una sartén a fuego medio-bajo 2-3 minutos por cada lado, presionando con una espátula, hasta que el pan esté dorado y el queso fundido.", "Córtalos en diagonal y sírvelos calientes."]},
+
+  {"name": "Croque monsieur", "meals": ["desayuno","cena"], "time": 25, "servings": 2, "difficulty": 2,
+   "ingredients": ["pan","jamón","queso","leche","mantequilla","nuez moscada"],
+   "lines": ["4 rebanadas de pan de molde", "4 lonchas de jamón cocido", "100 g de queso rallado (gruyer o emmental)", "20 g de mantequilla", "1 cucharada de harina", "200 ml de leche", "1 pizca de nuez moscada", "Sal y pimienta"],
+   "steps": ["Prepara una bechamel rápida: derrite la mantequilla, añade la harina y tuéstala 1 minuto; vierte la leche poco a poco sin dejar de remover y cuece 3-4 minutos hasta que espese. Sazona con sal, pimienta y nuez moscada.", "Precalienta el horno a 220 °C con gratinador.", "Unta dos rebanadas con un poco de bechamel, coloca el jamón y la mitad del queso y tapa con las otras rebanadas.", "Cubre la parte de arriba con el resto de la bechamel y del queso.", "Hornea 8-10 minutos, hasta que el queso esté dorado y burbujeante."]},
+
+  {"name": "Mollete con jamón y tomate", "meals": ["desayuno"], "time": 10, "servings": 2, "difficulty": 1,
+   "ingredients": ["pan","tomate","jamón","ajo"],
+   "lines": ["2 molletes (o panecillos tiernos)", "2 tomates maduros", "80 g de jamón serrano", "1 diente de ajo (opcional)", "Aceite de oliva virgen extra", "Sal"],
+   "steps": ["Abre los molletes por la mitad y tuéstalos por el lado del corte.", "Ralla los tomates sobre un bol y desecha la piel. Sala la pulpa.", "Si te gusta, frota el pan con el diente de ajo pelado.", "Riega el pan con aceite, extiende el tomate encima y corona con las lonchas de jamón."]},
+
+  {"name": "Bocadillo de huevo y beicon", "meals": ["desayuno","cena"], "time": 12, "servings": 2, "difficulty": 1,
+   "ingredients": ["pan","huevo","beicon","queso"],
+   "lines": ["2 panecillos o 1 barra pequeña", "2 huevos", "4 lonchas de beicon", "2 lonchas de queso", "1 cucharadita de aceite", "Sal y pimienta"],
+   "steps": ["Dora el beicon en una sartén sin aceite 2-3 minutos por lado y resérvalo.", "En la misma sartén, con el aceite, fríe los huevos a fuego medio y rompe un poco la yema si no quieres que gotee.", "Abre el pan y tuéstalo ligeramente.", "Rellena con el queso, el beicon y el huevo, salpimienta y cierra. Cómelo caliente."]},
+
+  {"name": "Muffins de chocolate", "meals": ["desayuno"], "time": 35, "servings": 12, "difficulty": 1,
+   "ingredients": ["huevo","leche","cacao","chocolate","levadura","yogur"],
+   "lines": ["250 g de harina", "40 g de cacao en polvo", "180 g de azúcar", "2 huevos", "1 yogur natural", "150 ml de leche", "100 ml de aceite de girasol", "1 sobre de levadura química (16 g)", "100 g de pepitas o trozos de chocolate", "1 pizca de sal"],
+   "steps": ["Precalienta el horno a 200 °C y coloca cápsulas de papel en un molde para 12 muffins.", "Mezcla la harina, el cacao, la levadura, el azúcar y la sal.", "En otro bol bate los huevos con el yogur, la leche y el aceite. Únelo a los secos removiendo lo justo para integrarlo, sin batir de más.", "Incorpora la mitad del chocolate, reparte la masa en las cápsulas hasta 3/4 de su altura y pon el resto del chocolate por encima.", "Hornea 5 minutos a 200 °C, baja a 180 °C y hornea 15 minutos más, hasta que un palillo salga limpio. Déjalos enfriar sobre una rejilla."]},
+
+  {"name": "Bizcocho de chocolate", "meals": ["desayuno"], "time": 55, "servings": 8, "difficulty": 1,
+   "ingredients": ["huevo","cacao","yogur","levadura","mantequilla"],
+   "lines": ["3 huevos", "200 g de azúcar", "1 yogur natural", "120 ml de aceite de girasol", "200 g de harina", "50 g de cacao en polvo", "1 sobre de levadura química (16 g)", "Mantequilla para el molde", "1 pizca de sal"],
+   "steps": ["Precalienta el horno a 180 °C y engrasa con mantequilla un molde de 22 cm.", "Bate los huevos con el azúcar 3-4 minutos, hasta que blanqueen y doblen su volumen.", "Añade el yogur y el aceite y mezcla.", "Tamiza encima la harina, el cacao, la levadura y la sal e intégralos con movimientos envolventes.", "Vierte en el molde y hornea 35-40 minutos, sin abrir el horno los primeros 25. Está listo cuando un palillo salga limpio. Desmolda en templado."]},
+
+  {"name": "Revuelto de espinacas y queso", "meals": ["desayuno","cena"], "time": 12, "servings": 2, "difficulty": 1,
+   "ingredients": ["huevo","espinaca","queso","ajo"],
+   "lines": ["4 huevos", "150 g de espinacas frescas", "60 g de queso de cabra o feta desmenuzado", "1 diente de ajo", "1 cucharada de aceite de oliva", "Sal y pimienta"],
+   "steps": ["Lamina el ajo y dóralo en el aceite a fuego medio 1 minuto.", "Añade las espinacas y saltéalas 2 minutos, hasta que pierdan volumen. Sala ligeramente.", "Baja el fuego, vierte los huevos batidos y remueve despacio.", "Cuando empiecen a cuajar, añade el queso y retira del fuego aún jugoso. Salpimienta y sirve con pan tostado."]},
+
+  {"name": "Huevos en cocotte con jamón", "meals": ["desayuno","cena"], "time": 20, "servings": 2, "difficulty": 1,
+   "ingredients": ["huevo","jamón","nata","queso","mantequilla"],
+   "lines": ["4 huevos", "50 g de jamón serrano o cocido picado", "4 cucharadas de nata para cocinar", "2 cucharadas de queso rallado", "1 cucharadita de mantequilla", "Sal y pimienta", "Pan para mojar"],
+   "steps": ["Precalienta el horno a 180 °C y unta con mantequilla dos cazuelitas o ramequines.", "Reparte el jamón en el fondo y casca dos huevos en cada una con cuidado de no romper la yema.", "Añade 2 cucharadas de nata por cazuelita, el queso rallado, sal y pimienta.", "Colócalas en una fuente con agua caliente hasta media altura y hornea 12-15 minutos, hasta que la clara esté cuajada y la yema cremosa.", "Sírvelas calientes con tiras de pan tostado."]},
+
+  {"name": "Huevos rancheros", "meals": ["desayuno","cena"], "time": 25, "servings": 2, "difficulty": 2,
+   "ingredients": ["huevo","tortilla","tomate","cebolla","guindilla","alubia","aguacate"],
+   "lines": ["4 huevos", "4 tortillas de maíz o trigo", "3 tomates maduros (o 300 g de tomate triturado)", "1/2 cebolla", "1 diente de ajo", "1 guindilla o jalapeño", "200 g de alubias cocidas (frijoles)", "1/2 aguacate", "Cilantro fresco", "Aceite, sal"],
+   "steps": ["Pica la cebolla, el ajo y la guindilla y sofríelos en un poco de aceite 5 minutos. Añade el tomate picado, sala y cuece 10 minutos hasta tener una salsa espesa.", "Calienta las alubias en un cazo con un poco de su líquido y cháfalas ligeramente con un tenedor.", "Calienta las tortillas en una sartén seca 30 segundos por lado.", "Fríe los huevos en aceite a fuego medio.", "Monta cada plato con dos tortillas, una capa de alubias, los huevos y la salsa por encima. Termina con aguacate en láminas y cilantro."]},
+
+  {"name": "Galletas de avena", "meals": ["desayuno"], "time": 25, "servings": 20, "difficulty": 1,
+   "ingredients": ["avena","huevo","mantequilla","canela","pasa"],
+   "lines": ["150 g de copos de avena", "100 g de harina", "100 g de mantequilla blanda", "100 g de azúcar moreno", "1 huevo", "1/2 cucharadita de levadura química", "1 cucharadita de canela", "60 g de pasas o pepitas de chocolate", "1 pizca de sal"],
+   "steps": ["Precalienta el horno a 180 °C y forra una bandeja con papel de horno.", "Bate la mantequilla con el azúcar hasta que quede cremosa y añade el huevo.", "Incorpora la avena, la harina, la levadura, la canela y la sal, y por último las pasas.", "Forma bolitas del tamaño de una nuez, colócalas separadas en la bandeja y aplástalas un poco.", "Hornea 10-12 minutos, hasta que los bordes estén dorados. Saldrán blandas: endurecen al enfriarse sobre una rejilla."]},
+
+  {"name": "Pan de leche casero", "meals": ["desayuno"], "time": 150, "servings": 10, "difficulty": 2,
+   "ingredients": ["leche","huevo","mantequilla","levadura"],
+   "lines": ["500 g de harina de fuerza", "250 ml de leche templada", "1 huevo (y otro para pintar)", "60 g de azúcar", "60 g de mantequilla blanda", "20 g de levadura fresca de panadería (o 7 g de seca)", "1 cucharadita de sal"],
+   "steps": ["Disuelve la levadura en la leche templada. Mezcla en un bol la harina, el azúcar y la sal, añade la leche y el huevo y amasa 5 minutos.", "Incorpora la mantequilla en trozos y amasa 10 minutos más, hasta tener una masa lisa y elástica.", "Tapa y deja levar en un lugar cálido 1 hora, hasta que doble su volumen.", "Divide en 10 piezas, forma bollitos alargados y colócalos en una bandeja con papel. Deja levar 45 minutos más.", "Píntalos con huevo batido y hornea a 180 °C durante 15-18 minutos, hasta que estén dorados."]},
+
+  {"name": "Tostadas de sobrasada y miel", "meals": ["desayuno"], "time": 5, "servings": 2, "difficulty": 1,
+   "ingredients": ["pan","sobrasada","miel"],
+   "lines": ["2 rebanadas de pan de payés o de hogaza", "80 g de sobrasada", "2 cucharaditas de miel"],
+   "steps": ["Tuesta el pan.", "Unta la sobrasada sobre las rebanadas aún calientes para que se ablande.", "Si quieres, gratínalas 1 minuto en el horno para que la sobrasada se funda un poco.", "Termina con un hilo de miel y sirve."]},
+
+  {"name": "Chocolate a la taza", "meals": ["desayuno"], "time": 10, "servings": 2, "difficulty": 1,
+   "ingredients": ["chocolate","leche","maicena"],
+   "lines": ["100 g de chocolate negro para fundir", "400 ml de leche", "1 cucharada colmada de maicena", "1 cucharada de azúcar (al gusto)"],
+   "steps": ["Disuelve la maicena en un vaso con 100 ml de la leche fría.", "Calienta el resto de la leche en un cazo con el chocolate troceado y el azúcar, removiendo hasta que se funda.", "Añade la leche con maicena y cuece a fuego medio-bajo 3-5 minutos sin dejar de remover, hasta que espese.", "Sírvelo bien caliente, ideal para mojar churros, bizcocho o pan tostado."]},
+
+  {"name": "Mug cake de chocolate", "meals": ["desayuno"], "time": 5, "servings": 1, "difficulty": 1,
+   "ingredients": ["huevo","leche","cacao","levadura"],
+   "lines": ["1 huevo", "3 cucharadas de leche", "2 cucharadas de aceite de girasol", "4 cucharadas de harina", "2 cucharadas de cacao en polvo", "2 cucharadas de azúcar", "1/2 cucharadita de levadura química", "Unas onzas de chocolate (opcional)"],
+   "steps": ["En una taza grande apta para microondas, bate el huevo con la leche y el aceite.", "Añade la harina, el cacao, el azúcar y la levadura y mezcla con un tenedor hasta que no queden grumos. Hunde las onzas de chocolate en el centro si las usas.", "Cocina en el microondas a máxima potencia 1 minuto y 30 segundos (puede variar según el aparato: debe subir y quedar esponjoso).", "Deja reposar 1 minuto antes de comerlo."]},
+
+  {"name": "Sándwich de pavo y queso", "meals": ["desayuno","cena"], "time": 5, "servings": 2, "difficulty": 1,
+   "ingredients": ["pan","pavo","queso","tomate","lechuga"],
+   "lines": ["4 rebanadas de pan de molde integral", "6 lonchas de pechuga de pavo", "2 lonchas de queso", "1 tomate", "Unas hojas de lechuga", "1 cucharadita de mostaza o mayonesa (opcional)"],
+   "steps": ["Tuesta el pan si te gusta crujiente.", "Unta un poco de mostaza o mayonesa en dos de las rebanadas.", "Coloca la lechuga, el tomate en rodajas finas, el pavo y el queso, y cierra con las otras rebanadas.", "Corta en triángulos y sirve o envuélvelo para llevar."]},
+
+  {"name": "Bizcocho de zanahoria", "meals": ["desayuno"], "time": 70, "servings": 10, "difficulty": 2,
+   "ingredients": ["zanahoria","huevo","nuez","canela","levadura","queso crema"],
+   "lines": ["300 g de zanahoria rallada", "3 huevos", "200 g de azúcar moreno", "200 ml de aceite de girasol", "250 g de harina", "1 sobre de levadura química (16 g)", "2 cucharaditas de canela", "80 g de nueces picadas", "1 pizca de sal", "Para la cobertura (opcional): 200 g de queso crema, 50 g de mantequilla y 80 g de azúcar glas"],
+   "steps": ["Precalienta el horno a 180 °C y engrasa un molde de 22-24 cm.", "Bate los huevos con el azúcar hasta que espumen y añade el aceite.", "Incorpora la harina, la levadura, la canela y la sal tamizadas, y después la zanahoria y las nueces.", "Vierte en el molde y hornea 40-45 minutos, hasta que un palillo salga limpio. Deja enfriar por completo.", "Para la cobertura, bate el queso crema con la mantequilla blanda y el azúcar glas, y extiéndela sobre el bizcocho frío."]},
+
+  {"name": "Cookies con pepitas de chocolate", "meals": ["desayuno"], "time": 30, "servings": 16, "difficulty": 1,
+   "ingredients": ["mantequilla","huevo","chocolate","vainilla"],
+   "lines": ["125 g de mantequilla blanda", "100 g de azúcar moreno", "50 g de azúcar blanco", "1 huevo", "1 cucharadita de esencia de vainilla", "220 g de harina", "1/2 cucharadita de bicarbonato o levadura química", "150 g de pepitas de chocolate", "1 pizca de sal"],
+   "steps": ["Bate la mantequilla con los dos azúcares hasta obtener una crema. Añade el huevo y la vainilla.", "Incorpora la harina, el bicarbonato y la sal, y después las pepitas de chocolate.", "Refrigera la masa 15 minutos y precalienta el horno a 180 °C.", "Forma bolas de unos 30 g y colócalas muy separadas en una bandeja con papel de horno.", "Hornea 10-12 minutos: deben quedar doradas por los bordes y blandas en el centro. Déjalas enfriar en la bandeja 5 minutos antes de moverlas."]},
+
+  {"name": "Macedonia de frutas", "meals": ["desayuno"], "time": 15, "servings": 4, "difficulty": 1,
+   "ingredients": ["naranja","manzana","plátano","fresa","kiwi","uva"],
+   "lines": ["2 naranjas", "1 manzana", "1 plátano", "150 g de fresas", "2 kiwis", "1 racimo pequeño de uvas", "Zumo de 1 naranja", "1 cucharada de azúcar o miel (opcional)"],
+   "steps": ["Pela las naranjas a lo vivo y córtalas en gajos limpios, recogiendo el jugo que suelten.", "Corta la manzana, el plátano, los kiwis y las fresas en dados del mismo tamaño, y las uvas por la mitad.", "Mezcla toda la fruta en un bol con el zumo de naranja y el azúcar o la miel.", "Refrigera 30 minutos antes de servir para que se mezclen los sabores."]},
+
+  {"name": "Tosta de pisto con huevo", "meals": ["desayuno","cena"], "time": 35, "servings": 2, "difficulty": 1,
+   "ingredients": ["pan","calabacín","pimiento","cebolla","tomate frito","huevo"],
+   "lines": ["2 rebanadas grandes de pan de hogaza", "1 calabacín pequeño", "1/2 pimiento rojo", "1/2 pimiento verde", "1/2 cebolla", "150 g de tomate frito", "2 huevos", "3 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Pica la cebolla y los pimientos en dados pequeños y póchalos en el aceite a fuego medio 10 minutos.", "Añade el calabacín en dados, sala y cocina 8 minutos más.", "Incorpora el tomate frito y deja 5 minutos a fuego suave.", "Mientras, tuesta el pan y fríe los huevos.", "Reparte el pisto sobre las tostadas y corona cada una con un huevo frito."]},
+
+  {"name": "Ensaimada", "meals": ["desayuno"], "time": 840, "servings": 8, "difficulty": 3,
+   "ingredients": ["huevo","manteca de cerdo","levadura","leche"],
+   "lines": ["500 g de harina de fuerza", "100 g de azúcar", "2 huevos", "150 ml de leche templada", "20 g de levadura fresca de panadería", "1 cucharadita de sal", "100 g de manteca de cerdo a temperatura ambiente", "Azúcar glas para espolvorear"],
+   "steps": ["Disuelve la levadura en la leche. Mezcla con la harina, el azúcar, los huevos y la sal y amasa 10-15 minutos hasta obtener una masa muy fina y elástica. Deja reposar tapada 30 minutos.", "Divide en 8 bolas. Unta la mesa con manteca y estira cada bola con el rodillo y luego con las manos hasta dejarla casi transparente.", "Unta toda la superficie con manteca, enrolla la lámina sobre sí misma formando un cordón y gíralo en espiral sin apretar.", "Colócalas en bandejas con papel, separadas, y deja levar toda la noche (10-12 horas) en un lugar templado, hasta que triplique su volumen.", "Pulveriza con un poco de agua y hornea a 180 °C durante 12-15 minutos, hasta que estén doradas. Espolvorea con azúcar glas al enfriar."]},
+
+  {"name": "Palmeras de hojaldre", "meals": ["desayuno"], "time": 30, "servings": 20, "difficulty": 1,
+   "ingredients": ["hojaldre"],
+   "lines": ["1 lámina de hojaldre rectangular", "100 g de azúcar"],
+   "steps": ["Precalienta el horno a 200 °C y forra una bandeja con papel de horno.", "Espolvorea la mesa con azúcar, coloca encima el hojaldre y cúbrelo con más azúcar. Pasa el rodillo para que se adhiera.", "Dobla los dos lados largos hacia el centro, hasta que se toquen, y vuelve a doblarlos una vez más. Cierra uno sobre otro como un libro.", "Corta en rodajas de 1 cm y colócalas en la bandeja, muy separadas porque se abren al hornear.", "Hornea 7 minutos, dales la vuelta y hornea 5-7 minutos más, hasta que estén caramelizadas. Déjalas enfriar en una rejilla."]},
+
+  {"name": "Napolitanas de chocolate", "meals": ["desayuno"], "time": 30, "servings": 8, "difficulty": 1,
+   "ingredients": ["hojaldre","chocolate","huevo"],
+   "lines": ["1 lámina de hojaldre rectangular", "100 g de chocolate negro en barritas u onzas", "1 huevo para pintar", "1 cucharada de azúcar"],
+   "steps": ["Precalienta el horno a 200 °C y forra una bandeja con papel de horno.", "Extiende el hojaldre y córtalo en 8 rectángulos iguales.", "Coloca en cada uno una fila de chocolate cerca de un extremo y enrolla, dejando el cierre debajo.", "Pinta con huevo batido, espolvorea un poco de azúcar y hornea 15-18 minutos, hasta que estén infladas y doradas.", "Déjalas templar unos minutos antes de comerlas: el chocolate sale muy caliente."]}
+]

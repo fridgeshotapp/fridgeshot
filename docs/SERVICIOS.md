@@ -24,9 +24,12 @@ Documento de referencia: qué es cada servicio, para qué lo usamos, dónde se g
 **Qué es:** Wikilibros (es.wikibooks.org) tiene un recetario libre, "Artes culinarias", con ~1.000 recetas en español. Wikimedia Commons es el banco de fotos libres de Wikipedia.
 
 **Para qué lo usamos:**
-- `scripts/build-catalog.js` (`npm run catalog`) descarga las recetas, las limpia, las clasifica en desayuno / comida / cena y busca una foto en Commons. El resultado es `data/recipes.json` (unas 590 recetas), que se sirve como un archivo estático más
+- `scripts/build-catalog.js` (`npm run catalog`) descarga las recetas, las limpia, las clasifica en desayuno / comida / cena y busca una foto en Commons. El resultado es `data/recipes.json` (unas 750 recetas), que se sirve como un archivo estático más
 - La app busca las recetas en el propio móvil del usuario (`assets/match.js`): no hay servidor ni IA de por medio, así que no cuesta nada por uso
 - Las fotos se cargan directamente desde `upload.wikimedia.org` / `thumb.wikimedia.org`
+- Si un plato no tiene foto en Commons, se busca en **Openverse** (buscador de fotos libres, sobre todo de Flickr) al generar el catálogo; esas fotos se cargan desde `live.staticflickr.com`. Gratis, sin clave (límite 1.000 búsquedas/día)
+- Además hay ~170 **recetas originales de FridgeShot** (`scripts/originals/`), con texto propio
+- `scripts/build-pages.js` crea una página pública por receta e ingrediente en `/recetas/` para que Google las encuentre
 
 **Licencia:** las recetas son CC BY-SA 4.0 y cada foto tiene su autor y licencia. Por eso cada receta muestra "Receta de Wikilibros · Foto: autor, licencia". Es obligatorio, no se puede quitar.
 
@@ -131,7 +134,7 @@ Documento de referencia: qué es cada servicio, para qué lo usamos, dónde se g
 | Servicio | Coste ahora | Cuándo pagarías |
 |----------|-------------|-----------------|
 | Vercel | 0€ | Con mucho tráfico |
-| Wikilibros / Commons | 0€ | Nunca |
+| Wikilibros / Commons / Openverse | 0€ | Nunca |
 | Upstash | 0€ | Nunca en el corto plazo |
 | Supabase | 0€ | Con más de 50.000 usuarios |
 | Google OAuth | 0€ | Nunca |

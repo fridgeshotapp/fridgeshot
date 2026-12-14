@@ -6,7 +6,8 @@
     "test": "node --test --test-concurrency=1 \"tests/*.test.js\"",
     "smoke": "node scripts/smoke.js",
     "deploy": "node scripts/deploy.js",
-    "catalog": "node scripts/build-catalog.js"
+    "catalog": "node scripts/build-catalog.js && node scripts/build-pages.js",
+    "pages": "node scripts/build-pages.js"
   },
   "engines": {
     "node": ">=20.19"

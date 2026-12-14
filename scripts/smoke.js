@@ -56,6 +56,16 @@ const checks = [
     if (n < 300) throw new Error(`solo ${n} recetas`);
     return `${n} recetas`;
   }],
+  ['GET /recetas/tortilla-de-patatas/  (páginas SEO)', async () => {
+    const r = await req('GET', '/recetas/tortilla-de-patatas/');
+    if (r.status !== 200 || !r.text.includes('"@type":"Recipe"')) throw new Error(`HTTP ${r.status}`);
+  }],
+  ['GET /sitemap.xml', async () => {
+    const r = await req('GET', '/sitemap.xml');
+    const n = (r.text.match(/<loc>/g) || []).length;
+    if (r.status !== 200 || n < 300) throw new Error(`HTTP ${r.status}, ${n} URLs`);
+    return `${n} URLs`;
+  }],
   ['GET /manifest.json', async () => {
     const r = await req('GET', '/manifest.json');
     if (r.status !== 200 || !r.json) throw new Error(`HTTP ${r.status}`);

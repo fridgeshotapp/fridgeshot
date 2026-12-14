@@ -1,0 +1,201 @@
+[
+  {"name": "Ensalada mixta", "meals": ["comida","cena"], "time": 20, "servings": 4, "difficulty": 1,
+   "ingredients": ["lechuga","tomate","cebolla","atún","huevo","aceituna","zanahoria","maíz"],
+   "lines": ["1 lechuga", "2 tomates maduros", "1/2 cebolla", "2 latas de atún en aceite", "2 huevos", "1 puñado de aceitunas", "1 zanahoria", "1 lata pequeña de maíz dulce", "Aceite de oliva virgen extra", "Vinagre de vino", "Sal"],
+   "steps": ["Cuece los huevos en agua hirviendo durante 10 minutos, pásalos a agua fría y pélalos.", "Lava bien la lechuga, escúrrela y córtala en trozos de bocado. Repártela en una fuente amplia.", "Corta los tomates en gajos, la cebolla en juliana fina y ralla la zanahoria. Colócalo todo sobre la lechuga.", "Añade el atún escurrido, el maíz, las aceitunas y los huevos cortados en cuartos.", "Aliña justo antes de servir con sal, un buen chorro de aceite y un poco de vinagre."]},
+
+  {"name": "Ensalada césar", "meals": ["comida","cena"], "time": 30, "servings": 4, "difficulty": 2,
+   "ingredients": ["lechuga","pollo","pan","queso","huevo","ajo","anchoa","limón","mostaza"],
+   "lines": ["1 lechuga romana grande", "2 pechugas de pollo", "3 rebanadas de pan del día anterior", "50 g de queso parmesano", "1 yema de huevo", "1 diente de ajo", "3 filetes de anchoa", "1/2 limón", "1 cucharadita de mostaza", "150 ml de aceite de oliva suave", "Sal y pimienta"],
+   "steps": ["Corta el pan en dados, riégalo con un hilo de aceite y tuéstalo en el horno a 200 °C unos 8 minutos hasta que esté dorado.", "Salpimienta las pechugas y hazlas a la plancha 5-6 minutos por cada lado. Déjalas reposar y córtalas en tiras.", "Para la salsa, tritura la yema con el ajo, las anchoas, la mostaza, el zumo de limón y una cucharada de parmesano rallado. Añade el aceite en hilo sin dejar de batir hasta que emulsione.", "Lava la lechuga, sécala bien y trocéala con las manos.", "Mezcla la lechuga con la salsa, reparte por encima el pollo y los picatostes y termina con lascas de parmesano."]},
+
+  {"name": "Ensalada caprese", "meals": ["comida","cena"], "time": 10, "servings": 2, "difficulty": 1,
+   "ingredients": ["tomate","queso","albahaca"],
+   "lines": ["2 tomates grandes y maduros", "1 bola de mozzarella fresca (125 g)", "Unas hojas de albahaca fresca", "Aceite de oliva virgen extra", "Sal en escamas", "Pimienta negra"],
+   "steps": ["Lava los tomates y córtalos en rodajas de algo menos de 1 cm.", "Escurre la mozzarella y córtala también en rodajas del mismo grosor.", "Alterna en un plato una rodaja de tomate y otra de mozzarella, un poco solapadas, intercalando hojas de albahaca.", "Aliña con sal en escamas, pimienta recién molida y un buen chorro de aceite justo antes de servir."]},
+
+  {"name": "Ensalada griega", "meals": ["comida","cena"], "time": 15, "servings": 4, "difficulty": 1,
+   "ingredients": ["tomate","pepino","cebolla","pimiento","queso","aceituna","orégano"],
+   "lines": ["3 tomates", "1 pepino", "1 cebolla morada", "1 pimiento verde", "200 g de queso feta", "1 puñado de aceitunas negras", "1 cucharadita de orégano seco", "Aceite de oliva virgen extra", "Vinagre de vino tinto", "Sal"],
+   "steps": ["Corta los tomates en gajos y el pepino en medias lunas gruesas.", "Corta la cebolla en aros finos y el pimiento en tiras.", "Pon todas las verduras en una ensaladera con las aceitunas y sala ligeramente.", "Coloca el feta encima en un bloque o en dados grandes, espolvorea el orégano y riega con aceite y un chorrito de vinagre."]},
+
+  {"name": "Ensalada de espinacas con nueces y queso de cabra", "meals": ["comida","cena"], "time": 15, "servings": 2, "difficulty": 1,
+   "ingredients": ["espinaca","queso","nuez","manzana","miel","mostaza"],
+   "lines": ["150 g de espinacas baby", "100 g de rulo de queso de cabra", "1 puñado de nueces", "1 manzana", "1 cucharada de miel", "1 cucharadita de mostaza", "3 cucharadas de aceite de oliva", "1 cucharada de vinagre de Módena", "Sal"],
+   "steps": ["Lava y escurre bien las espinacas y repártelas en dos platos.", "Corta la manzana en láminas finas, sin el corazón, y colócalas sobre las espinacas junto con las nueces troceadas.", "Corta el queso de cabra en rodajas y dóralas en una sartén antiadherente caliente 1 minuto por cada lado. Ponlas encima de la ensalada.", "Bate el aceite con el vinagre, la miel, la mostaza y una pizca de sal, y aliña la ensalada al momento de servir."]},
+
+  {"name": "Ensalada de tomate aliñada", "meals": ["comida","cena"], "time": 10, "servings": 4, "difficulty": 1,
+   "ingredients": ["tomate","cebolla","ajo","orégano"],
+   "lines": ["4 tomates de ensalada maduros", "1 cebolleta", "1 diente de ajo", "1 cucharadita de orégano", "Aceite de oliva virgen extra", "Vinagre de Jerez", "Sal en escamas"],
+   "steps": ["Lava los tomates y córtalos en rodajas o gajos, según prefieras. Colócalos en una fuente.", "Pica la cebolleta muy fina y el ajo casi hecho pasta, y repártelos por encima.", "Sala con escamas, espolvorea el orégano y riega con aceite y un chorrito de vinagre.", "Deja reposar 5 minutos para que el tomate suelte su jugo y sirve con pan para mojar."]},
+
+  {"name": "Ensalada de aguacate y gambas", "meals": ["comida","cena"], "time": 20, "servings": 4, "difficulty": 1,
+   "ingredients": ["aguacate","gambas","lechuga","tomate","limón","mayonesa","ketchup"],
+   "lines": ["2 aguacates maduros", "300 g de gambas peladas", "1/2 lechuga", "10 tomates cherry", "1/2 limón", "3 cucharadas de mayonesa", "1 cucharada de ketchup", "Aceite de oliva", "Sal"],
+   "steps": ["Cuece las gambas en agua hirviendo con sal durante 2 minutos, escúrrelas y enfríalas en agua con hielo.", "Pela los aguacates, córtalos en dados y rocíalos con zumo de limón para que no se oscurezcan.", "Trocea la lechuga y parte los tomates cherry por la mitad.", "Mezcla la mayonesa con el ketchup para hacer una salsa rosa.", "Reparte la lechuga, el tomate, el aguacate y las gambas en los platos, añade un hilo de aceite y sal, y sirve con la salsa rosa por encima."]},
+
+  {"name": "Crema de calabaza", "meals": ["comida","cena"], "time": 40, "servings": 4, "difficulty": 1,
+   "ingredients": ["calabaza","cebolla","zanahoria","patata","nata","caldo"],
+   "lines": ["800 g de calabaza pelada", "1 cebolla", "1 zanahoria", "1 patata mediana", "100 ml de nata para cocinar", "700 ml de caldo de verduras", "2 cucharadas de aceite de oliva", "Sal y pimienta", "Nuez moscada (opcional)"],
+   "steps": ["Pela y trocea la cebolla y rehógala en una olla con el aceite a fuego medio 5 minutos.", "Añade la calabaza, la zanahoria y la patata cortadas en dados y rehoga 3 minutos más.", "Cubre con el caldo, sala y cuece tapado a fuego medio unos 20 minutos, hasta que todo esté tierno.", "Tritura con la batidora hasta obtener una crema fina, añade la nata y ajusta de sal, pimienta y un toque de nuez moscada.", "Calienta de nuevo un par de minutos sin que llegue a hervir y sirve con un hilo de aceite o unas pipas por encima."]},
+
+  {"name": "Crema de calabacín", "meals": ["comida","cena"], "time": 30, "servings": 4, "difficulty": 1,
+   "ingredients": ["calabacín","cebolla","patata","queso"],
+   "lines": ["3 calabacines", "1 cebolla", "1 patata mediana", "2 quesitos en porciones", "Agua (lo justo para cubrir)", "2 cucharadas de aceite de oliva", "Sal y pimienta"],
+   "steps": ["Pela y pica la cebolla y póchala en una olla con el aceite a fuego medio durante 5 minutos.", "Lava los calabacines y córtalos en rodajas sin pelar (o pelados a medias si prefieres un color más claro). Pela y trocea la patata.", "Añade el calabacín y la patata a la olla, rehoga 2 minutos y cubre justo con agua. Sala y cuece 15 minutos.", "Retira parte del líquido si la quieres más espesa, añade los quesitos y tritura hasta que quede cremosa.", "Rectifica de sal y pimienta y sirve caliente."]},
+
+  {"name": "Crema de puerros", "meals": ["comida","cena"], "time": 35, "servings": 4, "difficulty": 1,
+   "ingredients": ["puerro","patata","cebolla","mantequilla","nata","caldo"],
+   "lines": ["4 puerros", "2 patatas medianas", "1 cebolla", "30 g de mantequilla", "150 ml de nata para cocinar", "800 ml de caldo de pollo o verduras", "Sal y pimienta blanca"],
+   "steps": ["Limpia los puerros, quédate con la parte blanca y la verde clara y córtalos en rodajas. Pica la cebolla.", "Derrite la mantequilla en una olla y rehoga el puerro y la cebolla a fuego suave 10 minutos, sin que se doren.", "Añade las patatas peladas y troceadas, cubre con el caldo y cuece 20 minutos.", "Tritura muy fino, incorpora la nata y salpimienta. Puedes tomarla caliente o fría, al estilo vichyssoise."]},
+
+  {"name": "Crema de zanahoria", "meals": ["comida","cena"], "time": 35, "servings": 4, "difficulty": 1,
+   "ingredients": ["zanahoria","cebolla","patata","jengibre","caldo"],
+   "lines": ["600 g de zanahorias", "1 cebolla", "1 patata", "1 trocito de jengibre fresco (opcional)", "750 ml de caldo de verduras", "2 cucharadas de aceite de oliva", "Sal y pimienta"],
+   "steps": ["Pela y pica la cebolla y rehógala con el aceite en una olla 5 minutos a fuego medio.", "Añade las zanahorias peladas en rodajas, la patata en dados y el jengibre rallado. Rehoga 2 minutos.", "Vierte el caldo, sala y cuece tapado 20 minutos, hasta que la zanahoria esté muy tierna.", "Tritura hasta obtener una crema lisa, ajusta de sal y pimienta y sirve con un hilo de aceite."]},
+
+  {"name": "Crema de champiñones", "meals": ["comida","cena"], "time": 30, "servings": 4, "difficulty": 1,
+   "ingredients": ["champiñón","cebolla","ajo","patata","nata","caldo"],
+   "lines": ["500 g de champiñones", "1 cebolla", "1 diente de ajo", "1 patata pequeña", "150 ml de nata para cocinar", "600 ml de caldo de verduras", "2 cucharadas de aceite de oliva", "Sal y pimienta"],
+   "steps": ["Limpia los champiñones con un paño húmedo y lamínalos. Reserva unos pocos para decorar.", "Pocha la cebolla y el ajo picados con el aceite 5 minutos. Añade los champiñones y saltéalos a fuego vivo 5 minutos hasta que suelten el agua.", "Agrega la patata en dados y el caldo, sala y cuece 15 minutos.", "Tritura, incorpora la nata y salpimienta. Sirve con los champiñones reservados salteados por encima."]},
+
+  {"name": "Crema de brócoli", "meals": ["comida","cena"], "time": 30, "servings": 4, "difficulty": 1,
+   "ingredients": ["brócoli","cebolla","patata","queso","caldo"],
+   "lines": ["1 brócoli grande", "1 cebolla", "1 patata", "50 g de queso rallado o 2 quesitos", "700 ml de caldo de verduras", "2 cucharadas de aceite de oliva", "Sal y pimienta"],
+   "steps": ["Separa el brócoli en ramilletes y pela y trocea el tallo, que también se aprovecha.", "Rehoga la cebolla picada con el aceite 5 minutos en una olla.", "Añade el brócoli, la patata troceada y el caldo. Sala y cuece 12-15 minutos; no lo pases de tiempo para que conserve el color verde.", "Tritura con el queso hasta que quede cremosa, rectifica de sal y pimienta y sirve."]},
+
+  {"name": "Crema de guisantes", "meals": ["comida","cena"], "time": 25, "servings": 4, "difficulty": 1,
+   "ingredients": ["guisante","cebolla","patata","menta","caldo","jamón"],
+   "lines": ["500 g de guisantes congelados", "1 cebolla", "1 patata pequeña", "Unas hojas de menta fresca (opcional)", "600 ml de caldo de verduras", "50 g de taquitos de jamón", "2 cucharadas de aceite de oliva", "Sal y pimienta"],
+   "steps": ["Pica la cebolla y póchala con el aceite en una olla 5 minutos.", "Añade la patata en dados y el caldo y cuece 10 minutos.", "Incorpora los guisantes y cuece 5 minutos más. Añade la menta y tritura muy fino.", "Mientras, dora los taquitos de jamón en una sartén sin aceite 2 minutos.", "Salpimienta la crema y sírvela con el jamón crujiente por encima."]},
+
+  {"name": "Puré de verduras", "meals": ["comida","cena"], "time": 35, "servings": 4, "difficulty": 1,
+   "ingredients": ["patata","zanahoria","calabacín","puerro","judía verde","cebolla"],
+   "lines": ["2 patatas", "2 zanahorias", "1 calabacín", "1 puerro", "150 g de judías verdes", "1 cebolla", "2 cucharadas de aceite de oliva", "Agua", "Sal"],
+   "steps": ["Pela y trocea todas las verduras en trozos parecidos para que se cuezan a la vez.", "Rehoga la cebolla y el puerro en una olla con el aceite durante 5 minutos.", "Añade el resto de verduras, cubre con agua, sala y cuece tapado 20-25 minutos hasta que estén muy tiernas.", "Retira algo de caldo y tritura hasta la textura que te guste, añadiendo caldo si queda demasiado espeso. Termina con un chorrito de aceite crudo."]},
+
+  {"name": "Puré de patatas", "meals": ["comida","cena"], "time": 30, "servings": 4, "difficulty": 1,
+   "ingredients": ["patata","leche","mantequilla","nuez moscada"],
+   "lines": ["1 kg de patatas harinosas", "200 ml de leche entera", "50 g de mantequilla", "1 pizca de nuez moscada", "Sal y pimienta"],
+   "steps": ["Pela las patatas, córtalas en trozos iguales y ponlas en una olla con agua fría y sal.", "Cuécelas unos 20 minutos desde que rompa a hervir, hasta que se deshagan al pincharlas. Escúrrelas bien.", "Calienta la leche sin que hierva.", "Aplasta las patatas con un pasapurés o un tenedor (no con batidora, o quedará gomoso), añade la mantequilla y ve incorporando la leche caliente hasta que quede cremoso.", "Sazona con sal, pimienta y nuez moscada y sirve enseguida."]},
+
+  {"name": "Porrusalda", "meals": ["comida","cena"], "time": 40, "servings": 4, "difficulty": 1,
+   "ingredients": ["puerro","patata","zanahoria","ajo","caldo"],
+   "lines": ["4 puerros", "3 patatas", "1 zanahoria", "2 dientes de ajo", "1,2 l de caldo de verduras o agua", "3 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Limpia los puerros y córtalos en rodajas de 2 cm. Pela la zanahoria y córtala en rodajas.", "Dora ligeramente los ajos laminados en el aceite y añade el puerro y la zanahoria. Rehoga 5 minutos.", "Pela las patatas y cáscalas en trozos irregulares (rompiéndolas con el cuchillo) para que suelten almidón. Añádelas a la olla.", "Cubre con el caldo, sala y cuece a fuego suave 25 minutos. Deja reposar 5 minutos antes de servir."]},
+
+  {"name": "Sopa de cebolla", "meals": ["comida","cena"], "time": 60, "servings": 4, "difficulty": 2,
+   "ingredients": ["cebolla","mantequilla","caldo","vino","pan","queso"],
+   "lines": ["1 kg de cebollas", "40 g de mantequilla", "1 l de caldo de carne", "100 ml de vino blanco", "1 cucharada de harina", "4 rebanadas de pan", "100 g de queso rallado para gratinar", "Sal y pimienta"],
+   "steps": ["Corta las cebollas en juliana fina. Derrite la mantequilla en una olla y cocina la cebolla a fuego lento unos 30 minutos, removiendo de vez en cuando, hasta que esté bien dorada y caramelizada.", "Espolvorea la harina, remueve 1 minuto y añade el vino. Deja que se evapore el alcohol 2 minutos.", "Vierte el caldo caliente, salpimienta y cuece 15 minutos a fuego suave.", "Reparte la sopa en cuencos aptos para horno, pon encima una rebanada de pan tostado y cubre con el queso.", "Gratina en el horno a 220 °C con grill unos 5 minutos, hasta que el queso burbujee."]},
+
+  {"name": "Salmorejo cordobés", "meals": ["comida","cena"], "time": 15, "servings": 4, "difficulty": 1,
+   "ingredients": ["tomate","pan","ajo","huevo","jamón"],
+   "lines": ["1 kg de tomates maduros", "200 g de pan de miga densa del día anterior", "1 diente de ajo", "150 ml de aceite de oliva virgen extra", "2 huevos", "50 g de jamón serrano en taquitos", "1 cucharadita de vinagre (opcional)", "Sal"],
+   "steps": ["Cuece los huevos 10 minutos, enfríalos, pélalos y pícalos.", "Lava los tomates, trocéalos y tritúralos con el ajo hasta que quede un líquido fino. Cuélalo para quitar pieles y pepitas.", "Añade el pan troceado al tomate y deja que se empape 5 minutos.", "Tritura de nuevo mientras añades el aceite en hilo, hasta que quede una crema espesa. Sazona con sal y, si quieres, el vinagre.", "Enfría en la nevera al menos 1 hora y sirve con el huevo picado y el jamón por encima."]},
+
+  {"name": "Verduras salteadas", "meals": ["comida","cena"], "time": 20, "servings": 4, "difficulty": 1,
+   "ingredients": ["calabacín","pimiento","zanahoria","cebolla","champiñón","brócoli","salsa de soja","ajo"],
+   "lines": ["1 calabacín", "1 pimiento rojo", "1 pimiento verde", "2 zanahorias", "1 cebolla", "200 g de champiñones", "1/2 brócoli", "2 cucharadas de salsa de soja", "1 diente de ajo", "3 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Corta todas las verduras en tiras o trozos pequeños y parecidos. Separa el brócoli en ramilletes pequeños.", "Calienta el aceite en una sartén grande o wok a fuego fuerte y saltea el ajo picado unos segundos.", "Añade primero la zanahoria y el brócoli y saltea 3 minutos. Después incorpora la cebolla y los pimientos, 3 minutos más.", "Agrega el calabacín y los champiñones y saltea otros 3 minutos: las verduras deben quedar tiernas pero crujientes.", "Riega con la salsa de soja, remueve 30 segundos y prueba antes de añadir sal."]},
+
+  {"name": "Menestra de verduras", "meals": ["comida","cena"], "time": 45, "servings": 4, "difficulty": 2,
+   "ingredients": ["judía verde","alcachofa","guisante","zanahoria","haba","cebolla","jamón","ajo"],
+   "lines": ["200 g de judías verdes", "4 alcachofas (o 1 bote de corazones)", "150 g de guisantes", "2 zanahorias", "150 g de habas", "1 cebolla", "100 g de jamón serrano en taquitos", "2 dientes de ajo", "1 cucharada de harina", "3 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Limpia las verduras: corta las judías en trozos, la zanahoria en rodajas y las alcachofas en cuartos, quitando las hojas duras.", "Cuece cada verdura por separado en agua con sal hasta que esté tierna: judías y zanahoria 10 minutos, alcachofas 15, guisantes y habas 5. Reserva 1 vaso del agua de cocción.", "En una cazuela, rehoga la cebolla y el ajo picados con el aceite 5 minutos. Añade el jamón y dóralo 1 minuto.", "Espolvorea la harina, remueve y añade el agua de cocción reservada poco a poco hasta formar una salsa ligera.", "Incorpora todas las verduras, mezcla con cuidado y cocina 5 minutos a fuego suave para que se integren los sabores."]},
+
+  {"name": "Espinacas a la catalana", "meals": ["comida","cena"], "time": 20, "servings": 4, "difficulty": 1,
+   "ingredients": ["espinaca","pasa","piñón","ajo"],
+   "lines": ["800 g de espinacas frescas", "40 g de pasas", "40 g de piñones", "2 dientes de ajo", "3 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Pon las pasas en remojo en agua templada 10 minutos para que se hidraten.", "Lava las espinacas y escáldalas 1 minuto en agua hirviendo con sal. Escúrrelas apretando bien.", "En una sartén con el aceite, dora los ajos laminados y los piñones a fuego medio, con cuidado de que no se quemen.", "Añade las pasas escurridas y las espinacas, saltea 3 minutos, rectifica de sal y sirve."]},
+
+  {"name": "Acelgas con patatas", "meals": ["comida","cena"], "time": 30, "servings": 4, "difficulty": 1,
+   "ingredients": ["acelga","patata","ajo","pimentón"],
+   "lines": ["1 manojo grande de acelgas", "3 patatas medianas", "3 dientes de ajo", "1 cucharadita de pimentón dulce", "4 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Lava las acelgas y separa las pencas de las hojas. Corta las pencas en trozos de 3 cm y las hojas en tiras.", "Pela las patatas y córtalas en trozos. Cuécelas en agua con sal 10 minutos, añade las pencas y, a los 5 minutos, las hojas. Cuece 5 minutos más y escurre.", "Dora los ajos laminados en una sartén con el aceite. Retira del fuego y añade el pimentón, removiendo para que no se queme.", "Vierte el refrito sobre las verduras, mezcla con cuidado y sirve caliente."]},
+
+  {"name": "Judías verdes con jamón", "meals": ["comida","cena"], "time": 25, "servings": 4, "difficulty": 1,
+   "ingredients": ["judía verde","jamón","ajo","cebolla"],
+   "lines": ["600 g de judías verdes", "100 g de jamón serrano en taquitos", "2 dientes de ajo", "1/2 cebolla", "3 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Quita las puntas y los hilos a las judías y córtalas en trozos de unos 4 cm.", "Cuécelas en agua hirviendo con sal unos 10-12 minutos, hasta que estén tiernas, y escúrrelas.", "En una sartén con el aceite, rehoga la cebolla picada 5 minutos, añade los ajos laminados y el jamón y cocina 2 minutos.", "Incorpora las judías, saltea 3 minutos a fuego vivo y sirve."]},
+
+  {"name": "Coliflor gratinada", "meals": ["comida","cena"], "time": 40, "servings": 4, "difficulty": 2,
+   "ingredients": ["coliflor","leche","mantequilla","queso","nuez moscada"],
+   "lines": ["1 coliflor", "500 ml de leche", "40 g de mantequilla", "40 g de harina", "100 g de queso rallado", "1 pizca de nuez moscada", "Sal y pimienta"],
+   "steps": ["Separa la coliflor en ramilletes y cuécela en agua con sal 8-10 minutos; debe quedar tierna pero entera. Escúrrela bien y colócala en una fuente de horno.", "Para la bechamel, derrite la mantequilla en un cazo, añade la harina y tuéstala 2 minutos removiendo.", "Vierte la leche poco a poco sin dejar de remover con unas varillas y cocina 8 minutos hasta que espese. Salpimienta y añade la nuez moscada.", "Cubre la coliflor con la bechamel, espolvorea el queso y gratina en el horno a 220 °C unos 10 minutos, hasta que esté dorada."]},
+
+  {"name": "Brócoli salteado con ajo", "meals": ["comida","cena"], "time": 15, "servings": 2, "difficulty": 1,
+   "ingredients": ["brócoli","ajo","guindilla"],
+   "lines": ["1 brócoli", "3 dientes de ajo", "1 guindilla (opcional)", "3 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Separa el brócoli en ramilletes pequeños y escáldalo 2 minutos en agua hirviendo con sal. Escúrrelo.", "Calienta el aceite en una sartén y dora los ajos laminados y la guindilla a fuego medio.", "Añade el brócoli, sube el fuego y saltea 4-5 minutos hasta que tome algo de color. Sala y sirve."]},
+
+  {"name": "Espárragos trigueros a la plancha", "meals": ["comida","cena"], "time": 15, "servings": 2, "difficulty": 1,
+   "ingredients": ["espárrago","ajo","perejil"],
+   "lines": ["1 manojo de espárragos trigueros", "1 diente de ajo", "Un poco de perejil fresco", "Aceite de oliva virgen extra", "Sal en escamas"],
+   "steps": ["Lava los espárragos y corta la parte final del tallo, que es leñosa: dóblalos y se partirán solos por donde empieza la parte tierna.", "Calienta una plancha o sartén a fuego fuerte con un poco de aceite y pon los espárragos.", "Cocínalos 5-6 minutos, dándoles la vuelta, hasta que estén tiernos y con marcas tostadas.", "Mezcla el ajo y el perejil muy picados con 3 cucharadas de aceite, riega los espárragos con este majado y termina con sal en escamas."]},
+
+  {"name": "Pimientos de Padrón", "meals": ["comida","cena"], "time": 10, "servings": 4, "difficulty": 1,
+   "ingredients": ["pimiento"],
+   "lines": ["400 g de pimientos de Padrón", "Aceite de oliva abundante", "Sal gruesa"],
+   "steps": ["Lava los pimientos y sécalos muy bien con papel de cocina para que no salte el aceite.", "Calienta un buen fondo de aceite en una sartén a fuego fuerte.", "Fríe los pimientos 2-3 minutos, moviéndolos, hasta que la piel se ampolle y se arrugue.", "Escúrrelos sobre papel absorbente y sírvelos al momento con sal gruesa por encima."]},
+
+  {"name": "Berenjenas rellenas", "meals": ["comida","cena"], "time": 60, "servings": 4, "difficulty": 2,
+   "ingredients": ["berenjena","carne picada","cebolla","tomate frito","queso","leche","ajo"],
+   "lines": ["2 berenjenas grandes", "300 g de carne picada", "1 cebolla", "1 diente de ajo", "150 g de tomate frito", "100 g de queso rallado", "250 ml de leche", "20 g de mantequilla", "20 g de harina", "Aceite de oliva", "Sal y pimienta"],
+   "steps": ["Parte las berenjenas por la mitad a lo largo, haz cortes en la carne en forma de rejilla, sálalas, riégalas con aceite y ásalas en el horno a 200 °C durante 25 minutos.", "Vacía la pulpa con una cuchara dejando 1 cm junto a la piel, y pícala.", "Sofríe la cebolla y el ajo picados 5 minutos, añade la carne picada salpimentada y cocina hasta que pierda el color. Incorpora la pulpa y el tomate frito y cocina 5 minutos.", "Prepara una bechamel ligera: tuesta la harina en la mantequilla 1 minuto y añade la leche poco a poco, removiendo, hasta que espese.", "Rellena las berenjenas, cubre con la bechamel y el queso y gratina a 220 °C unos 10 minutos."]},
+
+  {"name": "Calabacines rellenos", "meals": ["comida","cena"], "time": 50, "servings": 4, "difficulty": 2,
+   "ingredients": ["calabacín","atún","cebolla","tomate frito","queso","huevo"],
+   "lines": ["2 calabacines", "2 latas de atún", "1 cebolla", "150 g de tomate frito", "1 huevo cocido", "100 g de queso rallado", "Aceite de oliva", "Sal y pimienta"],
+   "steps": ["Corta los calabacines por la mitad a lo largo y vacíalos con una cuchara, dejando una pared de medio centímetro. Pica la pulpa.", "Pon las barcas en una bandeja, sálalas, píntalas con aceite y hornéalas a 200 °C durante 15 minutos.", "Mientras, sofríe la cebolla picada 5 minutos, añade la pulpa del calabacín y cocina 5 minutos más. Incorpora el atún escurrido, el tomate frito y el huevo picado.", "Rellena los calabacines con la mezcla, cubre con el queso y hornea 10 minutos más a 220 °C hasta que se gratine."]},
+
+  {"name": "Tomates rellenos de atún", "meals": ["comida","cena"], "time": 20, "servings": 4, "difficulty": 1,
+   "ingredients": ["tomate","atún","huevo","mayonesa","aceituna","cebolla"],
+   "lines": ["4 tomates grandes y firmes", "2 latas de atún", "2 huevos", "4 cucharadas de mayonesa", "8 aceitunas verdes", "1/4 de cebolla", "Sal"],
+   "steps": ["Cuece los huevos 10 minutos, enfríalos y pélalos.", "Corta una tapa a cada tomate y vacíalos con una cucharilla. Sálalos por dentro y ponlos boca abajo para que escurran.", "Mezcla el atún escurrido con los huevos picados, las aceitunas en rodajas, la cebolla muy picada y la mayonesa.", "Rellena los tomates, tápalos con su sombrero y guárdalos en la nevera hasta servir."]},
+
+  {"name": "Champiñones rellenos", "meals": ["comida","cena"], "time": 30, "servings": 4, "difficulty": 1,
+   "ingredients": ["champiñón","jamón","ajo","perejil","queso","pan rallado"],
+   "lines": ["16 champiñones grandes", "80 g de jamón serrano picado", "2 dientes de ajo", "1 ramita de perejil", "60 g de queso rallado", "2 cucharadas de pan rallado", "Aceite de oliva", "Sal"],
+   "steps": ["Limpia los champiñones, quítales el pie y pícalo fino.", "Saltea en una sartén con un poco de aceite el ajo picado, los pies de champiñón y el jamón durante 4 minutos. Añade el perejil picado.", "Coloca los sombreros en una bandeja de horno, sálalos ligeramente y rellénalos con la mezcla.", "Cubre con el queso mezclado con el pan rallado y hornea a 200 °C durante 12-15 minutos."]},
+
+  {"name": "Berenjenas a la parmesana", "meals": ["comida","cena"], "time": 60, "servings": 4, "difficulty": 2,
+   "ingredients": ["berenjena","tomate frito","queso","albahaca","ajo"],
+   "lines": ["2 berenjenas", "400 g de tomate frito", "1 bola de mozzarella (125 g)", "60 g de queso parmesano rallado", "Unas hojas de albahaca", "1 diente de ajo", "Aceite de oliva", "Sal"],
+   "steps": ["Corta las berenjenas en rodajas de 1 cm, sálalas y déjalas 15 minutos para que suelten el amargor. Sécalas con papel.", "Pinta las rodajas con aceite y ásalas en el horno a 200 °C unos 15 minutos, dándoles la vuelta a mitad.", "Calienta el tomate frito con el ajo picado y unas hojas de albahaca 5 minutos.", "En una fuente de horno, alterna capas de tomate, berenjena, mozzarella troceada y parmesano, terminando con tomate y queso.", "Hornea a 200 °C durante 20 minutos, hasta que burbujee y esté dorada. Deja reposar 5 minutos antes de cortar."]},
+
+  {"name": "Berenjenas fritas con miel", "meals": ["comida","cena"], "time": 30, "servings": 4, "difficulty": 1,
+   "ingredients": ["berenjena","leche","miel"],
+   "lines": ["2 berenjenas", "500 ml de leche", "150 g de harina", "Miel de caña o miel de abeja", "Aceite de oliva para freír", "Sal"],
+   "steps": ["Corta las berenjenas en bastones o rodajas finas y déjalas en remojo en la leche con sal 20 minutos, para quitarles el amargor.", "Escúrrelas y pásalas por harina, sacudiendo el exceso.", "Fríelas en aceite bien caliente (180 °C) por tandas, 2-3 minutos, hasta que estén doradas y crujientes.", "Escúrrelas sobre papel absorbente y sírvelas enseguida con un hilo de miel por encima."]},
+
+  {"name": "Patatas panaderas", "meals": ["comida","cena"], "time": 50, "servings": 4, "difficulty": 1,
+   "ingredients": ["patata","cebolla","pimiento","ajo","perejil"],
+   "lines": ["1 kg de patatas", "1 cebolla", "1 pimiento verde", "2 dientes de ajo", "Un poco de perejil", "100 ml de aceite de oliva", "Sal"],
+   "steps": ["Pela las patatas y córtalas en rodajas de medio centímetro. Corta la cebolla en juliana y el pimiento en tiras.", "Calienta el aceite en una sartén amplia y añade las patatas, la cebolla y el pimiento. Sala.", "Cocina a fuego medio-bajo unos 30 minutos, removiendo de vez en cuando, hasta que las patatas estén tiernas y algo doradas.", "En los últimos minutos añade el ajo y el perejil picados. Escurre el exceso de aceite y sirve como plato o guarnición."]},
+
+  {"name": "Patatas revolconas", "meals": ["comida","cena"], "time": 40, "servings": 4, "difficulty": 1,
+   "ingredients": ["patata","beicon","ajo","pimentón","laurel"],
+   "lines": ["1 kg de patatas", "200 g de panceta o beicon en tiras", "3 dientes de ajo", "1 cucharada de pimentón dulce", "1/2 cucharadita de pimentón picante", "1 hoja de laurel", "4 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Pela las patatas, trocéalas y cuécelas en agua con sal y el laurel unos 20 minutos, hasta que estén tiernas. Escúrrelas y reserva un vaso del agua.", "Fríe la panceta en una sartén con el aceite hasta que esté crujiente. Retírala y reserva.", "En la misma grasa, dora los ajos laminados, retira la sartén del fuego y añade los dos pimentones removiendo rápido.", "Vierte este aceite sobre las patatas y machácalas con un tenedor, añadiendo un poco del agua de cocción hasta que queden como un puré rústico.", "Sirve con los torreznos de panceta por encima."]},
+
+  {"name": "Quiche de verduras", "meals": ["comida","cena"], "time": 60, "servings": 6, "difficulty": 2,
+   "ingredients": ["masa quebrada","huevo","nata","calabacín","puerro","pimiento","queso"],
+   "lines": ["1 lámina de masa quebrada", "3 huevos", "200 ml de nata para cocinar", "1 calabacín pequeño", "1 puerro", "1/2 pimiento rojo", "100 g de queso rallado", "1 cucharada de aceite de oliva", "Sal, pimienta y nuez moscada"],
+   "steps": ["Precalienta el horno a 200 °C. Forra un molde de unos 24 cm con la masa, pínchala con un tenedor, cúbrela con papel de horno y unos garbanzos secos y hornéala 10 minutos. Retira el peso.", "Saltea el puerro en rodajas, el pimiento en tiras y el calabacín en dados con el aceite durante 8 minutos. Sala.", "Bate los huevos con la nata, el queso, sal, pimienta y un poco de nuez moscada.", "Reparte las verduras sobre la masa y vierte por encima la mezcla de huevo.", "Baja el horno a 180 °C y hornea unos 30 minutos, hasta que el relleno esté cuajado y dorado. Deja templar antes de cortar."]},
+
+  {"name": "Wraps de verduras", "meals": ["comida","cena"], "time": 25, "servings": 4, "difficulty": 1,
+   "ingredients": ["tortilla","pimiento","cebolla","calabacín","champiñón","lechuga","queso","yogur"],
+   "lines": ["4 tortillas de trigo grandes", "1 pimiento rojo", "1 pimiento verde", "1 cebolla", "1 calabacín", "150 g de champiñones", "Unas hojas de lechuga", "80 g de queso rallado", "1 yogur natural", "1 cucharadita de comino o pimentón", "2 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Corta los pimientos, la cebolla y el calabacín en tiras y lamina los champiñones.", "Saltea las verduras en una sartén con el aceite a fuego fuerte 8 minutos, hasta que estén tiernas y algo tostadas. Sazona con sal y el comino o pimentón.", "Mezcla el yogur con una pizca de sal para hacer una salsa sencilla.", "Calienta las tortillas en una sartén seca 20 segundos por lado.", "Reparte en cada tortilla lechuga, verduras, queso y salsa de yogur, enrolla doblando los extremos y sirve."]},
+
+  {"name": "Sándwich mixto", "meals": ["cena"], "time": 10, "servings": 1, "difficulty": 1,
+   "ingredients": ["pan de molde","jamón","queso","mantequilla"],
+   "lines": ["2 rebanadas de pan de molde", "2 lonchas de jamón cocido", "2 lonchas de queso para fundir", "Mantequilla"],
+   "steps": ["Unta una cara de cada rebanada con mantequilla.", "Coloca sobre la cara sin untar de una rebanada el queso y el jamón, y tapa con la otra rebanada dejando la mantequilla hacia fuera.", "Cocínalo en una sartén a fuego medio 2-3 minutos por cada lado, aplastando un poco con una espátula, hasta que esté dorado y el queso fundido.", "Córtalo en diagonal y sírvelo caliente."]},
+
+  {"name": "Pizza margarita casera", "meals": ["comida","cena"], "time": 120, "servings": 2, "difficulty": 2,
+   "ingredients": ["levadura","tomate frito","queso","albahaca","orégano"],
+   "lines": ["250 g de harina de fuerza", "150 ml de agua templada", "5 g de levadura seca de panadería", "1 cucharada de aceite de oliva", "1 cucharadita de sal", "150 g de tomate triturado o tomate frito", "1 bola de mozzarella (125 g)", "Unas hojas de albahaca", "1 pizca de orégano"],
+   "steps": ["Mezcla la harina con la levadura y la sal, añade el agua y el aceite y amasa 10 minutos hasta obtener una masa lisa y elástica.", "Tápala y déjala levar en un sitio templado 1 hora, hasta que doble su volumen.", "Precalienta el horno a 250 °C (o al máximo) con la bandeja dentro. Estira la masa con las manos sobre papel de horno hasta dejarla fina.", "Extiende el tomate, sazónalo con orégano y una pizca de sal y reparte la mozzarella en trozos.", "Hornea 10-12 minutos sobre la bandeja caliente, hasta que los bordes estén dorados. Al sacarla, añade la albahaca fresca y un hilo de aceite."]}
+]

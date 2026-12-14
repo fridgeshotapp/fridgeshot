@@ -1,0 +1,227 @@
+[
+  {"name": "Pollo al horno con patatas", "meals": ["comida"], "time": 75, "servings": 4, "difficulty": 1,
+   "ingredients": ["pollo", "patata", "cebolla", "ajo", "limón", "vino", "tomillo"],
+   "lines": ["1 pollo troceado (1,5 kg)", "4 patatas medianas", "1 cebolla", "4 dientes de ajo", "1 limón", "150 ml de vino blanco", "1 cucharadita de tomillo seco", "4 cucharadas de aceite de oliva", "Sal y pimienta"],
+   "steps": ["Precalienta el horno a 200 °C. Pela las patatas y córtalas en rodajas de 1 cm; corta la cebolla en juliana.", "Cubre el fondo de una fuente con las patatas y la cebolla, sálalas y riégalas con 2 cucharadas de aceite.", "Salpimienta el pollo, frótalo con el tomillo y los ajos machacados y colócalo encima de las patatas con la piel hacia arriba.", "Mezcla el vino con el zumo del limón y el resto del aceite y viértelo por encima.", "Hornea 30 minutos, da la vuelta a las piezas y hornea otros 25-30 minutos, hasta que la piel esté dorada y las patatas tiernas. Riega con el jugo de la fuente a mitad de cocción."]},
+
+  {"name": "Pollo al curry", "meals": ["comida", "cena"], "time": 40, "servings": 4, "difficulty": 1,
+   "ingredients": ["pollo", "cebolla", "ajo", "jengibre", "curry", "leche de coco", "tomate frito"],
+   "lines": ["600 g de pechuga o contramuslo de pollo", "1 cebolla grande", "2 dientes de ajo", "1 trozo de jengibre fresco (2 cm)", "2 cucharadas de curry en polvo", "400 ml de leche de coco", "3 cucharadas de tomate frito", "2 cucharadas de aceite", "Sal"],
+   "steps": ["Corta el pollo en dados de unos 3 cm y sálalo.", "Pica fina la cebolla y rehógala en una cazuela con el aceite a fuego medio durante 8 minutos. Añade el ajo y el jengibre rallados y cocina 1 minuto más.", "Incorpora el curry, remueve 30 segundos para que suelte el aroma y añade el pollo. Saltéalo 4-5 minutos hasta que pierda el color crudo.", "Agrega el tomate frito y la leche de coco, lleva a ebullición y deja cocer a fuego suave 15 minutos, hasta que la salsa espese.", "Rectifica de sal y sírvelo con arroz blanco."]},
+
+  {"name": "Alitas de pollo al horno", "meals": ["comida", "cena"], "time": 50, "servings": 4, "difficulty": 1,
+   "ingredients": ["pollo", "ajo", "pimentón", "miel", "limón"],
+   "lines": ["1 kg de alitas de pollo", "3 dientes de ajo", "1 cucharada de pimentón dulce", "2 cucharadas de miel", "Zumo de medio limón", "3 cucharadas de aceite de oliva", "Sal y pimienta"],
+   "steps": ["Precalienta el horno a 210 °C. Separa las alitas por la articulación y desecha la punta.", "Mezcla en un bol el aceite, los ajos picados, el pimentón, la miel, el zumo de limón, sal y pimienta.", "Embadurna bien las alitas con la mezcla y déjalas reposar 10 minutos.", "Colócalas en una bandeja con papel de horno, sin amontonarlas, y hornea 20 minutos.", "Dales la vuelta y hornea 15-20 minutos más, hasta que estén doradas y crujientes."]},
+
+  {"name": "Hamburguesa casera", "meals": ["comida", "cena"], "time": 25, "servings": 4, "difficulty": 1,
+   "ingredients": ["carne picada", "huevo", "pan rallado", "cebolla", "pan", "queso", "lechuga", "tomate"],
+   "lines": ["600 g de carne picada de ternera", "1 huevo", "2 cucharadas de pan rallado", "Media cebolla", "4 panes de hamburguesa", "4 lonchas de queso", "4 hojas de lechuga", "1 tomate", "1 cucharada de aceite", "Sal y pimienta"],
+   "steps": ["Pica la media cebolla muy fina y mézclala con la carne, el huevo, el pan rallado, sal y pimienta. No amases en exceso.", "Divide la masa en 4 bolas y aplánalas hasta dejar hamburguesas de 1,5 cm de grosor, un poco más anchas que el pan.", "Calienta una sartén o plancha con el aceite a fuego fuerte y cocina las hamburguesas 3-4 minutos por cada lado. Pon el queso encima en el último minuto.", "Tuesta ligeramente los panes abiertos en la misma sartén.", "Monta cada hamburguesa con lechuga, rodajas de tomate y la carne con el queso fundido."]},
+
+  {"name": "Filetes empanados", "meals": ["comida", "cena"], "time": 25, "servings": 4, "difficulty": 1,
+   "ingredients": ["ternera", "huevo", "pan rallado", "ajo", "perejil"],
+   "lines": ["8 filetes finos de ternera", "2 huevos", "150 g de pan rallado", "1 diente de ajo", "Perejil picado", "Aceite de oliva para freír", "Sal"],
+   "steps": ["Sala los filetes y adóbalos con el ajo y el perejil muy picados durante 10 minutos.", "Bate los huevos en un plato hondo y pon el pan rallado en otro.", "Pasa cada filete por huevo y después por pan rallado, presionando con la mano para que se adhiera bien.", "Fríelos en abundante aceite caliente (unos 180 °C) 1-2 minutos por cada lado, hasta que estén dorados.", "Escúrrelos sobre papel absorbente y sírvelos con patatas fritas o ensalada."]},
+
+  {"name": "Lomo a la plancha", "meals": ["comida", "cena"], "time": 15, "servings": 4, "difficulty": 1,
+   "ingredients": ["cerdo", "ajo", "perejil", "limón"],
+   "lines": ["8 filetes de lomo de cerdo (1 cm de grosor)", "2 dientes de ajo", "Perejil fresco", "Medio limón", "3 cucharadas de aceite de oliva", "Sal gruesa y pimienta"],
+   "steps": ["Machaca los ajos con el perejil y mézclalos con 2 cucharadas de aceite y unas gotas de limón.", "Calienta una plancha o sartén a fuego fuerte con un hilo de aceite.", "Salpimienta los filetes y cocínalos 1-2 minutos por cada lado, sin moverlos, hasta que estén dorados pero jugosos.", "Sírvelos al momento regados con el majado de ajo y perejil."]},
+
+  {"name": "Solomillo a la pimienta", "meals": ["comida", "cena"], "time": 25, "servings": 4, "difficulty": 2,
+   "ingredients": ["ternera", "nata", "brandy", "mantequilla", "caldo"],
+   "lines": ["4 medallones de solomillo de ternera (180 g cada uno)", "2 cucharadas de pimienta negra en grano", "200 ml de nata para cocinar", "50 ml de brandy", "100 ml de caldo de carne", "20 g de mantequilla", "1 cucharada de aceite", "Sal"],
+   "steps": ["Machaca la pimienta en grano en un mortero, sin llegar a polvo. Sala los medallones y rebózalos por ambas caras con la pimienta.", "Calienta el aceite y la mantequilla en una sartén a fuego fuerte y marca la carne 3 minutos por cada lado para un punto medio. Retírala y resérvala tapada.", "En la misma sartén, añade el brandy con cuidado y deja que se evapore el alcohol 1 minuto, rascando el fondo.", "Incorpora el caldo y la nata y cuece a fuego medio 4-5 minutos, hasta que la salsa espese. Prueba de sal.", "Vuelve a poner los medallones en la salsa 1 minuto para calentarlos y sírvelos napados."]},
+
+  {"name": "Costillas de cerdo al horno", "meals": ["comida"], "time": 120, "servings": 4, "difficulty": 1,
+   "ingredients": ["cerdo", "ajo", "pimentón", "miel", "ketchup", "salsa de soja"],
+   "lines": ["1,5 kg de costillas de cerdo en tiras", "3 dientes de ajo", "1 cucharada de pimentón dulce", "3 cucharadas de miel", "4 cucharadas de ketchup", "2 cucharadas de salsa de soja", "2 cucharadas de aceite", "Sal y pimienta"],
+   "steps": ["Precalienta el horno a 160 °C. Frota las costillas con sal, pimienta, el pimentón y los ajos machacados.", "Colócalas en una fuente, añade un vaso de agua al fondo, cúbrelas con papel de aluminio y hornea 75 minutos.", "Mientras tanto, mezcla la miel, el ketchup, la soja y el aceite para hacer la salsa.", "Retira el aluminio, sube el horno a 210 °C y pinta las costillas con la salsa.", "Hornea 20-25 minutos más, pintándolas otra vez a mitad, hasta que estén glaseadas y tiernas."]},
+
+  {"name": "Salmón al horno con verduras", "meals": ["comida", "cena"], "time": 35, "servings": 4, "difficulty": 1,
+   "ingredients": ["salmón", "calabacín", "pimiento", "cebolla", "limón", "eneldo"],
+   "lines": ["4 lomos de salmón (150 g cada uno)", "1 calabacín", "1 pimiento rojo", "1 cebolla", "1 limón", "Eneldo seco o fresco", "3 cucharadas de aceite de oliva", "Sal y pimienta"],
+   "steps": ["Precalienta el horno a 200 °C. Corta el calabacín en medias lunas, y el pimiento y la cebolla en tiras.", "Pon las verduras en una fuente, sálalas, riégalas con 2 cucharadas de aceite y hornéalas 15 minutos.", "Salpimienta el salmón, espolvorea eneldo y coloca los lomos sobre las verduras con unas rodajas de limón encima.", "Riega con el resto del aceite y hornea 10-12 minutos, hasta que el salmón esté hecho pero jugoso por dentro."]},
+
+  {"name": "Merluza en salsa verde", "meals": ["comida", "cena"], "time": 30, "servings": 4, "difficulty": 2,
+   "ingredients": ["pescado blanco", "almeja", "ajo", "perejil", "vino", "caldo"],
+   "lines": ["4 rodajas o lomos de merluza", "300 g de almejas", "4 dientes de ajo", "1 manojo de perejil", "100 ml de vino blanco", "200 ml de caldo de pescado", "1 cucharada de harina", "4 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Pon las almejas en agua con sal durante 30 minutos para que suelten la arena. Sala la merluza.", "En una cazuela baja, dora a fuego suave los ajos laminados en el aceite sin que se quemen. Añade la harina y remueve 1 minuto.", "Vierte el vino, deja que reduzca 1 minuto y añade el caldo poco a poco, removiendo, hasta tener una salsa ligera.", "Coloca la merluza con la piel hacia arriba y las almejas alrededor. Cocina 4 minutos moviendo la cazuela en vaivén para ligar la salsa.", "Da la vuelta al pescado, espolvorea abundante perejil picado y cocina 3 minutos más, hasta que las almejas se abran."]},
+
+  {"name": "Merluza rebozada", "meals": ["comida", "cena"], "time": 20, "servings": 4, "difficulty": 1,
+   "ingredients": ["pescado blanco", "huevo", "limón"],
+   "lines": ["8 filetes o rodajas de merluza", "2 huevos", "100 g de harina", "1 limón", "Aceite de oliva para freír", "Sal"],
+   "steps": ["Seca bien la merluza con papel de cocina y sálala.", "Pasa cada trozo por harina, sacudiendo el exceso, y después por el huevo batido.", "Fríe en abundante aceite caliente (unos 175 °C) 2-3 minutos por cada lado, hasta que el rebozado esté dorado.", "Escurre sobre papel absorbente y sirve con gajos de limón y ensalada."]},
+
+  {"name": "Gambas al ajillo", "meals": ["comida", "cena"], "time": 15, "servings": 4, "difficulty": 1,
+   "ingredients": ["gambas", "ajo", "guindilla", "perejil"],
+   "lines": ["500 g de gambas peladas", "6 dientes de ajo", "1 guindilla seca", "Perejil picado", "120 ml de aceite de oliva", "Sal"],
+   "steps": ["Lamina los ajos y trocea la guindilla.", "Calienta el aceite en una cazuela de barro o sartén a fuego medio-bajo y confita los ajos y la guindilla 2-3 minutos, hasta que los ajos empiecen a dorarse.", "Sube el fuego, añade las gambas saladas y cocínalas 1-2 minutos, solo hasta que cambien de color.", "Espolvorea el perejil y sirve enseguida, chisporroteando, con pan para mojar."]},
+
+  {"name": "Calamares a la romana", "meals": ["comida", "cena"], "time": 25, "servings": 4, "difficulty": 1,
+   "ingredients": ["calamar", "huevo", "limón"],
+   "lines": ["600 g de calamares limpios", "2 huevos", "150 g de harina", "1 limón", "Aceite de oliva para freír", "Sal"],
+   "steps": ["Corta los calamares en anillas de 1 cm, sécalos muy bien con papel de cocina y sálalos.", "Enharínalos, sacude el sobrante y pásalos por el huevo batido.", "Fríelos por tandas en abundante aceite muy caliente (180 °C) durante 1-2 minutos, hasta que estén dorados. No llenes la sartén para que no baje la temperatura.", "Escúrrelos sobre papel absorbente y sírvelos al momento con gajos de limón."]},
+
+  {"name": "Atún encebollado", "meals": ["comida", "cena"], "time": 40, "servings": 4, "difficulty": 1,
+   "ingredients": ["atún", "cebolla", "ajo", "vino", "laurel", "pimentón"],
+   "lines": ["600 g de atún fresco en tacos", "3 cebollas grandes", "2 dientes de ajo", "100 ml de vino blanco", "2 hojas de laurel", "1 cucharadita de pimentón dulce", "5 cucharadas de aceite de oliva", "Sal y pimienta"],
+   "steps": ["Corta las cebollas en juliana fina y lamina los ajos.", "Póchalos en una cazuela con el aceite y el laurel a fuego suave durante 20 minutos, hasta que la cebolla esté blanda y dorada.", "Añade el pimentón, remueve unos segundos y vierte el vino. Deja que reduzca 3 minutos.", "Incorpora el atún salpimentado, tapa y cocina 4-5 minutos, removiendo con cuidado. No lo cocines más o quedará seco."]},
+
+  {"name": "Huevos rotos con jamón", "meals": ["comida", "cena"], "time": 30, "servings": 4, "difficulty": 1,
+   "ingredients": ["huevo", "patata", "jamón"],
+   "lines": ["4 huevos", "4 patatas grandes", "100 g de jamón serrano en lonchas", "Aceite de oliva para freír", "Sal"],
+   "steps": ["Pela las patatas y córtalas en bastones o en láminas gruesas.", "Fríelas en abundante aceite a fuego medio 10 minutos y sube el fuego al final 2-3 minutos para que se doren. Escúrrelas, sálalas y repártelas en una fuente.", "Fríe los huevos en el aceite bien caliente, dejando la yema líquida.", "Coloca los huevos sobre las patatas, añade el jamón por encima y rompe las yemas con un tenedor justo antes de comer."]},
+
+  {"name": "Tortilla de patatas con chorizo", "meals": ["comida", "cena"], "time": 40, "servings": 4, "difficulty": 2,
+   "ingredients": ["huevo", "patata", "chorizo", "cebolla"],
+   "lines": ["6 huevos", "4 patatas medianas", "100 g de chorizo", "1 cebolla", "Aceite de oliva", "Sal"],
+   "steps": ["Pela las patatas y córtalas en láminas finas; corta la cebolla en juliana y el chorizo en rodajas finas.", "Pocha las patatas y la cebolla en abundante aceite a fuego medio-bajo 20 minutos, hasta que estén tiernas. Añade el chorizo los últimos 3 minutos.", "Escurre bien el aceite y mezcla todo con los huevos batidos con sal. Deja reposar 5 minutos.", "Calienta una sartén con una cucharada de aceite, vierte la mezcla y cuaja a fuego medio 3-4 minutos.", "Dale la vuelta con ayuda de un plato y cuaja 2-3 minutos más por el otro lado."]},
+
+  {"name": "Croquetas de jamón", "meals": ["comida", "cena"], "time": 150, "servings": 6, "difficulty": 2,
+   "ingredients": ["jamón", "leche", "mantequilla", "cebolla", "huevo", "pan rallado", "nuez moscada"],
+   "lines": ["150 g de jamón serrano picado", "1 litro de leche entera", "80 g de mantequilla", "100 g de harina", "Media cebolla", "Nuez moscada", "2 huevos", "200 g de pan rallado", "Aceite de oliva para freír", "Sal"],
+   "steps": ["Pica la cebolla muy fina y póchala en la mantequilla a fuego suave 5 minutos. Añade el jamón y rehógalo 1 minuto.", "Incorpora la harina y cocínala 2 minutos sin dejar de remover. Añade la leche caliente poco a poco, removiendo con varillas para que no haya grumos.", "Cocina la bechamel a fuego suave 15 minutos, removiendo, hasta que se despegue de las paredes. Ajusta de sal y nuez moscada.", "Extiende la masa en una fuente, cúbrela con film a piel y deja que enfríe en la nevera al menos 2 horas.", "Forma las croquetas, pásalas por huevo batido y pan rallado y fríelas en aceite caliente (180 °C) por tandas hasta que estén doradas."]},
+
+  {"name": "Pollo en pepitoria", "meals": ["comida"], "time": 60, "servings": 4, "difficulty": 2,
+   "ingredients": ["pollo", "cebolla", "ajo", "almendra", "huevo", "azafrán", "vino", "caldo", "laurel"],
+   "lines": ["1 pollo troceado (1,2 kg)", "1 cebolla", "2 dientes de ajo", "50 g de almendras crudas", "2 huevos", "Unas hebras de azafrán", "150 ml de vino blanco", "300 ml de caldo de pollo", "1 hoja de laurel", "Harina para enharinar", "4 cucharadas de aceite de oliva", "Sal y pimienta"],
+   "steps": ["Cuece los huevos 10 minutos, pélalos y separa las yemas. Salpimienta y enharina el pollo.", "Dora el pollo en una cazuela con el aceite a fuego fuerte y resérvalo. En el mismo aceite fríe las almendras y los ajos hasta que estén dorados y apártalos.", "Pocha la cebolla picada en la cazuela 8 minutos. Vuelve a poner el pollo, añade el vino y deja que reduzca 2 minutos.", "Agrega el caldo y el laurel y cuece tapado a fuego suave 30 minutos.", "Machaca en el mortero las almendras, los ajos, el azafrán y las yemas con un poco de caldo. Añade el majado a la cazuela y cocina 5 minutos más. Sirve con las claras picadas por encima."]},
+
+  {"name": "Pollo a la cerveza", "meals": ["comida", "cena"], "time": 55, "servings": 4, "difficulty": 1,
+   "ingredients": ["pollo", "cerveza", "cebolla", "ajo", "zanahoria", "laurel"],
+   "lines": ["1 pollo troceado (1,2 kg)", "330 ml de cerveza", "2 cebollas", "3 dientes de ajo", "2 zanahorias", "1 hoja de laurel", "4 cucharadas de aceite de oliva", "Sal y pimienta"],
+   "steps": ["Salpimienta el pollo y dóralo en una cazuela con el aceite a fuego fuerte. Retíralo.", "En el mismo aceite rehoga la cebolla en juliana, los ajos laminados y la zanahoria en rodajas durante 10 minutos.", "Vuelve a poner el pollo, vierte la cerveza y añade el laurel. Deja que hierva 2 minutos para que se evapore el alcohol.", "Tapa y cocina a fuego suave 30 minutos, hasta que el pollo esté tierno y la salsa haya reducido.", "Si quieres una salsa más fina, tritura las verduras con parte del caldo y vuelve a mezclarla con el pollo."]},
+
+  {"name": "Pollo al limón", "meals": ["comida", "cena"], "time": 30, "servings": 4, "difficulty": 1,
+   "ingredients": ["pollo", "limón", "ajo", "caldo", "miel"],
+   "lines": ["4 pechugas de pollo", "2 limones", "2 dientes de ajo", "150 ml de caldo de pollo", "1 cucharada de miel", "1 cucharada de harina", "3 cucharadas de aceite de oliva", "Sal y pimienta"],
+   "steps": ["Corta las pechugas en tiras, salpimiéntalas y enharínalas ligeramente.", "Dóralas en una sartén con el aceite a fuego fuerte 4-5 minutos. Retíralas.", "Baja el fuego y dora los ajos picados 30 segundos. Añade el zumo de los limones, la ralladura de uno, el caldo y la miel.", "Cuece la salsa 3 minutos, vuelve a poner el pollo y cocina 2-3 minutos más hasta que la salsa quede espesa y brillante."]},
+
+  {"name": "Solomillo de cerdo a la mostaza", "meals": ["comida", "cena"], "time": 30, "servings": 4, "difficulty": 1,
+   "ingredients": ["cerdo", "mostaza", "nata", "cebolla", "vino"],
+   "lines": ["2 solomillos de cerdo (unos 800 g)", "2 cucharadas de mostaza de Dijon", "200 ml de nata para cocinar", "1 cebolla", "100 ml de vino blanco", "2 cucharadas de aceite", "Sal y pimienta"],
+   "steps": ["Corta los solomillos en medallones de 2 cm y salpimiéntalos.", "Dóralos en una sartén con el aceite a fuego fuerte 2 minutos por cada lado y retíralos.", "Pocha la cebolla picada en la misma sartén 6 minutos. Añade el vino y deja reducir 2 minutos.", "Incorpora la nata y la mostaza, remueve y cuece 3 minutos.", "Vuelve a poner los medallones en la salsa y cocina 3-4 minutos más, hasta que estén hechos por dentro."]},
+
+  {"name": "Magro con tomate", "meals": ["comida", "cena"], "time": 45, "servings": 4, "difficulty": 1,
+   "ingredients": ["cerdo", "tomate", "cebolla", "ajo", "pimiento", "laurel"],
+   "lines": ["700 g de magro de cerdo en tacos", "800 g de tomate triturado", "1 cebolla", "2 dientes de ajo", "1 pimiento verde", "1 hoja de laurel", "1 cucharadita de azúcar", "4 cucharadas de aceite de oliva", "Sal y pimienta"],
+   "steps": ["Salpimienta el magro y dóralo en una cazuela con el aceite a fuego fuerte. Retíralo.", "Rehoga la cebolla, el pimiento y el ajo picados en el mismo aceite 10 minutos a fuego medio.", "Añade el tomate, el laurel y el azúcar, y cuece 10 minutos.", "Vuelve a poner la carne, tapa y cocina a fuego suave 20 minutos, hasta que el magro esté tierno y la salsa espesa."]},
+
+  {"name": "Secreto ibérico a la plancha", "meals": ["comida", "cena"], "time": 15, "servings": 4, "difficulty": 1,
+   "ingredients": ["cerdo", "pimiento", "patata"],
+   "lines": ["800 g de secreto ibérico", "4 pimientos verdes italianos", "2 patatas", "Aceite de oliva", "Sal en escamas"],
+   "steps": ["Corta las patatas en gajos finos y fríelas en aceite 10 minutos hasta que estén doradas. Fríe también los pimientos enteros 3-4 minutos.", "Calienta una plancha o sartén a fuego muy fuerte, sin aceite: el secreto suelta su propia grasa.", "Cocina el secreto entero 3-4 minutos por cada lado, hasta que esté dorado por fuera y jugoso por dentro.", "Déjalo reposar 2 minutos, córtalo en tiras y sírvelo con sal en escamas, las patatas y los pimientos."]},
+
+  {"name": "Cachopo", "meals": ["comida", "cena"], "time": 30, "servings": 2, "difficulty": 2,
+   "ingredients": ["ternera", "jamón", "queso", "huevo", "pan rallado"],
+   "lines": ["2 filetes grandes y finos de ternera", "4 lonchas de jamón serrano", "4 lonchas de queso para fundir", "2 huevos", "100 g de pan rallado", "50 g de harina", "Aceite de oliva para freír", "Sal"],
+   "steps": ["Sala ligeramente un filete y cúbrelo con 2 lonchas de jamón y 2 de queso, dejando el borde libre. Tápalo con el otro filete y presiona bien los bordes.", "Pasa el cachopo por harina, después por huevo batido y finalmente por pan rallado, cuidando que quede bien sellado.", "Fríelo en abundante aceite a fuego medio (170 °C) 4-5 minutos por cada lado, hasta que esté dorado y el queso se haya fundido.", "Escúrrelo sobre papel absorbente y sírvelo con patatas fritas y pimientos."]},
+
+  {"name": "Carrilleras al vino tinto", "meals": ["comida"], "time": 180, "servings": 4, "difficulty": 2,
+   "ingredients": ["cerdo", "vino", "cebolla", "zanahoria", "ajo", "caldo", "laurel", "tomillo"],
+   "lines": ["1 kg de carrilleras de cerdo", "500 ml de vino tinto", "2 cebollas", "2 zanahorias", "3 dientes de ajo", "300 ml de caldo de carne", "2 hojas de laurel", "1 ramita de tomillo", "Harina para enharinar", "4 cucharadas de aceite de oliva", "Sal y pimienta"],
+   "steps": ["Limpia las carrilleras de grasa exterior, salpimiéntalas, enharínalas y dóralas en una cazuela con el aceite. Retíralas.", "Rehoga la cebolla, la zanahoria y el ajo picados en la misma cazuela 10 minutos.", "Vuelve a poner la carne, vierte el vino y deja hervir 5 minutos para que se evapore el alcohol.", "Añade el caldo, el laurel y el tomillo, tapa y cocina a fuego muy suave 2 horas y media, hasta que la carne se deshaga con el tenedor.", "Retira las carrilleras, tritura la salsa y redúcela si está líquida. Sirve la carne napada, con puré de patata."]},
+
+  {"name": "Redondo de ternera en salsa", "meals": ["comida"], "time": 120, "servings": 6, "difficulty": 2,
+   "ingredients": ["ternera", "cebolla", "zanahoria", "ajo", "vino", "caldo", "laurel"],
+   "lines": ["1 redondo de ternera (1,2 kg) atado", "2 cebollas", "2 zanahorias", "3 dientes de ajo", "200 ml de vino blanco", "400 ml de caldo de carne", "1 hoja de laurel", "4 cucharadas de aceite de oliva", "Sal y pimienta"],
+   "steps": ["Salpimienta el redondo y dóralo por todos los lados en una olla con el aceite a fuego fuerte. Retíralo.", "Rehoga en la misma olla la cebolla, la zanahoria y el ajo troceados durante 10 minutos.", "Vuelve a poner la carne, añade el vino y deja reducir 3 minutos. Agrega el caldo y el laurel.", "Tapa y cocina a fuego suave 1 hora y media, dando la vuelta a la carne de vez en cuando.", "Deja enfriar un poco el redondo y córtalo en lonchas finas. Tritura las verduras con el caldo para hacer la salsa y calienta las lonchas en ella."]},
+
+  {"name": "Pastel de carne y patata", "meals": ["comida", "cena"], "time": 60, "servings": 4, "difficulty": 1,
+   "ingredients": ["carne picada", "patata", "cebolla", "zanahoria", "tomate frito", "leche", "mantequilla", "queso"],
+   "lines": ["500 g de carne picada", "1 kg de patatas", "1 cebolla", "1 zanahoria", "200 g de tomate frito", "150 ml de leche", "30 g de mantequilla", "60 g de queso rallado", "2 cucharadas de aceite", "Sal y pimienta"],
+   "steps": ["Cuece las patatas peladas en agua con sal 20 minutos. Escúrrelas y aplástalas con la mantequilla y la leche caliente hasta tener un puré.", "Pica la cebolla y la zanahoria y sofríelas en el aceite 8 minutos. Añade la carne salpimentada y cocínala hasta que pierda el color rosado.", "Incorpora el tomate frito y cocina 5 minutos más.", "Precalienta el horno a 200 °C. Extiende la carne en una fuente, cúbrela con el puré y espolvorea el queso.", "Gratina 15-20 minutos, hasta que la superficie esté dorada."]},
+
+  {"name": "Dorada al horno", "meals": ["comida", "cena"], "time": 35, "servings": 2, "difficulty": 1,
+   "ingredients": ["pescado blanco", "patata", "cebolla", "ajo", "limón", "vino", "perejil"],
+   "lines": ["2 doradas limpias (400 g cada una)", "2 patatas", "1 cebolla", "3 dientes de ajo", "1 limón", "100 ml de vino blanco", "Perejil picado", "5 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Precalienta el horno a 200 °C. Corta las patatas en rodajas finas y la cebolla en juliana; repártelas en una fuente, sálalas y riégalas con 2 cucharadas de aceite. Hornea 15 minutos.", "Sala las doradas por dentro y por fuera, haz dos cortes en el lomo y mete una rodaja de limón en cada uno.", "Coloca el pescado sobre las patatas, riega con el vino y hornea 15-18 minutos.", "Mientras, dora los ajos laminados en el resto del aceite, añade el perejil y viértelo sobre las doradas al servir."]},
+
+  {"name": "Bacalao al pil pil", "meals": ["comida", "cena"], "time": 30, "servings": 4, "difficulty": 3,
+   "ingredients": ["bacalao", "ajo", "guindilla"],
+   "lines": ["4 lomos de bacalao desalado con piel", "6 dientes de ajo", "1 guindilla seca", "250 ml de aceite de oliva suave"],
+   "steps": ["Seca muy bien el bacalao. Confita los ajos laminados y la guindilla en el aceite en una cazuela de barro a fuego suave hasta que estén dorados; retíralos.", "Deja templar el aceite (unos 70 °C) e introduce los lomos con la piel hacia arriba. Cocínalos a fuego muy suave 4 minutos y dales la vuelta otros 4.", "Retira el bacalao. Mueve la cazuela en círculos (o bate con un colador) para que la gelatina que ha soltado el pescado emulsione con el aceite y se forme una salsa espesa.", "Vuelve a poner los lomos en la salsa, calienta 1 minuto sin que hierva y sirve con los ajos y la guindilla por encima."]},
+
+  {"name": "Bacalao a la vizcaína", "meals": ["comida"], "time": 60, "servings": 4, "difficulty": 2,
+   "ingredients": ["bacalao", "pimiento choricero", "cebolla", "ajo", "tomate"],
+   "lines": ["4 lomos de bacalao desalado", "6 pimientos choriceros secos", "3 cebollas rojas", "3 dientes de ajo", "1 tomate maduro", "Harina para enharinar", "6 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Hidrata los pimientos choriceros en agua caliente 30 minutos, ábrelos y raspa la carne con una cuchara.", "Pocha las cebollas y los ajos picados en 4 cucharadas de aceite a fuego muy suave 25 minutos, hasta que estén caramelizados. Añade el tomate troceado y la carne de los pimientos y cocina 10 minutos.", "Tritura la salsa y pásala por un colador; si está muy espesa, alárgala con el agua de los pimientos.", "Enharina el bacalao y dóralo en el resto del aceite 2 minutos por cada lado.", "Pon el bacalao en una cazuela, cúbrelo con la salsa y cocina a fuego suave 5 minutos."]},
+
+  {"name": "Bacalao dorado", "meals": ["comida", "cena"], "time": 35, "servings": 4, "difficulty": 2,
+   "ingredients": ["bacalao", "patata", "cebolla", "huevo", "aceituna", "perejil"],
+   "lines": ["400 g de bacalao desalado desmigado", "3 patatas", "2 cebollas", "6 huevos", "Aceitunas negras", "Perejil picado", "Aceite de oliva", "Sal y pimienta"],
+   "steps": ["Corta las patatas en paja muy fina y fríelas en abundante aceite hasta que estén crujientes. Escúrrelas.", "Pocha la cebolla en juliana en una sartén grande con 3 cucharadas de aceite 10 minutos. Añade el bacalao y saltéalo 3 minutos.", "Incorpora las patatas paja y mezcla.", "Baja el fuego, añade los huevos batidos con pimienta y remueve sin parar hasta que queden cremosos, sin cuajarse del todo. Prueba de sal: el bacalao ya aporta.", "Sirve con perejil picado y aceitunas negras."]},
+
+  {"name": "Boquerones fritos", "meals": ["comida", "cena"], "time": 25, "servings": 4, "difficulty": 1,
+   "ingredients": ["boquerón", "limón"],
+   "lines": ["600 g de boquerones limpios", "150 g de harina (mejor de garbanzo o especial para freír)", "1 limón", "Aceite de oliva para freír", "Sal"],
+   "steps": ["Lava los boquerones, quítales la cabeza y las tripas y sécalos bien. Puedes unirlos en abanico de 4 o 5 por la cola.", "Sálalos y pásalos por harina, sacudiendo el exceso con un colador.", "Fríelos por tandas en abundante aceite muy caliente (185 °C) durante 1-2 minutos, hasta que estén dorados y crujientes.", "Escúrrelos sobre papel absorbente y sírvelos al momento con limón."]},
+
+  {"name": "Sardinas a la plancha", "meals": ["comida", "cena"], "time": 20, "servings": 4, "difficulty": 1,
+   "ingredients": ["sardina", "ajo", "perejil", "limón"],
+   "lines": ["1 kg de sardinas frescas", "2 dientes de ajo", "Perejil fresco", "1 limón", "4 cucharadas de aceite de oliva", "Sal gruesa"],
+   "steps": ["Limpia las sardinas quitando las tripas (las escamas salen solas bajo el grifo) y sécalas. Échales sal gruesa.", "Prepara un aliño machacando el ajo y el perejil con el aceite.", "Calienta una plancha a fuego fuerte con unas gotas de aceite y cocina las sardinas 2-3 minutos por cada lado.", "Sírvelas con el aliño por encima y gajos de limón."]},
+
+  {"name": "Calamares en su tinta", "meals": ["comida"], "time": 60, "servings": 4, "difficulty": 2,
+   "ingredients": ["calamar", "cebolla", "ajo", "tomate", "vino", "tinta de calamar"],
+   "lines": ["800 g de calamares limpios", "2 cebollas", "2 dientes de ajo", "2 tomates maduros", "100 ml de vino blanco", "2 sobres de tinta de calamar (8 g)", "4 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Corta los calamares en anillas y los tentáculos en trozos.", "Pocha la cebolla y el ajo picados en el aceite a fuego suave 15 minutos. Añade el tomate rallado y cocina 5 minutos.", "Incorpora los calamares, sala y rehógalos 5 minutos. Añade el vino y deja reducir 2 minutos.", "Disuelve la tinta en medio vaso de agua y viértela en la cazuela. Tapa y cocina a fuego suave 25-30 minutos, hasta que el calamar esté tierno.", "Si quieres una salsa fina, tritura una parte y mézclala de nuevo. Sirve con arroz blanco."]},
+
+  {"name": "Mejillones a la marinera", "meals": ["comida", "cena"], "time": 30, "servings": 4, "difficulty": 1,
+   "ingredients": ["mejillón", "cebolla", "ajo", "tomate frito", "vino", "pimentón", "laurel"],
+   "lines": ["1,5 kg de mejillones", "1 cebolla", "2 dientes de ajo", "200 g de tomate frito", "100 ml de vino blanco", "1 cucharadita de pimentón", "1 hoja de laurel", "1 cucharada de harina", "3 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Limpia los mejillones quitando las barbas y raspando la concha. Ábrelos al vapor en una olla tapada con el vino y el laurel 4-5 minutos. Cuela y reserva el caldo.", "Pocha la cebolla y el ajo picados en el aceite 10 minutos.", "Añade la harina y el pimentón, remueve 1 minuto e incorpora el tomate frito y 150 ml del caldo de los mejillones.", "Cuece la salsa 5 minutos, añade los mejillones (puedes quitar la media concha vacía) y mezcla 2 minutos para que se impregnen."]},
+
+  {"name": "Sepia a la plancha", "meals": ["comida", "cena"], "time": 20, "servings": 4, "difficulty": 1,
+   "ingredients": ["sepia", "ajo", "perejil", "limón"],
+   "lines": ["800 g de sepia limpia", "3 dientes de ajo", "Perejil fresco", "Medio limón", "5 cucharadas de aceite de oliva", "Sal gruesa"],
+   "steps": ["Machaca los ajos y el perejil y mézclalos con 4 cucharadas de aceite y el zumo de limón.", "Corta la sepia en trozos grandes y haz unos cortes superficiales en cuadrícula para que no se curve.", "Calienta la plancha a fuego muy fuerte con el resto del aceite y cocina la sepia 3 minutos por cada lado, hasta que esté dorada.", "Sálala y sírvela regada con el ajo y perejil."]},
+
+
+  {"name": "Huevos a la flamenca", "meals": ["comida", "cena"], "time": 35, "servings": 4, "difficulty": 1,
+   "ingredients": ["huevo", "tomate frito", "chorizo", "jamón", "guisante", "cebolla", "pimiento"],
+   "lines": ["8 huevos", "400 g de tomate frito", "100 g de chorizo", "50 g de jamón serrano en taquitos", "100 g de guisantes", "1 cebolla", "1 pimiento rojo asado", "2 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Precalienta el horno a 200 °C. Pocha la cebolla picada en el aceite 8 minutos, añade el chorizo en rodajas y el jamón y rehoga 2 minutos.", "Incorpora el tomate frito y los guisantes y cocina 5 minutos.", "Reparte la salsa en 4 cazuelitas de barro y casca 2 huevos en cada una. Sala las claras.", "Decora con tiras de pimiento asado y hornea 8-10 minutos, hasta que las claras estén cuajadas y las yemas sigan jugosas."]},
+
+  {"name": "Revuelto de gambas y setas", "meals": ["cena"], "time": 20, "servings": 2, "difficulty": 1,
+   "ingredients": ["huevo", "gambas", "seta", "ajo", "perejil"],
+   "lines": ["4 huevos", "150 g de gambas peladas", "200 g de setas variadas", "1 diente de ajo", "Perejil picado", "2 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Limpia las setas y córtalas en trozos. Saltéalas en la sartén con el aceite y el ajo picado a fuego fuerte 5 minutos.", "Añade las gambas saladas y saltéalas 1 minuto, hasta que cambien de color.", "Baja el fuego al mínimo, incorpora los huevos batidos con sal y remueve con una espátula sin parar.", "Retira del fuego cuando el huevo esté cuajado pero todavía cremoso, espolvorea perejil y sirve."]},
+
+  {"name": "Croquetas de pollo", "meals": ["comida", "cena"], "time": 150, "servings": 6, "difficulty": 2,
+   "ingredients": ["pollo", "leche", "mantequilla", "cebolla", "huevo", "pan rallado", "nuez moscada"],
+   "lines": ["300 g de pollo cocido o asado desmenuzado", "900 ml de leche entera", "80 g de mantequilla", "100 g de harina", "Media cebolla", "Nuez moscada", "2 huevos", "200 g de pan rallado", "Aceite de oliva para freír", "Sal"],
+   "steps": ["Pica el pollo muy fino. Pocha la cebolla picada en la mantequilla 5 minutos y añade el pollo.", "Agrega la harina y cocínala 2 minutos removiendo. Incorpora la leche caliente poco a poco sin dejar de mover con varillas.", "Cocina 15 minutos a fuego suave hasta que la masa se despegue de la cazuela. Sazona con sal y nuez moscada.", "Extiende la masa en una fuente, tápala con film a piel y enfríala en la nevera al menos 2 horas.", "Forma las croquetas, pásalas por huevo batido y pan rallado y fríelas en aceite caliente (180 °C) hasta que estén doradas."]},
+
+  {"name": "Pollo a la naranja", "meals": ["comida", "cena"], "time": 45, "servings": 4, "difficulty": 1,
+   "ingredients": ["pollo", "naranja", "cebolla", "ajo", "miel", "caldo"],
+   "lines": ["8 contramuslos de pollo", "3 naranjas", "1 cebolla", "2 dientes de ajo", "1 cucharada de miel", "100 ml de caldo de pollo", "3 cucharadas de aceite de oliva", "Sal y pimienta"],
+   "steps": ["Salpimienta el pollo y dóralo en una cazuela con el aceite por ambos lados. Retíralo.", "Rehoga la cebolla en juliana y los ajos laminados 8 minutos.", "Añade el zumo de las naranjas, la ralladura de una, la miel y el caldo. Vuelve a poner el pollo.", "Tapa y cocina a fuego suave 20 minutos. Destapa los últimos 5 minutos para que la salsa reduzca y quede brillante."]},
+
+  {"name": "Chuletas de cordero a la plancha", "meals": ["comida", "cena"], "time": 20, "servings": 4, "difficulty": 1,
+   "ingredients": ["cordero", "ajo", "romero", "patata"],
+   "lines": ["12 chuletillas de cordero", "2 dientes de ajo", "1 ramita de romero", "3 patatas", "Aceite de oliva", "Sal gruesa"],
+   "steps": ["Unta las chuletillas con aceite, ajo machacado y hojas de romero picadas, y déjalas reposar 10 minutos.", "Corta las patatas en gajos y fríelas en abundante aceite hasta que estén doradas. Sálalas.", "Calienta una plancha a fuego muy fuerte y cocina las chuletillas 1-2 minutos por cada lado, hasta que la grasa esté dorada.", "Sálalas con sal gruesa al sacarlas y sírvelas con las patatas."]},
+
+  {"name": "San Jacobos caseros", "meals": ["comida", "cena"], "time": 25, "servings": 4, "difficulty": 1,
+   "ingredients": ["jamón", "queso", "huevo", "pan rallado"],
+   "lines": ["8 lonchas de jamón york", "4 lonchas de queso para fundir", "2 huevos", "100 g de pan rallado", "50 g de harina", "Aceite de oliva para freír"],
+   "steps": ["Coloca una loncha de queso entre dos de jamón york, doblando los bordes para que el queso quede bien encerrado.", "Pasa cada san jacobo por harina, huevo batido y pan rallado. Para que quede más crujiente, repite huevo y pan rallado.", "Fríelos en aceite caliente (175 °C) 1-2 minutos por cada lado, hasta que estén dorados y el queso fundido.", "Escúrrelos sobre papel absorbente y sírvelos con ensalada o patatas."]},
+
+  {"name": "Salchichas al vino blanco", "meals": ["comida", "cena"], "time": 25, "servings": 4, "difficulty": 1,
+   "ingredients": ["salchicha", "vino", "cebolla", "ajo", "laurel"],
+   "lines": ["12 salchichas frescas de cerdo", "200 ml de vino blanco", "1 cebolla", "2 dientes de ajo", "1 hoja de laurel", "2 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Pincha las salchichas con un tenedor y dóralas en una cazuela con el aceite 5 minutos. Retíralas.", "Rehoga en la misma grasa la cebolla en juliana y los ajos laminados 8 minutos.", "Vuelve a poner las salchichas, añade el vino y el laurel y deja hervir 2 minutos.", "Tapa y cocina a fuego suave 10 minutos, hasta que la salsa haya reducido a la mitad."]},
+
+  {"name": "Cazón en adobo", "meals": ["comida", "cena"], "time": 30, "servings": 4, "difficulty": 1,
+   "ingredients": ["pescado blanco", "ajo", "pimentón", "comino", "orégano"],
+   "lines": ["800 g de cazón en tacos", "4 dientes de ajo", "1 cucharada de pimentón dulce", "1 cucharadita de comino molido", "1 cucharadita de orégano", "150 ml de vinagre de vino", "100 ml de agua", "Harina (mejor de garbanzo) para freír", "Aceite de oliva para freír", "Sal"],
+   "steps": ["Machaca los ajos y mézclalos con el pimentón, el comino, el orégano, la sal, el vinagre y el agua.", "Cubre el pescado con el adobo y déjalo en la nevera al menos 4 horas, o mejor toda la noche.", "Escurre bien los tacos y pásalos por harina, sacudiendo el exceso.", "Fríelos en abundante aceite muy caliente (180 °C) 2-3 minutos, hasta que estén dorados. Escurre sobre papel y sirve caliente."]},
+
+  {"name": "Lacón a la gallega", "meals": ["comida"], "time": 60, "servings": 4, "difficulty": 1,
+   "ingredients": ["lacón", "patata", "pimentón"],
+   "lines": ["800 g de lacón cocido", "4 patatas medianas", "1 cucharadita de pimentón dulce", "Pimentón picante al gusto", "6 cucharadas de aceite de oliva virgen extra", "Sal gruesa"],
+   "steps": ["Si el lacón está crudo y salado, desálalo 24 horas y cuécelo 1 hora y media; si es cocido, solo calienta. Reserva el agua de cocción.", "Cuece las patatas con piel en ese agua (o en agua con sal) unos 25 minutos, hasta que estén tiernas. Pélalas y córtalas en rodajas gruesas.", "Corta el lacón en lonchas finas y caliéntalo 2 minutos en el agua de cocción.", "Dispón las patatas en un plato de madera, coloca el lacón encima, espolvorea sal gruesa y pimentón, y riega con el aceite."]}
+]

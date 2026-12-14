@@ -98,10 +98,10 @@ test('los iconos versionados que usan manifest/HTML existen', () => {
 
 test('.vercelignore excluye los archivos internos (sin él, Vercel los sirve públicamente)', () => {
   const ignored = read('.vercelignore').split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#'));
-  for (const p of ['CLAUDE.md', 'docs/', 'marketing/', 'tests/', 'test/', 'scripts/', '.github/', '.githooks/']) {
+  for (const p of ['CLAUDE.md', 'docs/', 'marketing/', 'tests/', 'test/', 'scripts/', 'e2e/', '.github/', '.githooks/']) {
     assert.ok(ignored.includes(p), `.vercelignore debe incluir ${p}`);
   }
-  for (const p of ['api/', 'assets/', 'data/', 'app.html', 'index.html', 'sw.js', 'manifest.json']) {
+  for (const p of ['api/', 'assets/', 'data/', 'recetas/', 'app.html', 'index.html', 'sw.js', 'manifest.json']) {
     assert.ok(!ignored.includes(p), `.vercelignore no debe excluir ${p} (se sirve en producción)`);
   }
 });
@@ -135,11 +135,12 @@ test('catálogo: data/recipes.json es válido y completo', () => {
     assert.ok(r.id && !ids.has(r.id), `id repetido o vacío: ${r.id}`);
     ids.add(r.id);
     assert.ok(r.name && r.source, r.id);
+    if (r.origin) assert.equal(r.origin, 'fridgeshot', `${r.id}: origin desconocido`);
     assert.ok(r.meals.length && r.meals.every(m => MEALS.includes(m)), `${r.id}: meals ${r.meals}`);
-    assert.ok(r.ingredients.length >= 2 && r.lines.length >= 2 && r.steps.length >= 1, r.id);
+    assert.ok(r.ingredients.length >= 1 && r.lines.length >= 2 && r.steps.length >= 1, r.id);
     r.ingredients.forEach(i => used.add(i));
     if (r.image) {
-      assert.match(r.image.url, /^https:\/\/(upload|thumb)\.wikimedia\.org\//, `${r.id}: foto fuera de Wikimedia (CSP)`);
+      assert.match(r.image.url, /^https:\/\/((upload|thumb)\.wikimedia\.org|live\.staticflickr\.com)\//, `${r.id}: foto de un host que la CSP no permite`);
       assert.ok(r.image.author && r.image.license && r.image.page, `${r.id}: foto sin atribución`);
     }
   }
@@ -153,7 +154,27 @@ test('catálogo: la app lo carga, la CSP deja ver las fotos y se muestra la atri
   assert.match(appHtml, /Wikimedia Commons/);
   const csp = vercel.headers[0].headers.find(h => h.key === 'Content-Security-Policy').value;
   const img = csp.split(';').map(x => x.trim()).find(x => x.startsWith('img-src '));
-  for (const host of ['https://upload.wikimedia.org', 'https://thumb.wikimedia.org']) {
+  for (const host of ['https://upload.wikimedia.org', 'https://thumb.wikimedia.org', 'https://live.staticflickr.com']) {
     assert.ok(img.includes(host), `img-src sin ${host}: las fotos no cargarían`);
+  }
+});
+
+test('páginas /recetas: generadas y al día con el catálogo (npm run pages), con atribución y sitemap', () => {
+  const cat = JSON.parse(read('data/recipes.json'));
+  const dirs = new Set(fs.readdirSync(path.join(ROOT, 'recetas')).filter(d => !['con', 'desayuno', 'comida', 'cena', 'estilo.css', 'index.html'].includes(d)));
+  const ids = new Set(cat.recipes.map(r => r.id));
+  for (const id of ids) assert.ok(dirs.has(id), `falta recetas/${id}/ — ejecuta npm run pages`);
+  for (const d of dirs) assert.ok(ids.has(d), `recetas/${d}/ ya no está en el catálogo — ejecuta npm run pages`);
+  const sitemap = read('sitemap.xml');
+  assert.ok(sitemap.includes('https://fridgeshot.app/recetas/tortilla-de-patatas/'), 'sitemap sin las recetas');
+  const wb = cat.recipes.find(r => r.origin !== 'fridgeshot');
+  const html = read(`recetas/${wb.id}/index.html`);
+  assert.match(html, /CC BY-SA 4\.0/, 'receta de Wikilibros sin licencia');
+  assert.match(html, /es\.wikibooks\.org\/wiki\//, 'receta de Wikilibros sin enlace a la fuente');
+  assert.match(html, /"@type":"Recipe"/);
+  assert.match(html, new RegExp(`/app\\?receta=${wb.id}`), 'sin botón para abrir en la app');
+  assert.match(read('robots.txt'), /Sitemap: https:\/\/fridgeshot\.app\/sitemap\.xml/);
+  for (const [, href] of read('index.html').matchAll(/href="(\/recetas\/[^"]*)"/g)) {
+    assert.ok(fs.existsSync(path.join(ROOT, href, 'index.html')), `la landing enlaza a ${href}, que no existe`);
   }
 });

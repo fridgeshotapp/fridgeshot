@@ -1,70 +1,83 @@
-# Borradores Reddit — FridgeShot
+# Borradores Reddit — FridgeShot (versión sin IA, diciembre 2026)
 
 Reglas generales:
 - Lee las normas de cada sub antes de publicar; muchos prohíben autopromoción o exigen flair "Proyecto propio".
 - Tono de creador independiente, no de marca. Contar el porqué y pedir feedback, no vender.
 - Un sub por día como máximo, y responder a todos los comentarios las primeras 2 h.
 - Enlace con UTM para medir en PostHog: `https://fridgeshot.app/?utm_source=reddit&utm_campaign=<sub>`
-- Capturas disponibles en esta carpeta (IMG_5732–5735).
+  (para enlazar una receta concreta: `https://fridgeshot.app/recetas/<id>/?utm_source=reddit&utm_campaign=<sub>`).
+- **Capturas:** IMG_5732–5735 son de la versión ANTIGUA (con IA y tema verde claro). Haz capturas nuevas
+  de: selector de ingredientes, lista de recetas con "Te falta…", detalle con foto, Mi semana.
+- Nada de mencionar IA, precios ni plan Pro: la app es gratis y no usa IA.
 
 ---
 
 ## r/spain / r/askspain — enfoque "proyecto personal + feedback"
 
-**Título:** He hecho una app que te dice qué cocinar con una foto de tu nevera. ¿Me ayudáis a romperla?
+**Título:** He hecho una web gratis que te dice qué cocinar con lo que tienes en la nevera (sin registro ni anuncios)
 
 **Cuerpo:**
-Llevo meses abriendo la nevera, mirando 5 minutos y acabando pidiendo comida. Así que me hice una web-app:
-haces una foto a la nevera (o a la despensa), la IA detecta lo que hay y te propone 3 recetas con eso.
+Me pasaba lo de siempre: abrir la nevera, no ver nada y acabar pidiendo comida. Así que me hice una web-app:
 
-- Gratis, sin tarjeta, funciona en el móvil sin instalar nada
-- Puedes decirle tiempo, raciones, dieta, y si tienes AirFryer o Thermomix
-- Te genera una foto de cómo quedaría el plato
+- Marcas lo que tienes (huevos, patatas, una cebolla medio triste…)
+- Eliges desayuno, comida o cena
+- Te salen todas las recetas que puedes hacer, ordenadas por lo que te falta: primero las que puedes hacer YA
 
-Busco feedback sincero: ¿detecta bien vuestros ingredientes? ¿Las recetas tienen sentido o se inventa cosas?
-Las fotos no se guardan.
+Más cosas: modo paso a paso con la pantalla siempre encendida, cambiar raciones, lista de la compra,
+un menú semanal con la lista de la compra de toda la semana, y funciona sin conexión.
+
+Las recetas salen del recetario libre de Wikilibros más unas cuantas escritas por mí. Gratis, sin
+cuenta, sin anuncios, en el móvil sin instalar nada.
+
+Busco feedback sincero: ¿qué receta típica de vuestra casa echáis en falta? ¿Algo os confunde?
 
 [enlace]
 
 ---
 
-## r/airfryer (EN) / grupos de AirFryer en español
+## r/Cooking_es / r/recetas / grupos de cocina en Facebook — enfoque "aprovechar lo que hay"
 
-**Título:** I built a free tool that turns a photo of your fridge into air fryer recipes
+**Título:** ¿Qué hago con 2 calabacines, un huevo y queso? Me hice una herramienta para eso
 
 **Cuerpo:**
-Snap your fridge, it detects the ingredients and gives you 3 recipes adapted to the air fryer
-(times and temps included), based on what you actually have. Free, no signup needed to try.
-It's a side project — would love to know if the air fryer timings feel right to you.
+Odio tirar comida, así que hice una web donde marcas lo que te queda en la nevera y te enseña recetas
+caseras que puedes hacer con eso (y qué te faltaría para las demás). Tiene ya cientos de recetas de
+desayuno, comida y cena, cada una con sus pasos.
 
-[enlace]
+También hay páginas por ingrediente, por ejemplo todas las recetas con calabacín:
+https://fridgeshot.app/recetas/con/calabacin/?utm_source=reddit&utm_campaign=recetas
 
-> Nota: la app está en español. Si publicas en subs en inglés, avisa en el post ("Spanish UI for now")
-> o céntrate en comunidades hispanohablantes.
+¿Qué recetas de aprovechamiento hacéis vosotros? Me encantaría añadir las que falten.
 
 ---
 
-## Comunidades Thermomix (r/Thermomix, grupos de Facebook)
+## r/SideProject / r/IMadeThis (EN) — enfoque técnico/maker
 
-**Título:** Recetas para Thermomix a partir de una foto de tu nevera (gratis)
+**Title:** I killed the AI in my recipe app and it got better (and free to run)
 
-**Cuerpo:**
-Le haces una foto a la nevera, detecta los ingredientes y te da 3 recetas con pasos de Thermomix
-(velocidad, temperatura, tiempo). Me encantaría que alguien con Thermomix me dijera si los pasos
-son realistas o hay que afinarlos.
+**Body:**
+FridgeShot started as "photo of your fridge → GPT-4o recipes". Then the OpenAI credits ran out and the app
+went down. Instead of topping up, I rebuilt it with zero per-use cost:
+
+- Recipe catalog built offline from Spanish Wikibooks (CC BY-SA) plus my own recipes, photos from
+  Wikimedia Commons / Flickr CC, all shipped as a static JSON
+- Matching runs in the browser: tick what you have, recipes sorted by fewest missing ingredients
+- Static SEO page per recipe and per ingredient (with schema.org Recipe), generated by a Node script
+- Vanilla JS PWA, works offline, Vercel free tier, no framework, no build step
+
+Running cost: €0. Spanish UI for now. Happy to answer questions — and roast the UX please.
 
 [enlace]
 
 ---
 
-## r/SideProject / r/IMadeThis — enfoque técnico/maker
+## r/EatCheapAndHealthy / r/MealPrepSunday — menú semanal
 
-**Título:** FridgeShot: fridge photo → 3 recipes. Vanilla JS PWA + serverless, ~€0/month until it has users
+**Title (ES subs: "Planifica la semana con lo que ya tienes en casa"):**
 
 **Cuerpo:**
-Stack: single-file vanilla JS PWA, Vercel serverless functions, GPT-4o vision for ingredient detection,
-Supabase for auth/sync, Upstash for rate limiting. No framework, no build step.
-Hardest parts: getting vision to stop hallucinating ingredients, and iOS PWA auth quirks.
-Happy to answer questions — and roast the onboarding please.
+Añadí a mi web de recetas un "Mi semana": eliges recetas para cada día y te genera UNA lista de la compra
+con lo que te falta para toda la semana (descontando lo que ya tienes en la nevera). Gratis y sin cuenta.
+¿Os sirve así o echáis algo en falta (por ejemplo, cantidades sumadas)?
 
 [enlace]

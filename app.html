@@ -2731,7 +2731,18 @@
     .ingredient-list li.ing-missing::after { content: ' · te falta'; font-size: 12px; opacity: .8; }
     .recipe-credits { color: var(--text-muted); font-size: 11.5px; line-height: 1.5; margin: 16px 2px 8px; }
     .recipe-credits a { color: var(--text-muted); text-decoration: underline; }
-  </style>
+  
+    /* MI SEMANA */
+    .week-day { margin: 0 0 14px; }
+    .week-day h3 { font-size: 15px; margin: 0 0 8px; color: var(--text); }
+    .week-day h3 small, .week-day-btn small { color: var(--accent, #00C896); font-weight: 600; font-size: 11px; margin-left: 4px; }
+    .week-day .recipe-card { margin-bottom: 8px; }
+    .week-none { color: var(--text-muted); margin: 0 0 4px; font-size: 13px; }
+    .week-day-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .week-day-btn { padding: 14px 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--card, #1A1D27); color: var(--text); font-size: 15px; font-weight: 600; cursor: pointer; }
+    .week-day-btn.today { border-color: #00C896; }
+    #weekActions .btn-secondary { margin-top: 10px; }
+</style>
   <script src="/assets/supabase.min.js"></script>
   <script src="/assets/match.js"></script>
   <script>
@@ -2901,6 +2912,9 @@
       <button class="quick-action-btn" onclick="showSavedScreen()">
         <span class="quick-action-icon">❤️</span>Guardadas
       </button>
+      <button class="quick-action-btn" onclick="showWeekScreen()">
+        <span class="quick-action-icon">📅</span>Mi semana
+      </button>
     </div>
 
     <div class="spacer"></div>
@@ -2976,6 +2990,36 @@
     <div id="savedEmpty" class="empty-state" style="display:none">
       <div class="empty-state-icon">🤍</div>
       <p>Aún no has guardado recetas.<br>Toca ❤️ en cualquier receta para guardarla.</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       SCREEN: MI SEMANA (menú semanal + lista de la compra conjunta)
+  ═══════════════════════════════════════════════════════ -->
+  <div class="screen" id="screen-week">
+    <div class="header">
+      <button class="back-btn" onclick="showScreen('setup')">←</button>
+      <div class="logo" style="font-size:20px">📅 Mi semana</div>
+    </div>
+    <div id="weekList"></div>
+    <div id="weekEmpty" class="empty-state" style="display:none">
+      <div class="empty-state-icon">📅</div>
+      <p>Tu semana está vacía.<br>Abre una receta y toca «📅 Añadir a mi semana».</p>
+    </div>
+    <div id="weekActions">
+      <button class="btn-primary" onclick="showWeekShoppingList()">🛒 Lista de la compra de la semana</button>
+      <button class="btn-secondary" onclick="clearWeek()">Vaciar semana</button>
+    </div>
+  </div>
+
+  <!-- Modal: elegir día para añadir la receta a la semana -->
+  <div class="modal-overlay" id="weekModal" onclick="if(event.target===this)closeWeekModal()">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">📅 ¿Qué día?</div>
+        <button class="modal-close" onclick="closeWeekModal()">✕</button>
+      </div>
+      <div id="weekDayButtons" class="week-day-buttons"></div>
     </div>
   </div>
 
@@ -3592,8 +3636,12 @@
 
     loadCatalog().catch(() => {}); // precarga: al llegar a ingredientes ya estará descargado
 
-    // Manejar retorno desde Stripe (Pro dormido, se mantiene para reactivarlo)
     const _urlParams = new URLSearchParams(window.location.search);
+    // Enlace desde una página pública de receta (/recetas/<id>/ → /app?receta=<id>)
+    const deepId = _urlParams.get('receta');
+    if (deepId) openRecipeById(deepId);
+
+    // Manejar retorno desde Stripe (Pro dormido, se mantiene para reactivarlo)
     if (_urlParams.get('pro') === 'success') {
       window.history.replaceState({}, '', '/app');
       loadProStatus().then(() => {
@@ -3986,6 +4034,20 @@
   function wikibooksUrl(source) {
     return 'https://es.wikibooks.org/wiki/' + source.split('/').map(p => encodeURIComponent(p.replace(/ /g, '_'))).join('/');
   }
+  const isOriginal = recipe => recipe?.source === 'fridgeshot';
+  // Página pública de la receta (generada por scripts/build-pages.js), la que se comparte.
+  const recipePageUrl = recipe => recipe?.id && CATALOG?.byId?.has(recipe.id) ? `https://fridgeshot.app/recetas/${recipe.id}/` : null;
+
+  // Atribución obligatoria: texto CC BY-SA de Wikilibros y autor/licencia de la foto.
+  function recipeCreditsHtml(recipe) {
+    if (!recipe.source && !recipe.image) return '';
+    const text = isOriginal(recipe)
+      ? 'Receta original de FridgeShot.'
+      : recipe.source ? `Receta de <a href="${wikibooksUrl(recipe.source)}" target="_blank" rel="noopener">Wikilibros</a> (autores de Wikilibros),
+        licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Formato adaptado.` : '';
+    const photo = recipe.image ? `Foto: ${escapeHtml(recipe.image.author)} · <a href="${escapeHtml(recipe.image.page)}" target="_blank" rel="noopener">${escapeHtml(recipe.image.license)}</a>, vía ${recipe.image.via === 'Flickr' ? 'Flickr' : 'Wikimedia Commons'}.` : '';
+    return `<p class="recipe-credits">${text}${text && photo ? '<br>' : ''}${photo}</p>`;
+  }
 
   function renderRecipePhotoSection(recipe) {
     const el = document.getElementById('recipePhotoSection');
@@ -4017,12 +4079,7 @@
         ? `<div class="missing-banner">🛒 Te falta: <b>${missing.map(escapeHtml).join(', ')}</b></div>`
         : '<div class="missing-banner ok">✅ Tienes todo lo necesario</div>';
     const mealBadges = (recipe.meals || []).map(m => MEALS[m] ? `<span class="badge badge-white">${MEALS[m].emoji} ${MEALS[m].label}</span>` : '').join('');
-    const credits = recipe.source ? `
-      <p class="recipe-credits">
-        Receta de <a href="${wikibooksUrl(recipe.source)}" target="_blank" rel="noopener">Wikilibros</a> (autores de Wikilibros),
-        licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Formato adaptado.
-        ${recipe.image ? `<br>Foto: ${escapeHtml(recipe.image.author)} · <a href="${escapeHtml(recipe.image.page)}" target="_blank" rel="noopener">${escapeHtml(recipe.image.license)}</a>, vía Wikimedia Commons.` : ''}
-      </p>` : '';
+    const credits = recipeCreditsHtml(recipe);
 
     document.getElementById('detailContent').innerHTML = `
       <div class="recipe-detail-header">
@@ -4058,6 +4115,9 @@
         <ol class="steps-list">${stepsHtml}</ol>
       </div>
 
+      <button class="btn-secondary" style="width:100%;margin-top:4px;font-size:15px;padding:14px;display:flex;align-items:center;justify-content:center;gap:8px" onclick="openWeekModal()">
+        📅 Añadir a mi semana
+      </button>
       <button class="btn-secondary" style="width:100%;margin-top:4px;font-size:15px;padding:14px;display:flex;align-items:center;justify-content:center;gap:8px" onclick="shareCurrentRecipe()">
         📤 Compartir receta
       </button>
@@ -4359,6 +4419,18 @@
     showScreen('saved');
     if (!CATALOG) loadCatalog().then(renderSavedList).catch(() => {}); // añade fotos al cargar
   }
+  function openRecipeById(id) {
+    loadCatalog().then(c => {
+      const r = c.byId.get(id);
+      if (!r) return;
+      const missing = state.selected.length ? r.ingredients.filter(i => !c.basicSet.has(i) && !state.selected.includes(i)) : null;
+      const i = state.recipes.push(toAppRecipe(r, missing)) - 1;
+      state.detailReturn = 'setup';
+      showRecipeDetail(i);
+      posthog.capture('recipe_page_opened', { recipe_id: id });
+    }).catch(() => {});
+  }
+
   function openSavedRecipe(name) {
     const r = getSavedRecipes().find(x => x.name === name);
     if (!r) return;
@@ -4393,8 +4465,8 @@
       '👨‍🍳 Preparación:',
       ...(recipe.steps || []).map((s, i) => `${i + 1}. ${s.replace(/^Paso \d+:\s*/i, '')}`),
       '',
-      recipe.source ? `Receta de Wikilibros (CC BY-SA 4.0): ${wikibooksUrl(recipe.source)}` : '',
-      'Más recetas con lo que tienes en la nevera: https://fridgeshot.app'
+      recipe.source && !isOriginal(recipe) ? `Receta de Wikilibros (CC BY-SA 4.0): ${wikibooksUrl(recipe.source)}` : '',
+      recipePageUrl(recipe) ? `Ver receta: ${recipePageUrl(recipe)}` : 'Más recetas con lo que tienes en la nevera: https://fridgeshot.app'
     ].join('\n');
 
     const copyToClipboard = () => navigator.clipboard.writeText(text)
@@ -4402,7 +4474,7 @@
       .catch(() => showToast('No se pudo copiar la receta.'));
 
     if (navigator.share) {
-      navigator.share({ title: recipe.name, text }).catch(copyToClipboard);
+      navigator.share({ title: recipe.name, text, ...(recipePageUrl(recipe) ? { url: recipePageUrl(recipe) } : {}) }).catch(copyToClipboard);
     } else {
       copyToClipboard();
     }
@@ -4453,6 +4525,113 @@
     navigator.clipboard.writeText(text)
       .then(() => showToast('Lista copiada 📋'))
       .catch(() => showToast('No se pudo copiar'));
+  }
+
+  // ─────────────────────────────────────────────────────────
+  //  MI SEMANA — menú semanal (solo en este dispositivo: localStorage.fridgeshot_week)
+  // ─────────────────────────────────────────────────────────
+  const WEEK_DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+  const todayIdx = () => (new Date().getDay() + 6) % 7;
+  function getWeek() {
+    try { return JSON.parse(localStorage.getItem('fridgeshot_week') || '[]'); } catch { return []; }
+  }
+  function setWeek(w) { localStorage.setItem('fridgeshot_week', JSON.stringify(w)); }
+  // Copia ligera de la receta (como las guardadas) para no depender del catálogo
+  function weekSnapshot(r) {
+    const { missing, ...rest } = r;
+    return rest;
+  }
+
+  function openWeekModal() {
+    const t = todayIdx();
+    document.getElementById('weekDayButtons').innerHTML = WEEK_DAYS.map((d, i) =>
+      `<button class="week-day-btn${i === t ? ' today' : ''}" onclick="addCurrentToWeek(${i})">${d}${i === t ? ' <small>hoy</small>' : ''}</button>`).join('');
+    document.getElementById('weekModal').classList.add('show');
+  }
+  function closeWeekModal() { document.getElementById('weekModal').classList.remove('show'); }
+  function addCurrentToWeek(day) {
+    const recipe = state.recipes[_detailRecipeIndex];
+    if (!recipe) return;
+    const w = getWeek();
+    w.push({ day, recipe: weekSnapshot(recipe) });
+    setWeek(w);
+    closeWeekModal();
+    showToast(`Añadida al ${WEEK_DAYS[day].toLowerCase()} 📅`);
+    posthog.capture('week_recipe_added', { recipe_name: recipe.name, day });
+  }
+
+  function renderWeek() {
+    const w = getWeek();
+    document.getElementById('weekEmpty').style.display = w.length ? 'none' : 'block';
+    document.getElementById('weekActions').style.display = w.length ? 'block' : 'none';
+    const list = document.getElementById('weekList');
+    list.innerHTML = '';
+    if (!w.length) return;
+    const t = todayIdx();
+    WEEK_DAYS.forEach((d, day) => {
+      const items = w.map((e, i) => ({ ...e, i })).filter(e => e.day === day);
+      const sec = document.createElement('div');
+      sec.className = 'week-day' + (day === t ? ' today' : '');
+      sec.innerHTML = `<h3>${d}${day === t ? ' <small>hoy</small>' : ''}</h3>` + (items.length ? '' : '<p class="week-none">—</p>');
+      items.forEach(e => {
+        const recipe = enrichFromCatalog(e.recipe);
+        const card = document.createElement('div');
+        card.className = 'recipe-card catalog-card';
+        card.innerHTML = `
+          ${recipeThumbHtml(recipe)}
+          <div class="rc-body">
+            <div class="recipe-name">${escapeHtml(recipe.name)}</div>
+            <span class="rc-key">${(recipe.key_ingredients || []).map(k => escapeHtml(k)).join(' · ')}</span>
+          </div>
+          <button class="save-btn" title="Quitar de la semana">✕</button>`;
+        card.addEventListener('click', () => {
+          const idx = state.recipes.push({ ...recipe, missing: null }) - 1;
+          state.detailReturn = 'week';
+          showRecipeDetail(idx);
+        });
+        card.querySelector('.save-btn').addEventListener('click', ev => {
+          ev.stopPropagation();
+          const cur = getWeek();
+          const [removed] = cur.splice(e.i, 1);
+          setWeek(cur); renderWeek();
+          showUndoToast('Quitada de la semana', () => { const c = getWeek(); c.splice(e.i, 0, removed); setWeek(c); renderWeek(); });
+        });
+        sec.appendChild(card);
+      });
+      list.appendChild(sec);
+    });
+  }
+  function showWeekScreen() {
+    renderWeek();
+    showScreen('week');
+    loadCatalog().then(renderWeek).catch(() => {}); // fotos y fuente de recetas antiguas
+  }
+  function clearWeek() {
+    const prev = getWeek();
+    setWeek([]); renderWeek();
+    showUndoToast('Semana vaciada', () => { setWeek(prev); renderWeek(); });
+  }
+
+  // Lista conjunta: lo que falta (según Mi nevera) en todas las recetas de la semana,
+  // agrupado por ingrediente y con las recetas que lo usan.
+  function showWeekShoppingList() {
+    const need = new Map();
+    for (const { day, recipe } of getWeek()) {
+      for (const ing of recipeMissing({ ...recipe, missing: null })) {
+        if (!need.has(ing)) need.set(ing, []);
+        need.get(ing).push(`${recipe.name} (${WEEK_DAYS[day].slice(0, 3).toLowerCase()})`);
+      }
+    }
+    const items = [...need].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], 'es'));
+    shoppingMissingItems = items.map(([ing, used]) => `${cap(ing)}${used.length > 1 ? ` (x${used.length})` : ''}`);
+    document.getElementById('shoppingContent').innerHTML = items.length
+      ? items.map(([ing, used]) => `<div class="shopping-item">
+          <div class="shopping-dot dot-missing"></div>
+          <span><b>${escapeHtml(cap(ing))}</b><br><small style="color:var(--text-muted)">${used.map(escapeHtml).join(' · ')}</small></span>
+        </div>`).join('') + '<p class="kitchen-hint">Se descuenta lo que tienes marcado en «Mi nevera». Sal, aceite y otros básicos se dan por supuestos.</p>'
+      : '<p style="color:var(--text-muted);font-size:14px;padding:12px 0">¡Tienes todo lo de la semana! 🎉</p>';
+    document.getElementById('shoppingModal').classList.add('show');
+    posthog.capture('week_shopping_list_opened', { recipes: getWeek().length, items: items.length });
   }
 
   // ─────────────────────────────────────────────────────────

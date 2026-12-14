@@ -1,0 +1,201 @@
+[
+  {"name": "Espaguetis a la boloñesa", "meals": ["comida","cena"], "time": 60, "servings": 4, "difficulty": 1,
+   "ingredients": ["pasta","carne picada","tomate frito","cebolla","zanahoria","ajo","vino","queso"],
+   "lines": ["400 g de espaguetis", "400 g de carne picada mixta", "400 g de tomate frito o triturado", "1 cebolla", "1 zanahoria", "2 dientes de ajo", "100 ml de vino tinto", "Queso parmesano rallado", "3 cucharadas de aceite de oliva", "Sal y pimienta"],
+   "steps": ["Pica muy fino la cebolla, la zanahoria y el ajo y sofríelos en una cazuela con el aceite a fuego medio durante 8-10 minutos, hasta que estén blandos.", "Sube el fuego, añade la carne picada, salpimienta y desmenúzala con una cuchara de madera hasta que pierda el color rosado.", "Vierte el vino y deja que se evapore el alcohol 2-3 minutos. Incorpora el tomate, tapa a medias y cuece a fuego suave unos 30 minutos, removiendo de vez en cuando.", "Mientras, cuece los espaguetis en abundante agua con sal el tiempo que indique el paquete y escúrrelos.", "Mezcla la pasta con parte de la salsa, sirve con el resto por encima y espolvorea queso rallado."]},
+
+  {"name": "Espaguetis aglio e olio", "meals": ["comida","cena"], "time": 15, "servings": 4, "difficulty": 1,
+   "ingredients": ["pasta","ajo","guindilla","perejil"],
+   "lines": ["400 g de espaguetis", "5 dientes de ajo", "1 guindilla seca", "Un puñado de perejil fresco", "100 ml de aceite de oliva virgen extra", "Sal"],
+   "steps": ["Cuece los espaguetis en abundante agua con sal y reserva un vaso del agua de cocción antes de escurrirlos.", "Mientras, lamina los ajos y ponlos en una sartén grande con el aceite en frío. Calienta a fuego suave y añade la guindilla troceada; deja que el ajo se dore muy ligeramente, sin que se queme.", "Echa los espaguetis escurridos en la sartén con un chorrito del agua de cocción y saltea 1 minuto moviendo bien para que la salsa emulsione.", "Espolvorea el perejil picado, rectifica de sal y sirve enseguida."]},
+
+  {"name": "Macarrones con chorizo", "meals": ["comida"], "time": 30, "servings": 4, "difficulty": 1,
+   "ingredients": ["pasta","chorizo","tomate frito","cebolla","queso"],
+   "lines": ["400 g de macarrones", "150 g de chorizo", "400 g de tomate frito", "1 cebolla", "100 g de queso rallado", "2 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Cuece los macarrones en agua con sal el tiempo del paquete y escúrrelos.", "Pica la cebolla y pocha en una sartén con el aceite durante 8 minutos a fuego medio.", "Añade el chorizo en rodajas finas o en dados y rehógalo 3 minutos para que suelte su grasa.", "Incorpora el tomate frito, deja que dé un hervor y mezcla con los macarrones.", "Pásalos a una fuente, cubre con el queso y gratina en el horno a 220 °C unos 5 minutos, hasta que se dore."]},
+
+  {"name": "Lasaña de carne", "meals": ["comida","cena"], "time": 90, "servings": 6, "difficulty": 2,
+   "ingredients": ["pasta","carne picada","tomate frito","cebolla","zanahoria","leche","mantequilla","queso","nuez moscada"],
+   "lines": ["12 placas de lasaña", "500 g de carne picada mixta", "400 g de tomate frito", "1 cebolla", "1 zanahoria", "750 ml de leche", "50 g de mantequilla", "50 g de harina", "150 g de queso rallado", "Nuez moscada", "2 cucharadas de aceite de oliva", "Sal y pimienta"],
+   "steps": ["Sofríe la cebolla y la zanahoria picadas en el aceite 10 minutos. Añade la carne, salpimienta y cocina hasta que se dore; agrega el tomate y deja 15 minutos a fuego suave.", "Prepara la bechamel: derrite la mantequilla, tuesta la harina 2 minutos, añade la leche poco a poco sin dejar de remover y cuece 8-10 minutos hasta que espese. Sazona con sal y nuez moscada.", "Cuece las placas según el paquete (o hidrátalas si son precocidas) y extiéndelas sobre un paño limpio.", "En una fuente untada con un poco de bechamel, alterna capas de placas, carne y bechamel. Termina con placas, bechamel y el queso rallado.", "Hornea a 200 °C durante 25-30 minutos, gratinando al final, y deja reposar 10 minutos antes de cortar."]},
+
+  {"name": "Canelones de carne", "meals": ["comida"], "time": 100, "servings": 6, "difficulty": 2,
+   "ingredients": ["pasta","carne picada","pollo","cebolla","tomate","leche","mantequilla","queso","nuez moscada"],
+   "lines": ["24 placas de canelones", "300 g de carne picada de cerdo y ternera", "250 g de pollo deshuesado", "2 cebollas", "2 tomates maduros", "1 litro de leche", "60 g de mantequilla", "60 g de harina", "100 g de queso rallado", "Nuez moscada", "3 cucharadas de aceite de oliva", "Sal y pimienta"],
+   "steps": ["Pica la cebolla y pochala en el aceite a fuego lento 15 minutos. Añade el tomate rallado y cocina 5 minutos más.", "Incorpora la carne picada y el pollo troceado, salpimienta y guisa 20 minutos a fuego medio. Tritura o pica muy fino todo para obtener el relleno.", "Cuece las placas en agua con sal según el paquete y extiéndelas sobre un paño.", "Haz una bechamel con la mantequilla, la harina y la leche, cociendo 10 minutos sin dejar de remover; sazona con sal y nuez moscada. Mezcla 3 cucharadas con el relleno.", "Pon una cucharada de relleno en cada placa, enróllala y colócalas en una fuente. Cubre con la bechamel y el queso y hornea a 200 °C unos 20 minutos, hasta que se gratinen."]},
+
+  {"name": "Pasta al pesto", "meals": ["comida","cena"], "time": 20, "servings": 4, "difficulty": 1,
+   "ingredients": ["pasta","albahaca","piñón","queso","ajo"],
+   "lines": ["400 g de pasta (trofie, linguine o espaguetis)", "2 manojos de albahaca fresca (unos 50 g de hojas)", "30 g de piñones", "50 g de queso parmesano rallado", "1 diente de ajo", "100 ml de aceite de oliva virgen extra", "Sal"],
+   "steps": ["Tuesta ligeramente los piñones en una sartén sin aceite durante 2 minutos, vigilando que no se quemen.", "Tritura la albahaca con los piñones, el ajo, el queso y una pizca de sal, añadiendo el aceite en hilo hasta tener una salsa espesa.", "Cuece la pasta en abundante agua con sal y reserva medio vaso del agua de cocción.", "Escurre la pasta y mézclala fuera del fuego con el pesto y un chorrito del agua reservada para que quede cremosa. Sirve al momento."]},
+
+  {"name": "Ensalada de pasta con atún", "meals": ["comida","cena"], "time": 20, "servings": 4, "difficulty": 1,
+   "ingredients": ["pasta","atún","tomate","maíz","aceituna","huevo","pepino"],
+   "lines": ["300 g de pasta corta (hélices o lacitos)", "2 latas de atún", "2 tomates", "1 lata pequeña de maíz", "50 g de aceitunas sin hueso", "2 huevos", "1/2 pepino", "4 cucharadas de aceite de oliva", "1 cucharada de vinagre", "Sal"],
+   "steps": ["Cuece la pasta en agua con sal el tiempo del paquete, escúrrela y pásala por agua fría para cortar la cocción.", "Cuece los huevos 10 minutos, enfríalos, pélalos y trocéalos.", "Corta los tomates y el pepino en dados, escurre el maíz y el atún y parte las aceitunas en rodajas.", "Mezcla todo en un bol grande, aliña con el aceite, el vinagre y la sal y deja en la nevera al menos 15 minutos antes de servir."]},
+
+  {"name": "Arroz tres delicias", "meals": ["comida","cena"], "time": 30, "servings": 4, "difficulty": 1,
+   "ingredients": ["arroz","huevo","jamón","guisante","gambas","zanahoria","salsa de soja"],
+   "lines": ["300 g de arroz de grano largo", "3 huevos", "150 g de jamón cocido en taquitos", "100 g de guisantes", "150 g de gambas peladas", "1 zanahoria", "3 cucharadas de salsa de soja", "3 cucharadas de aceite de girasol", "Sal"],
+   "steps": ["Cuece el arroz en agua con sal unos 15 minutos, escúrrelo y extiéndelo en una bandeja para que se enfríe y se seque (mejor aún si es del día anterior).", "Bate los huevos y haz una tortilla fina en una sartén con un poco de aceite; córtala en tiras pequeñas.", "En un wok o sartén grande, saltea a fuego fuerte la zanahoria en daditos y los guisantes 3 minutos. Añade las gambas y el jamón y saltea 2 minutos más.", "Incorpora el arroz y la tortilla, riega con la salsa de soja y saltea 3-4 minutos removiendo sin parar hasta que todo esté caliente."]},
+
+  {"name": "Paella mixta", "meals": ["comida"], "time": 60, "servings": 4, "difficulty": 2,
+   "ingredients": ["arroz","pollo","gambas","calamar","mejillón","pimiento","tomate","guisante","azafrán","caldo","ajo"],
+   "lines": ["320 g de arroz redondo", "400 g de pollo troceado", "8 gambas o langostinos", "200 g de calamar en anillas", "12 mejillones", "1 pimiento rojo", "1 tomate maduro", "80 g de guisantes", "Unas hebras de azafrán", "1 litro de caldo de pescado o de pollo", "2 dientes de ajo", "6 cucharadas de aceite de oliva", "1 cucharadita de pimentón dulce", "Sal"],
+   "steps": ["Cuece los mejillones al vapor hasta que se abran y reserva su agua colada para añadirla al caldo. Marca las gambas en la paella con aceite caliente 1 minuto por lado y apártalas.", "Dora el pollo salpimentado en la misma paella durante 10 minutos. Añade el calamar y el pimiento en tiras y rehoga 5 minutos.", "Agrega el ajo picado y el tomate rallado, sofríe 3 minutos y añade el pimentón sin dejar que se queme.", "Incorpora el arroz, nácaralo 1 minuto y vierte el caldo caliente con el azafrán y los guisantes. Cuece a fuego fuerte 8 minutos y después a fuego medio-bajo otros 9-10 minutos sin remover.", "Coloca por encima las gambas y los mejillones en los últimos minutos. Deja reposar la paella tapada con un paño 5 minutos antes de servir."]},
+
+  {"name": "Garbanzos con espinacas", "meals": ["comida"], "time": 30, "servings": 4, "difficulty": 1,
+   "ingredients": ["garbanzo","espinaca","ajo","pan","pimentón","comino"],
+   "lines": ["600 g de garbanzos cocidos", "400 g de espinacas frescas", "3 dientes de ajo", "1 rebanada de pan del día anterior", "1 cucharadita de pimentón dulce", "1/2 cucharadita de comino molido", "1 cucharada de vinagre de Jerez", "5 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Fríe en una cazuela con el aceite los ajos pelados y la rebanada de pan hasta que estén dorados. Sácalos y májalos en un mortero con el comino, el vinagre y una pizca de sal.", "En el mismo aceite, rehoga las espinacas a fuego medio unos 4 minutos, hasta que reduzcan.", "Aparta del fuego, añade el pimentón, remueve y agrega enseguida los garbanzos escurridos y un vaso pequeño de agua.", "Incorpora el majado, mezcla bien y cuece a fuego suave 10 minutos para que se espese. Rectifica de sal y sirve caliente."]},
+
+  {"name": "Alubias blancas estofadas con verduras", "meals": ["comida"], "time": 50, "servings": 4, "difficulty": 1,
+   "ingredients": ["alubia","cebolla","pimiento","zanahoria","tomate","ajo","patata","laurel","pimentón"],
+   "lines": ["600 g de alubias blancas cocidas", "1 cebolla", "1 pimiento verde", "1 zanahoria", "2 tomates maduros", "2 dientes de ajo", "1 patata mediana", "1 hoja de laurel", "1 cucharadita de pimentón dulce", "500 ml de caldo de verduras o agua", "4 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Pica la cebolla, el pimiento, la zanahoria y el ajo y sofríelos en el aceite a fuego medio 10 minutos.", "Añade el tomate rallado y cocina 5 minutos. Retira del fuego, añade el pimentón y remueve.", "Incorpora la patata en trozos pequeños (cascados), el laurel y el caldo y cuece 15 minutos hasta que la patata esté tierna.", "Añade las alubias escurridas, sala y cuece 10 minutos más a fuego suave para que el caldo espese. Deja reposar 5 minutos antes de servir."]},
+
+  {"name": "Espaguetis con gambas al ajillo", "meals": ["comida","cena"], "time": 20, "servings": 4, "difficulty": 1,
+   "ingredients": ["pasta","gambas","ajo","guindilla","perejil","vino"],
+   "lines": ["400 g de espaguetis", "400 g de gambas peladas", "4 dientes de ajo", "1 guindilla", "Perejil fresco", "50 ml de vino blanco", "6 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Cuece los espaguetis en abundante agua con sal y reserva un vaso del agua de cocción.", "Calienta el aceite en una sartén grande y dora los ajos laminados con la guindilla a fuego medio-bajo 2 minutos.", "Sube el fuego, añade las gambas, sálalas y saltéalas 1-2 minutos. Vierte el vino y deja que se evapore 1 minuto.", "Incorpora la pasta escurrida con un chorrito del agua reservada, saltea 1 minuto y termina con perejil picado."]},
+
+  {"name": "Pasta a la puttanesca", "meals": ["comida","cena"], "time": 25, "servings": 4, "difficulty": 1,
+   "ingredients": ["pasta","tomate","aceituna","alcaparra","anchoa","ajo","guindilla"],
+   "lines": ["400 g de espaguetis", "400 g de tomate triturado", "80 g de aceitunas negras sin hueso", "2 cucharadas de alcaparras", "4 filetes de anchoa", "2 dientes de ajo", "1 guindilla", "Perejil fresco", "4 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Calienta el aceite en una sartén y sofríe el ajo picado, la guindilla y las anchoas a fuego suave 2 minutos, aplastando las anchoas hasta que se deshagan.", "Añade el tomate y cocina 10 minutos a fuego medio. Incorpora las aceitunas en rodajas y las alcaparras y cuece 5 minutos más.", "Mientras, cuece la pasta en agua con poca sal (las anchoas y alcaparras ya salan) y escúrrela.", "Mezcla la pasta con la salsa, saltea 1 minuto y sirve con perejil picado."]},
+
+  {"name": "Macarrones all'arrabbiata", "meals": ["comida","cena"], "time": 25, "servings": 4, "difficulty": 1,
+   "ingredients": ["pasta","tomate","ajo","guindilla","perejil","queso"],
+   "lines": ["400 g de macarrones o penne", "500 g de tomate triturado", "3 dientes de ajo", "2 guindillas secas", "Perejil fresco", "Queso parmesano rallado (opcional)", "5 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Sofríe en el aceite los ajos laminados y las guindillas desmenuzadas a fuego suave 2 minutos, sin que el ajo se oscurezca.", "Añade el tomate, sala y cocina a fuego medio 15 minutos hasta que la salsa espese.", "Cuece la pasta en abundante agua con sal y escúrrela al dente.", "Mezcla la pasta con la salsa, espolvorea perejil picado y, si te gusta, un poco de queso rallado."]},
+
+  {"name": "Espaguetis con almejas", "meals": ["comida","cena"], "time": 30, "servings": 4, "difficulty": 2,
+   "ingredients": ["pasta","almeja","ajo","vino","perejil","guindilla"],
+   "lines": ["400 g de espaguetis", "600 g de almejas", "3 dientes de ajo", "100 ml de vino blanco", "Perejil fresco", "1 guindilla (opcional)", "6 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Deja las almejas en agua fría con sal durante 30 minutos para que suelten la arena y escúrrelas.", "Pon a cocer los espaguetis en abundante agua con sal.", "En una sartén grande, dora los ajos laminados y la guindilla en el aceite. Añade las almejas y el vino, tapa y cocina a fuego fuerte 3-4 minutos hasta que se abran (descarta las que sigan cerradas).", "Escurre la pasta un minuto antes de su punto, échala en la sartén y saltea 1-2 minutos para que absorba el jugo de las almejas. Termina con perejil picado."]},
+
+  {"name": "Tallarines con salmón y nata", "meals": ["comida","cena"], "time": 25, "servings": 4, "difficulty": 1,
+   "ingredients": ["pasta","salmón","nata","cebolla","eneldo"],
+   "lines": ["400 g de tallarines", "250 g de salmón fresco o ahumado", "200 ml de nata para cocinar", "1/2 cebolla", "Eneldo o perejil", "2 cucharadas de aceite de oliva", "Sal y pimienta"],
+   "steps": ["Cuece los tallarines en agua con sal según el paquete.", "Pica la cebolla muy fina y pochala en el aceite 5 minutos a fuego medio.", "Añade el salmón en dados y cocina 2 minutos (si es ahumado, basta con 30 segundos). Vierte la nata, salpimienta y deja que hierva suavemente 3 minutos.", "Mezcla los tallarines escurridos con la salsa y sirve con eneldo picado por encima."]},
+
+  {"name": "Pasta cuatro quesos", "meals": ["comida","cena"], "time": 20, "servings": 4, "difficulty": 1,
+   "ingredients": ["pasta","queso","nata","mantequilla","nuez"],
+   "lines": ["400 g de pasta corta (penne o rigatoni)", "60 g de gorgonzola o queso azul", "60 g de mozzarella", "60 g de queso emmental", "40 g de parmesano rallado", "200 ml de nata para cocinar", "20 g de mantequilla", "Unas nueces (opcional)", "Sal y pimienta"],
+   "steps": ["Cuece la pasta en abundante agua con sal.", "Mientras, derrite la mantequilla en un cazo a fuego suave, añade la nata y, cuando esté caliente, los quesos troceados (salvo el parmesano).", "Remueve hasta que los quesos se fundan y la salsa quede lisa, unos 4 minutos, sin dejar que hierva fuerte. Añade pimienta.", "Mezcla la pasta escurrida con la salsa y sirve con el parmesano y, si quieres, unas nueces troceadas."]},
+
+  {"name": "Lasaña de verduras", "meals": ["comida","cena"], "time": 75, "servings": 6, "difficulty": 2,
+   "ingredients": ["pasta","calabacín","berenjena","pimiento","cebolla","tomate frito","leche","mantequilla","queso"],
+   "lines": ["12 placas de lasaña", "1 calabacín", "1 berenjena", "1 pimiento rojo", "1 cebolla", "300 g de tomate frito", "750 ml de leche", "50 g de mantequilla", "50 g de harina", "150 g de queso rallado", "3 cucharadas de aceite de oliva", "Nuez moscada, sal y pimienta"],
+   "steps": ["Corta todas las verduras en dados pequeños y sofríelas en el aceite a fuego medio unos 15 minutos, empezando por la cebolla y el pimiento. Salpimienta y añade el tomate frito.", "Prepara la bechamel derritiendo la mantequilla, tostando la harina 2 minutos y añadiendo la leche poco a poco; cuece 10 minutos removiendo y sazona con sal y nuez moscada.", "Cuece o hidrata las placas según el paquete.", "Monta en una fuente capas de placas, verduras y bechamel, y termina con bechamel y queso.", "Hornea a 200 °C durante 25 minutos y gratina los últimos 3 minutos. Deja reposar 10 minutos antes de cortar."]},
+
+  {"name": "Canelones de espinacas", "meals": ["comida","cena"], "time": 60, "servings": 4, "difficulty": 2,
+   "ingredients": ["pasta","espinaca","queso","piñón","pasa","leche","mantequilla","ajo"],
+   "lines": ["16 placas de canelones", "500 g de espinacas", "200 g de requesón o ricotta", "30 g de piñones", "30 g de pasas", "1 diente de ajo", "600 ml de leche", "40 g de mantequilla", "40 g de harina", "80 g de queso rallado", "2 cucharadas de aceite de oliva", "Nuez moscada y sal"],
+   "steps": ["Saltea el ajo picado en el aceite, añade los piñones y las pasas 1 minuto y después las espinacas. Cocina 5 minutos hasta que pierdan el agua, escúrrelas bien y pícalas.", "Mezcla las espinacas con el requesón y salpimienta.", "Cuece las placas según el paquete y extiéndelas sobre un paño.", "Haz una bechamel con la mantequilla, la harina y la leche (10 minutos a fuego suave) y sazona con sal y nuez moscada.", "Rellena y enrolla los canelones, colócalos en una fuente, cúbrelos con la bechamel y el queso y hornea a 200 °C unos 20 minutos."]},
+
+  {"name": "Paella de verduras", "meals": ["comida"], "time": 50, "servings": 4, "difficulty": 2,
+   "ingredients": ["arroz","judía verde","alcachofa","pimiento","tomate","haba","azafrán","caldo","ajo"],
+   "lines": ["320 g de arroz redondo", "200 g de judías verdes planas", "4 alcachofas", "1 pimiento rojo", "1 tomate maduro", "100 g de habas o guisantes", "Unas hebras de azafrán", "1 litro de caldo de verduras", "2 dientes de ajo", "1 cucharadita de pimentón dulce", "6 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Limpia las alcachofas quitando las hojas duras y córtalas en cuartos. Trocea las judías y corta el pimiento en tiras.", "Calienta el aceite en la paella y sofríe las verduras a fuego medio 10 minutos, añadiendo las habas al final.", "Agrega el ajo picado y el tomate rallado, cocina 3 minutos y añade el pimentón.", "Incorpora el arroz, remueve 1 minuto y vierte el caldo caliente con el azafrán. Sala y cuece 8 minutos a fuego fuerte y 9-10 minutos a fuego medio-bajo sin remover.", "Deja reposar 5 minutos tapada con un paño antes de servir."]},
+
+  {"name": "Arroz caldoso de marisco", "meals": ["comida"], "time": 45, "servings": 4, "difficulty": 2,
+   "ingredients": ["arroz","gambas","almeja","calamar","mejillón","tomate","pimiento","ajo","caldo","azafrán"],
+   "lines": ["300 g de arroz redondo", "8 gambas o langostinos", "300 g de almejas", "200 g de calamar", "300 g de mejillones", "1 tomate maduro", "1/2 pimiento rojo", "2 dientes de ajo", "1,5 litros de caldo de pescado", "Unas hebras de azafrán", "1 cucharadita de pimentón dulce", "5 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Marca las gambas en una cazuela ancha con el aceite 1 minuto por lado y resérvalas.", "En el mismo aceite, sofríe el calamar troceado y el pimiento picado 5 minutos. Añade el ajo, el tomate rallado y el pimentón y cocina 5 minutos más.", "Incorpora el arroz, remueve 1 minuto y vierte el caldo caliente con el azafrán. Cuece a fuego medio 12 minutos.", "Añade las almejas, los mejillones y las gambas y cuece 5-6 minutos más, hasta que el arroz esté en su punto y los moluscos se abran. Debe quedar con bastante caldo.", "Rectifica de sal y sirve al momento, porque el arroz sigue absorbiendo líquido."]},
+
+  {"name": "Arroz con costillas", "meals": ["comida"], "time": 60, "servings": 4, "difficulty": 2,
+   "ingredients": ["arroz","cerdo","pimiento","tomate","ajo","caldo","azafrán","pimentón"],
+   "lines": ["320 g de arroz redondo", "500 g de costillas de cerdo troceadas", "1 pimiento rojo", "1 tomate maduro", "3 dientes de ajo", "1 litro de caldo de pollo", "Unas hebras de azafrán", "1 cucharadita de pimentón dulce", "5 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Sala las costillas y dóralas bien en la paella o cazuela con el aceite durante 10-12 minutos.", "Añade el pimiento troceado y sofríe 5 minutos. Agrega los ajos picados y el tomate rallado y cocina 5 minutos.", "Incorpora el pimentón, remueve y vierte el caldo con el azafrán. Deja hervir 15 minutos para que las costillas se ablanden y den sabor.", "Echa el arroz repartido, rectifica de sal y cuece 17-18 minutos (fuerte al principio y suave al final). Reposa 5 minutos antes de servir."]},
+
+  {"name": "Arroz a banda", "meals": ["comida"], "time": 50, "servings": 4, "difficulty": 2,
+   "ingredients": ["arroz","calamar","gambas","tomate","ajo","caldo","azafrán","pimentón"],
+   "lines": ["320 g de arroz redondo", "250 g de calamar o sepia en dados", "200 g de gambas peladas", "1 tomate maduro", "3 dientes de ajo", "1 litro de caldo de pescado concentrado", "Unas hebras de azafrán", "1 cucharadita de pimentón dulce", "6 cucharadas de aceite de oliva", "Sal", "Alioli para acompañar"],
+   "steps": ["Calienta el aceite en una paella y saltea las gambas 1 minuto; resérvalas.", "Sofríe el calamar a fuego fuerte 5 minutos. Añade el ajo picado y el tomate rallado y cocina hasta que el tomate pierda el agua, unos 5 minutos.", "Incorpora el pimentón y el arroz, remueve 1 minuto y vierte el caldo caliente con el azafrán.", "Cuece 8 minutos a fuego fuerte y 9-10 minutos a fuego bajo sin remover. Reparte las gambas en los últimos 3 minutos.", "Deja reposar 5 minutos y sirve con alioli."]},
+
+  {"name": "Lentejas estofadas con verduras", "meals": ["comida"], "time": 60, "servings": 4, "difficulty": 1,
+   "ingredients": ["lenteja","zanahoria","cebolla","pimiento","patata","tomate","ajo","laurel","pimentón"],
+   "lines": ["300 g de lentejas pardinas", "2 zanahorias", "1 cebolla", "1 pimiento verde", "1 patata", "1 tomate", "2 dientes de ajo", "1 hoja de laurel", "1 cucharadita de pimentón dulce", "4 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Lava las lentejas (las pardinas no necesitan remojo) y ponlas en una olla con 1,5 litros de agua fría, el laurel y la zanahoria en rodajas.", "Mientras, sofríe en una sartén la cebolla, el pimiento y el ajo picados en el aceite 10 minutos. Añade el tomate rallado 5 minutos y, fuera del fuego, el pimentón.", "Echa el sofrito y la patata cascada en la olla y cuece a fuego suave unos 35-40 minutos, hasta que las lentejas estén tiernas.", "Sala al final, deja reposar 5 minutos y sirve."]},
+
+  {"name": "Ensalada de garbanzos", "meals": ["comida","cena"], "time": 15, "servings": 4, "difficulty": 1,
+   "ingredients": ["garbanzo","tomate","pimiento","cebolla","pepino","atún","huevo","perejil"],
+   "lines": ["500 g de garbanzos cocidos", "2 tomates", "1 pimiento verde", "1/2 cebolla morada", "1/2 pepino", "1 lata de atún", "2 huevos", "Perejil fresco", "5 cucharadas de aceite de oliva virgen extra", "2 cucharadas de vinagre", "Sal"],
+   "steps": ["Cuece los huevos 10 minutos, enfríalos y pélalos.", "Enjuaga y escurre bien los garbanzos.", "Pica en dados pequeños el tomate, el pimiento, la cebolla y el pepino.", "Mezcla todo en un bol con el atún desmigado y los huevos troceados. Aliña con aceite, vinagre, sal y perejil picado, y deja reposar en la nevera 10 minutos."]},
+
+  {"name": "Ensalada de lentejas", "meals": ["comida","cena"], "time": 15, "servings": 4, "difficulty": 1,
+   "ingredients": ["lenteja","tomate","pimiento","cebolla","zanahoria","queso"],
+   "lines": ["500 g de lentejas cocidas", "2 tomates", "1/2 pimiento rojo", "1/2 pimiento verde", "1/2 cebolla morada", "1 zanahoria", "100 g de queso fresco o feta", "5 cucharadas de aceite de oliva virgen extra", "2 cucharadas de vinagre", "1 cucharadita de mostaza (opcional)", "Sal"],
+   "steps": ["Enjuaga las lentejas cocidas con agua fría y escúrrelas bien.", "Pica el tomate, los pimientos y la cebolla en dados pequeños y ralla la zanahoria.", "Bate el aceite con el vinagre, la mostaza y la sal hasta emulsionar.", "Mezcla las lentejas con las verduras, aliña y reparte el queso en dados por encima."]},
+
+  {"name": "Judiones de La Granja", "meals": ["comida"], "time": 150, "servings": 4, "difficulty": 2,
+   "ingredients": ["alubia","chorizo","morcilla","cerdo","cebolla","ajo","pimentón","laurel"],
+   "lines": ["500 g de judiones secos", "1 chorizo", "1 morcilla", "150 g de panceta o tocino", "1 oreja o 1 manita de cerdo (opcional)", "1 cebolla", "2 dientes de ajo", "1 cucharadita de pimentón", "1 hoja de laurel", "3 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Pon los judiones en remojo en agua fría la noche anterior (12 horas).", "Escúrrelos y ponlos en una olla con agua fría que los cubra, el laurel, la panceta y la oreja. Lleva a ebullición y desespuma.", "Cuece a fuego muy suave unas 2 horas, añadiendo un chorrito de agua fría ('asustándolos') cada vez que dejen de hervir del todo, para que no se rompa la piel. Incorpora el chorizo y la morcilla en la última media hora.", "Sofríe la cebolla y el ajo picados en el aceite 10 minutos, añade el pimentón fuera del fuego y échalo a la olla.", "Sala, deja reposar 10 minutos y sirve con el compango troceado."]},
+
+  {"name": "Alubias blancas con almejas", "meals": ["comida"], "time": 40, "servings": 4, "difficulty": 2,
+   "ingredients": ["alubia","almeja","cebolla","ajo","vino","perejil","caldo"],
+   "lines": ["600 g de alubias blancas cocidas", "500 g de almejas", "1 cebolla", "3 dientes de ajo", "100 ml de vino blanco", "Perejil fresco", "400 ml de caldo de pescado", "1 cucharada de harina", "4 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Pon las almejas en agua fría con sal 30 minutos para que suelten la arena.", "Pocha la cebolla y el ajo picados en el aceite a fuego suave 10 minutos. Añade la harina y remueve 1 minuto.", "Vierte el vino, deja que se evapore 2 minutos y añade el caldo y las alubias escurridas. Cuece a fuego suave 10 minutos.", "Incorpora las almejas, tapa y cocina 3-4 minutos hasta que se abran. Espolvorea perejil picado, rectifica de sal y sirve."]},
+
+  {"name": "Garbanzos con langostinos", "meals": ["comida"], "time": 30, "servings": 4, "difficulty": 1,
+   "ingredients": ["garbanzo","gambas","cebolla","ajo","tomate","pimentón","caldo"],
+   "lines": ["600 g de garbanzos cocidos", "400 g de langostinos o gambas", "1 cebolla", "2 dientes de ajo", "2 tomates maduros", "1 cucharadita de pimentón dulce", "400 ml de caldo de pescado", "4 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Pela los langostinos y reserva las cabezas y cáscaras. Sofríelas en una cazuela con el aceite 3 minutos, aplastándolas para que suelten su jugo, y retíralas.", "En ese aceite, pocha la cebolla y el ajo picados 8 minutos. Añade el tomate rallado y cocina 5 minutos más; añade el pimentón fuera del fuego.", "Incorpora los garbanzos escurridos y el caldo y cuece 10 minutos a fuego suave.", "Añade los langostinos pelados, cocina 2 minutos y sirve."]},
+
+  {"name": "Ñoquis de patata con tomate", "meals": ["comida","cena"], "time": 60, "servings": 4, "difficulty": 2,
+   "ingredients": ["patata","huevo","tomate","albahaca","queso","ajo"],
+   "lines": ["800 g de patatas harinosas", "200 g de harina", "1 huevo", "400 g de tomate triturado", "1 diente de ajo", "Unas hojas de albahaca", "Queso parmesano rallado", "3 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Cuece las patatas con piel en agua con sal unos 30 minutos, pélalas en caliente y aplástalas hasta obtener un puré sin grumos.", "Cuando el puré esté templado, añade el huevo, una pizca de sal y la harina poco a poco hasta formar una masa que no se pegue en las manos.", "Haz cilindros de 2 cm de grosor, córtalos en trozos de 2 cm y márcalos con un tenedor.", "Para la salsa, sofríe el ajo en el aceite, añade el tomate, sala y cocina 15 minutos; añade la albahaca al final.", "Cuece los ñoquis en agua hirviendo con sal y sácalos con una espumadera en cuanto suban a la superficie (1-2 minutos). Mézclalos con la salsa y sirve con queso."]},
+
+  {"name": "Espaguetis con atún y tomate", "meals": ["comida","cena"], "time": 20, "servings": 4, "difficulty": 1,
+   "ingredients": ["pasta","atún","tomate frito","cebolla","ajo","orégano"],
+   "lines": ["400 g de espaguetis", "3 latas de atún", "400 g de tomate frito", "1 cebolla", "1 diente de ajo", "1 cucharadita de orégano", "2 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Cuece los espaguetis en agua con sal según el paquete.", "Pica la cebolla y el ajo y pochalos en el aceite 8 minutos a fuego medio.", "Añade el tomate frito y el orégano y cocina 5 minutos. Incorpora el atún escurrido y desmigado y calienta 1 minuto.", "Mezcla con la pasta escurrida y sirve caliente."]},
+
+  {"name": "Espaguetis con champiñones y nata", "meals": ["comida","cena"], "time": 25, "servings": 4, "difficulty": 1,
+   "ingredients": ["pasta","champiñón","nata","beicon","cebolla","ajo","queso"],
+   "lines": ["400 g de espaguetis", "300 g de champiñones", "200 ml de nata para cocinar", "100 g de beicon en tiras", "1/2 cebolla", "1 diente de ajo", "Queso parmesano rallado", "2 cucharadas de aceite de oliva", "Sal y pimienta"],
+   "steps": ["Cuece la pasta en agua con sal y escúrrela al dente.", "Dora el beicon en una sartén con el aceite 3 minutos. Añade la cebolla y el ajo picados y cocina 5 minutos.", "Incorpora los champiñones laminados y saltéalos a fuego fuerte 5 minutos, hasta que suelten y evaporen el agua.", "Vierte la nata, salpimienta y deja reducir 3 minutos. Mezcla con la pasta y sirve con queso rallado."]},
+
+  {"name": "Pasta con verduras salteadas", "meals": ["comida","cena"], "time": 25, "servings": 4, "difficulty": 1,
+   "ingredients": ["pasta","calabacín","pimiento","berenjena","cebolla","tomate","ajo","albahaca"],
+   "lines": ["400 g de pasta corta", "1 calabacín", "1 pimiento rojo", "1/2 berenjena", "1 cebolla", "10 tomates cherry", "2 dientes de ajo", "Unas hojas de albahaca u orégano", "5 cucharadas de aceite de oliva", "Sal y pimienta"],
+   "steps": ["Cuece la pasta en agua con sal según el paquete.", "Corta todas las verduras en dados de tamaño parecido y los cherry por la mitad.", "Saltea en una sartén grande con el aceite la cebolla, el pimiento y la berenjena a fuego medio-alto 8 minutos. Añade el calabacín y el ajo y cocina 5 minutos más.", "Agrega los tomates cherry 2 minutos, salpimienta, mezcla con la pasta escurrida y termina con la albahaca."]},
+
+  {"name": "Fettuccine Alfredo", "meals": ["comida","cena"], "time": 20, "servings": 4, "difficulty": 1,
+   "ingredients": ["pasta","mantequilla","queso","nata"],
+   "lines": ["400 g de fettuccine o tallarines", "80 g de mantequilla", "100 g de queso parmesano rallado", "100 ml de nata (opcional)", "Sal y pimienta negra"],
+   "steps": ["Cuece la pasta en abundante agua con sal y reserva un vaso del agua de cocción.", "Derrite la mantequilla a fuego suave en una sartén amplia; si usas nata, añádela y deja que se caliente 2 minutos.", "Echa la pasta escurrida en la sartén, fuera del fuego, con un chorrito del agua reservada.", "Añade el parmesano poco a poco mientras remueves enérgicamente hasta formar una salsa cremosa que envuelva la pasta. Sirve con pimienta recién molida."]},
+
+  {"name": "Tallarines chinos salteados con pollo", "meals": ["comida","cena"], "time": 25, "servings": 4, "difficulty": 1,
+   "ingredients": ["pasta","pollo","zanahoria","pimiento","cebolla","col","salsa de soja","jengibre","ajo"],
+   "lines": ["300 g de fideos chinos de trigo (o tallarines)", "2 pechugas de pollo", "1 zanahoria", "1 pimiento rojo", "1 cebolla", "150 g de col en tiras finas", "4 cucharadas de salsa de soja", "1 trozo de jengibre fresco", "2 dientes de ajo", "3 cucharadas de aceite de girasol"],
+   "steps": ["Cuece los fideos según el paquete, escúrrelos y pásalos por agua fría.", "Corta el pollo en tiras finas y las verduras en juliana. Pica el ajo y ralla el jengibre.", "Calienta el aceite en un wok a fuego fuerte y saltea el pollo 4 minutos hasta que se dore. Añade el ajo, el jengibre y las verduras y saltea 4 minutos más, que queden crujientes.", "Incorpora los fideos y la salsa de soja y saltea 2 minutos removiendo sin parar. Sirve al momento."]},
+
+  {"name": "Macarrones con salchichas y tomate", "meals": ["comida","cena"], "time": 25, "servings": 4, "difficulty": 1,
+   "ingredients": ["pasta","salchicha","tomate frito","cebolla","queso","orégano"],
+   "lines": ["400 g de macarrones", "6 salchichas frescas o de Frankfurt", "400 g de tomate frito", "1 cebolla", "Queso rallado", "1 cucharadita de orégano", "2 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Cuece los macarrones en agua con sal según el paquete.", "Corta las salchichas en rodajas y dóralas en una sartén con el aceite 5 minutos.", "Añade la cebolla picada y pocha 6 minutos. Incorpora el tomate y el orégano y cocina 5 minutos.", "Mezcla con los macarrones escurridos y sirve con queso rallado por encima."]},
+
+  {"name": "Ensalada de arroz", "meals": ["comida","cena"], "time": 25, "servings": 4, "difficulty": 1,
+   "ingredients": ["arroz","atún","maíz","pimiento","tomate","aceituna","huevo","zanahoria"],
+   "lines": ["250 g de arroz de grano largo", "2 latas de atún", "1 lata pequeña de maíz", "1/2 pimiento rojo", "1/2 pimiento verde", "1 tomate", "50 g de aceitunas", "2 huevos", "1 zanahoria", "5 cucharadas de aceite de oliva", "2 cucharadas de vinagre", "Sal"],
+   "steps": ["Cuece el arroz en agua con sal 15-17 minutos, escúrrelo y pásalo por agua fría para que quede suelto.", "Cuece los huevos 10 minutos, enfríalos y trocéalos.", "Pica los pimientos y el tomate en dados pequeños y ralla la zanahoria.", "Mezcla el arroz con todas las verduras, el atún, el maíz, las aceitunas y el huevo. Aliña con aceite, vinagre y sal y enfría 15 minutos antes de servir."]},
+
+  {"name": "Curry de garbanzos", "meals": ["comida","cena"], "time": 30, "servings": 4, "difficulty": 1,
+   "ingredients": ["garbanzo","leche de coco","tomate","cebolla","ajo","jengibre","curry","espinaca","arroz"],
+   "lines": ["600 g de garbanzos cocidos", "400 ml de leche de coco", "400 g de tomate triturado", "1 cebolla", "2 dientes de ajo", "1 trozo de jengibre fresco", "2 cucharadas de curry en polvo", "100 g de espinacas frescas", "Arroz blanco para acompañar", "3 cucharadas de aceite", "Sal"],
+   "steps": ["Pica la cebolla, el ajo y el jengibre y sofríelos en el aceite a fuego medio 8 minutos.", "Añade el curry y tuéstalo 1 minuto removiendo para que suelte el aroma.", "Incorpora el tomate y cocina 5 minutos. Vierte la leche de coco, añade los garbanzos escurridos, sala y cuece 10 minutos a fuego suave.", "Agrega las espinacas y deja 2 minutos, hasta que se ablanden. Sirve con arroz blanco."]},
+
+  {"name": "Tallarines a la marinera", "meals": ["comida","cena"], "time": 35, "servings": 4, "difficulty": 2,
+   "ingredients": ["pasta","gambas","mejillón","calamar","almeja","tomate","ajo","vino","perejil"],
+   "lines": ["400 g de tallarines o espaguetis", "200 g de gambas peladas", "300 g de mejillones", "200 g de calamar en anillas", "250 g de almejas", "300 g de tomate triturado", "3 dientes de ajo", "100 ml de vino blanco", "Perejil fresco", "5 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Abre los mejillones y las almejas al vapor con el vino en una cazuela tapada (3-4 minutos). Cuela y reserva el líquido.", "En una sartén grande, sofríe el ajo picado en el aceite, añade el calamar y saltea 3 minutos. Incorpora el tomate y el líquido reservado y cocina 10 minutos.", "Cuece la pasta en agua con sal y escúrrela 1 minuto antes de su punto.", "Añade a la salsa las gambas 2 minutos, luego los moluscos y la pasta, y saltea todo 1 minuto. Termina con perejil picado."]},
+
+  {"name": "Lentejas con arroz", "meals": ["comida"], "time": 50, "servings": 4, "difficulty": 1,
+   "ingredients": ["lenteja","arroz","cebolla","pimiento","tomate","ajo","laurel","pimentón","comino"],
+   "lines": ["250 g de lentejas pardinas", "100 g de arroz redondo", "1 cebolla", "1 pimiento verde", "1 tomate", "2 dientes de ajo", "1 hoja de laurel", "1 cucharadita de pimentón dulce", "1/2 cucharadita de comino", "4 cucharadas de aceite de oliva", "Sal"],
+   "steps": ["Pon las lentejas lavadas en una olla con 1,5 litros de agua fría y el laurel y llévalas a ebullición.", "Mientras, sofríe la cebolla, el pimiento y el ajo picados en el aceite 10 minutos; añade el tomate rallado 5 minutos y, fuera del fuego, el pimentón y el comino.", "Incorpora el sofrito a las lentejas y cuece a fuego suave 20 minutos.", "Añade el arroz, sala y cuece 15-18 minutos más, hasta que el arroz y las lentejas estén tiernos. Si queda seco, añade un poco de agua caliente."]}
+]
