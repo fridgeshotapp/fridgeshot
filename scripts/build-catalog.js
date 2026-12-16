@@ -161,7 +161,7 @@ async function commonsSearchOne(name) {
 // y licencias que permiten uso comercial y modificación (by, by-sa, cc0, pdm).
 // Fotos de Openverse revisadas a mano que no muestran el plato (personas, mesas, dibujos, otro plato).
 // Los nombres de una sola palabra fallan mucho más: revisa sus fotos al añadir recetas nuevas.
-const OV_REJECT = new Set(['Colegial', 'Gato Rojo', 'Moje', 'Pastela', 'Chapaleles', 'Dobladitas', 'Tahini', 'Pizza2',
+const OV_REJECT = new Set(['Tortilla de atún', 'Crema de espinacas', 'Menemen', 'Tamagoyaki', 'Dutch baby', 'Patatas alioli', 'Tacos de carnitas', 'Pollo satay', 'Harira', 'Pulled pork', 'Tinga de pollo', 'Colegial', 'Gato Rojo', 'Moje', 'Pastela', 'Chapaleles', 'Dobladitas', 'Tahini', 'Pizza2',
   'Ratatouille 2', 'Escaldón', 'Brochetas de carne', 'Ajiaco', 'Salteña', 'Tiramisú', 'Arroz negro', 'Fideuá', 'Tarator', 'Ensaimada']);
 const OV_LICENSES = { by: 'CC BY', 'by-sa': 'CC BY-SA', cc0: 'CC0', pdm: 'Dominio público' };
 async function openverseOne(name) {
@@ -189,6 +189,7 @@ async function openverseOne(name) {
 // "Portada" para recetas sin foto: emoji + color del ingrediente que mejor representa el plato.
 // Prioridad: pescado/marisco > carne > base del plato (pasta, arroz, legumbre…) > resto, en el orden de la receta.
 const EMOJI = {
+  arándano: '🫐', mango: '🥭', 'pan de pita': '🫓', cruasán: '🥐', ñoqui: '🥔', quinoa: '🥣', cuscús: '🥣', 'fideos asiáticos': '🍜', nacho: '🌮', hummus: '🧆', requesón: '🧀', dátil: '🌰', chía: '🥣',
   gambas: '🦐', calamar: '🦑', sepia: '🦑', pulpo: '🐙', mejillón: '🦪', almeja: '🦪', salmón: '🐟', atún: '🐟', bacalao: '🐟',
   'pescado blanco': '🐟', sardina: '🐟', anchoa: '🐟', boquerón: '🐟', trucha: '🐟', dorada: '🐟', lubina: '🐟', caballa: '🐟', rape: '🐟',
   pollo: '🍗', pavo: '🍗', pato: '🍗', ternera: '🥩', 'carne picada': '🥩', cordero: '🥩', cabrito: '🥩', conejo: '🥩', cerdo: '🥓',
@@ -340,6 +341,7 @@ function parseMinutes(s) {
 
 // ── 3. Ingredientes: normalización y grupos ────────────────────────────────────
 const SYNONYMS = {
+  'cebolleta': 'cebolla', 'cebolletas': 'cebolla', 'grelo': 'col', 'grelos': 'col', 'chipotle': 'guindilla', 'fideo de arroz': 'fideos asiáticos', 'fideo chino': 'fideos asiáticos', 'fideos de arroz': 'fideos asiáticos', 'fideos chinos': 'fideos asiáticos', 'oblea de gyoza': 'harina', 'arándanos': 'arándano', 'ñoquis': 'ñoqui', 'nachos': 'nacho',
   'papa': 'patata', 'papas': 'patata', 'patatas': 'patata', 'aceite de oliva': 'aceite', 'aceite de girasol': 'aceite',
   'aceite vegetal': 'aceite', 'huevos': 'huevo', 'yema': 'huevo', 'yemas': 'huevo', 'clara': 'huevo', 'claras': 'huevo',
   'tomates': 'tomate', 'jitomate': 'tomate', 'cebollas': 'cebolla', 'cebolleta': 'cebolla', 'pimientos': 'pimiento',
@@ -384,12 +386,12 @@ const IGNORE = new Set(['opcional', 'al gusto', 'hielo', 'agua', 'sal']);
 const BASICS = new Set(['sal', 'agua', 'aceite', 'pimienta', 'azúcar', 'vinagre', 'harina']);
 
 const GROUPS = {
-  'Verduras y hortalizas': ['tomate', 'cebolla', 'ajo', 'pimiento', 'patata', 'zanahoria', 'calabacín', 'berenjena', 'espinaca', 'lechuga', 'pepino', 'puerro', 'champiñón', 'seta', 'calabaza', 'col', 'coliflor', 'brócoli', 'judía verde', 'guisante', 'apio', 'alcachofa', 'espárrago', 'maíz', 'aguacate', 'nabo', 'remolacha', 'boniato', 'haba', 'acelga', 'rábano', 'yuca', 'guindilla'],
+  'Verduras y hortalizas': ['tomate', 'cebolla', 'ajo', 'pimiento', 'patata', 'zanahoria', 'calabacín', 'berenjena', 'espinaca', 'lechuga', 'pepino', 'puerro', 'champiñón', 'seta', 'calabaza', 'col', 'coliflor', 'brócoli', 'judía verde', 'guisante', 'apio', 'alcachofa', 'espárrago', 'maíz', 'aguacate', 'nabo', 'remolacha', 'boniato', 'haba', 'acelga', 'rábano', 'yuca', 'guindilla', 'rúcula', 'brote de soja'],
   'Carne': ['pollo', 'ternera', 'cerdo', 'carne picada', 'cordero', 'conejo', 'pavo', 'chorizo', 'jamón', 'beicon', 'morcilla', 'salchicha', 'longaniza', 'butifarra', 'hígado', 'pato', 'cabrito', 'chicharrón', 'lacón', 'sobrasada'],
   'Pescado y marisco': ['pescado blanco', 'bacalao', 'atún', 'salmón', 'sardina', 'anchoa', 'boquerón', 'gambas', 'calamar', 'sepia', 'pulpo', 'mejillón', 'almeja', 'surimi', 'trucha', 'dorada', 'lubina', 'caballa', 'rape'],
-  'Huevos y lácteos': ['huevo', 'leche', 'queso', 'nata', 'mantequilla', 'yogur'],
-  'Despensa': ['arroz', 'pasta', 'pan', 'pan rallado', 'garbanzo', 'lenteja', 'alubia', 'aceituna', 'caldo', 'tomate frito', 'harina', 'avena', 'levadura', 'maicena', 'mayonesa', 'mostaza', 'ketchup', 'vino', 'cerveza', 'almendra', 'nuez', 'pasa', 'cacao', 'chocolate', 'miel', 'mermelada', 'piñón', 'cacahuete', 'maní', 'sésamo', 'ajonjolí', 'tortilla de trigo', 'hojaldre', 'masa quebrada', 'leche de coco'],
-  'Fruta': ['limón', 'naranja', 'manzana', 'plátano', 'pera', 'fresa', 'piña', 'melocotón', 'uva', 'mango', 'coco', 'cereza', 'kiwi', 'higo'],
+  'Huevos y lácteos': ['huevo', 'leche', 'queso', 'nata', 'mantequilla', 'yogur', 'requesón'],
+  'Despensa': ['arroz', 'pasta', 'pan', 'pan rallado', 'garbanzo', 'lenteja', 'alubia', 'aceituna', 'caldo', 'tomate frito', 'harina', 'avena', 'levadura', 'maicena', 'mayonesa', 'mostaza', 'ketchup', 'vino', 'cerveza', 'almendra', 'nuez', 'pasa', 'cacao', 'chocolate', 'miel', 'mermelada', 'piñón', 'cacahuete', 'maní', 'sésamo', 'ajonjolí', 'tortilla de trigo', 'hojaldre', 'masa quebrada', 'leche de coco', 'quinoa', 'cuscús', 'chía', 'hummus', 'tahini', 'pan de pita', 'crema de cacahuete', 'ñoqui', 'nacho', 'fideos asiáticos', 'cruasán', 'whisky', 'vodka'],
+  'Fruta': ['limón', 'naranja', 'manzana', 'plátano', 'pera', 'fresa', 'piña', 'melocotón', 'uva', 'mango', 'coco', 'cereza', 'kiwi', 'higo', 'arándano', 'dátil'],
   'Especias y hierbas': ['perejil', 'laurel', 'pimentón', 'orégano', 'comino', 'canela', 'cilantro', 'azafrán', 'tomillo', 'romero', 'albahaca', 'menta', 'nuez moscada', 'clavo', 'jengibre', 'cúrcuma', 'anís', 'vainilla', 'curry', 'eneldo'],
 };
 const GROUP_OF = Object.fromEntries(Object.entries(GROUPS).flatMap(([g, list]) => list.map(i => [i, g])));

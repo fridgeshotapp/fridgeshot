@@ -1,0 +1,1726 @@
+[
+ {
+  "name": "Risotto de calabaza",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 40,
+  "servings": 4,
+  "difficulty": 2,
+  "ingredients": [
+   "arroz",
+   "calabaza",
+   "cebolla",
+   "queso",
+   "caldo",
+   "vino",
+   "mantequilla"
+  ],
+  "lines": [
+   "320 g de arroz para risotto (arborio o bomba)",
+   "500 g de calabaza pelada",
+   "1 cebolla",
+   "1 litro de caldo de verduras caliente",
+   "100 ml de vino blanco",
+   "60 g de parmesano rallado",
+   "30 g de mantequilla",
+   "2 cucharadas de aceite de oliva",
+   "Sal y pimienta"
+  ],
+  "steps": [
+   "Corta la calabaza en dados de 1 cm y pica la cebolla muy fina. Mantén el caldo caliente en un cazo a fuego bajo.",
+   "En una cazuela amplia, calienta el aceite a fuego medio y pocha la cebolla 5 minutos. Añade la calabaza y rehoga 5 minutos más.",
+   "Incorpora el arroz y nácaralo 2 minutos removiendo. Vierte el vino y deja que se evapore.",
+   "Añade el caldo cazo a cazo, removiendo con frecuencia y esperando a que se absorba antes de echar más. Tardará unos 18 minutos.",
+   "Cuando el arroz esté al dente y la calabaza se haya deshecho en parte, apaga el fuego.",
+   "Añade la mantequilla fría y el parmesano, remueve con energía 1 minuto para que quede cremoso, ajusta de sal y pimienta y deja reposar 2 minutos antes de servir."
+  ]
+ },
+ {
+  "name": "Risotto de gambas",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 40,
+  "servings": 4,
+  "difficulty": 2,
+  "ingredients": [
+   "arroz",
+   "gambas",
+   "cebolla",
+   "ajo",
+   "limón",
+   "vino",
+   "caldo",
+   "mantequilla"
+  ],
+  "lines": [
+   "320 g de arroz para risotto",
+   "400 g de gambas crudas",
+   "1 cebolla pequeña",
+   "2 dientes de ajo",
+   "1 limón (ralladura y zumo)",
+   "100 ml de vino blanco",
+   "1 litro de caldo de pescado caliente",
+   "30 g de mantequilla",
+   "2 cucharadas de aceite de oliva",
+   "Perejil picado",
+   "Sal"
+  ],
+  "steps": [
+   "Pela las gambas y reserva las colas. Saltea las cabezas y cáscaras 3 minutos en un cazo con un hilo de aceite, añade el caldo y deja hervir 10 minutos. Cuela y mantenlo caliente.",
+   "En una cazuela, sofríe la cebolla y el ajo picados en el aceite a fuego medio durante 5 minutos.",
+   "Añade el arroz, nacáralo 2 minutos y riega con el vino hasta que se evapore.",
+   "Ve añadiendo el caldo poco a poco, removiendo, durante unos 16 minutos.",
+   "Incorpora las colas de gambas y cocina 2 minutos más, hasta que cambien de color.",
+   "Apaga el fuego, añade la mantequilla, la ralladura y un chorrito de zumo de limón. Remueve, espolvorea perejil y sirve enseguida."
+  ]
+ },
+ {
+  "name": "Ñoquis al gorgonzola",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 15,
+  "servings": 4,
+  "difficulty": 1,
+  "ingredients": [
+   "ñoqui",
+   "queso",
+   "nata",
+   "nuez"
+  ],
+  "lines": [
+   "800 g de ñoquis de patata frescos",
+   "150 g de gorgonzola",
+   "200 ml de nata para cocinar",
+   "40 g de nueces",
+   "20 g de parmesano rallado",
+   "Pimienta negra",
+   "Sal"
+  ],
+  "steps": [
+   "Pon a hervir abundante agua con sal en una olla grande.",
+   "Mientras, calienta la nata en una sartén a fuego bajo y añade el gorgonzola en trozos. Remueve 4 minutos hasta que se funda y quede una salsa lisa.",
+   "Trocea las nueces y tuéstalas 2 minutos en una sartén sin aceite.",
+   "Cuece los ñoquis en el agua hirviendo; cuando suban a la superficie (unos 2 minutos), sácalos con una espumadera.",
+   "Pásalos directamente a la sartén de la salsa con un par de cucharadas del agua de cocción y mezcla 1 minuto.",
+   "Sirve con las nueces, el parmesano y pimienta recién molida."
+  ]
+ },
+ {
+  "name": "Ñoquis a la sorrentina",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 30,
+  "servings": 4,
+  "difficulty": 1,
+  "ingredients": [
+   "ñoqui",
+   "tomate",
+   "queso",
+   "albahaca",
+   "ajo"
+  ],
+  "lines": [
+   "800 g de ñoquis de patata",
+   "800 g de tomate triturado",
+   "2 dientes de ajo",
+   "250 g de mozzarella",
+   "40 g de parmesano rallado",
+   "Unas hojas de albahaca",
+   "3 cucharadas de aceite de oliva",
+   "Sal"
+  ],
+  "steps": [
+   "Precalienta el horno a 220 °C con gratinador.",
+   "Dora los ajos laminados en el aceite 1 minuto, añade el tomate triturado y una pizca de sal y cocina a fuego medio 15 minutos. Añade la albahaca troceada al final.",
+   "Cuece los ñoquis en agua hirviendo con sal hasta que floten y escúrrelos.",
+   "Mezcla los ñoquis con la salsa y pásalos a una fuente de horno.",
+   "Reparte por encima la mozzarella en trozos y el parmesano.",
+   "Gratina 8-10 minutos, hasta que el queso burbujee y se dore. Sirve caliente."
+  ]
+ },
+ {
+  "name": "Lasaña de pollo y espinacas",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 75,
+  "servings": 6,
+  "difficulty": 2,
+  "ingredients": [
+   "pasta",
+   "pollo",
+   "espinaca",
+   "leche",
+   "queso",
+   "cebolla",
+   "mantequilla"
+  ],
+  "lines": [
+   "12 placas de lasaña precocidas",
+   "500 g de pechuga de pollo",
+   "300 g de espinacas frescas",
+   "1 cebolla",
+   "1 litro de leche",
+   "60 g de mantequilla",
+   "60 g de harina",
+   "150 g de queso rallado para gratinar",
+   "Nuez moscada",
+   "2 cucharadas de aceite de oliva",
+   "Sal y pimienta"
+  ],
+  "steps": [
+   "Pica la cebolla y el pollo en dados pequeños. Sofríe la cebolla en el aceite 5 minutos, añade el pollo salpimentado y cocina 6 minutos. Incorpora las espinacas y saltea 2 minutos hasta que reduzcan.",
+   "Para la bechamel, derrite la mantequilla, añade la harina y tuéstala 2 minutos. Vierte la leche poco a poco sin dejar de remover y cocina 8 minutos hasta que espese. Sazona con sal y nuez moscada.",
+   "Mezcla la mitad de la bechamel con el relleno de pollo.",
+   "Precalienta el horno a 190 °C. En una fuente, pon un poco de bechamel en la base y alterna capas de placas y relleno, terminando con placas.",
+   "Cubre con el resto de la bechamel y el queso rallado.",
+   "Hornea 30 minutos y gratina 5 minutos al final. Deja reposar 10 minutos antes de cortar."
+  ]
+ },
+ {
+  "name": "Orecchiette con brócoli",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 25,
+  "servings": 4,
+  "difficulty": 1,
+  "ingredients": [
+   "pasta",
+   "brócoli",
+   "anchoa",
+   "ajo",
+   "guindilla",
+   "queso"
+  ],
+  "lines": [
+   "400 g de orecchiette (o macarrones cortos)",
+   "1 brócoli grande",
+   "6 filetes de anchoa en aceite",
+   "3 dientes de ajo",
+   "1 guindilla seca",
+   "40 g de parmesano rallado",
+   "5 cucharadas de aceite de oliva",
+   "Sal"
+  ],
+  "steps": [
+   "Separa el brócoli en ramilletes pequeños. Pon a hervir agua con sal en una olla grande.",
+   "Cuece el brócoli 3 minutos, añade la pasta al mismo agua y cocina el tiempo que indique el paquete.",
+   "Mientras, calienta el aceite a fuego bajo con el ajo laminado y la guindilla. Añade las anchoas y aplástalas con una cuchara hasta que se deshagan, unos 3 minutos.",
+   "Escurre la pasta y el brócoli reservando un vaso del agua de cocción.",
+   "Echa la pasta en la sartén, añade un chorro del agua reservada y saltea 2 minutos, aplastando algo el brócoli para que haga salsa.",
+   "Sirve con parmesano rallado por encima."
+  ]
+ },
+ {
+  "name": "Penne alla vodka",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 25,
+  "servings": 4,
+  "difficulty": 1,
+  "ingredients": [
+   "pasta",
+   "tomate",
+   "nata",
+   "cebolla",
+   "vodka",
+   "queso"
+  ],
+  "lines": [
+   "400 g de penne",
+   "1 cebolla pequeña",
+   "2 dientes de ajo",
+   "3 cucharadas de concentrado de tomate",
+   "200 g de tomate triturado",
+   "60 ml de vodka",
+   "150 ml de nata para cocinar",
+   "40 g de parmesano rallado",
+   "2 cucharadas de aceite de oliva",
+   "Una pizca de guindilla en copos",
+   "Sal"
+  ],
+  "steps": [
+   "Cuece la pasta en abundante agua con sal según el paquete.",
+   "En una sartén grande, pocha la cebolla y el ajo picados en el aceite durante 5 minutos a fuego medio.",
+   "Añade el concentrado de tomate y la guindilla y remueve 2 minutos hasta que oscurezca un poco.",
+   "Vierte el vodka y deja que se evapore 1 minuto. Incorpora el tomate triturado y cocina 5 minutos.",
+   "Añade la nata, mezcla y cocina 2 minutos más a fuego bajo.",
+   "Escurre la pasta, mézclala con la salsa y el parmesano y añade un poco de agua de cocción si queda espesa."
+  ]
+ },
+ {
+  "name": "Espaguetis cacio e pepe",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 15,
+  "servings": 4,
+  "difficulty": 2,
+  "ingredients": [
+   "pasta",
+   "queso",
+   "pimienta"
+  ],
+  "lines": [
+   "400 g de espaguetis",
+   "150 g de queso pecorino o parmesano muy finamente rallado",
+   "2 cucharaditas de pimienta negra en grano",
+   "Sal"
+  ],
+  "steps": [
+   "Cuece los espaguetis en poca agua con poca sal (unos 2,5 litros), para que el agua quede bien almidonada.",
+   "Machaca la pimienta en grano y tuéstala 1 minuto en una sartén grande sin aceite.",
+   "En un bol, mezcla el queso con unas cucharadas de agua de cocción templada hasta formar una pasta cremosa.",
+   "Escurre los espaguetis 1 minuto antes de que estén al dente y pásalos a la sartén con la pimienta y un cazo de agua de cocción.",
+   "Aparta la sartén del fuego, añade la crema de queso y remueve enérgicamente 1-2 minutos, añadiendo más agua si hace falta, hasta obtener una salsa lisa.",
+   "Sirve inmediatamente con un poco más de pimienta."
+  ]
+ },
+ {
+  "name": "Pasta alla norma",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 35,
+  "servings": 4,
+  "difficulty": 1,
+  "ingredients": [
+   "pasta",
+   "berenjena",
+   "tomate",
+   "ajo",
+   "albahaca",
+   "queso"
+  ],
+  "lines": [
+   "400 g de macarrones o rigatoni",
+   "2 berenjenas",
+   "800 g de tomate triturado",
+   "2 dientes de ajo",
+   "Unas hojas de albahaca",
+   "80 g de queso ricotta salado o queso curado rallado",
+   "6 cucharadas de aceite de oliva",
+   "Sal"
+  ],
+  "steps": [
+   "Corta las berenjenas en dados de 2 cm, sálalas y déjalas en un colador 15 minutos. Sécalas con papel.",
+   "Fríe la berenjena en 4 cucharadas de aceite a fuego medio-alto, en tandas, unos 6 minutos hasta que esté dorada. Reserva.",
+   "En la misma sartén, dora el ajo laminado con el resto del aceite, añade el tomate y cocina 15 minutos a fuego medio.",
+   "Mientras, cuece la pasta en agua con sal según el paquete.",
+   "Añade a la salsa la mitad de la berenjena y la albahaca troceada. Mezcla con la pasta escurrida.",
+   "Sirve con el resto de la berenjena por encima y el queso rallado."
+  ]
+ },
+ {
+  "name": "Pasta con calabacín y limón",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 20,
+  "servings": 4,
+  "difficulty": 1,
+  "ingredients": [
+   "pasta",
+   "calabacín",
+   "limón",
+   "ajo",
+   "queso",
+   "menta"
+  ],
+  "lines": [
+   "400 g de espaguetis o linguine",
+   "2 calabacines",
+   "1 limón",
+   "2 dientes de ajo",
+   "50 g de parmesano rallado",
+   "Unas hojas de menta o albahaca",
+   "4 cucharadas de aceite de oliva",
+   "Sal y pimienta"
+  ],
+  "steps": [
+   "Pon a cocer la pasta en abundante agua con sal.",
+   "Ralla el calabacín con un rallador grueso o córtalo en bastones finos.",
+   "Calienta el aceite en una sartén grande con el ajo laminado 1 minuto, añade el calabacín y saltea a fuego fuerte 5 minutos con sal.",
+   "Añade la ralladura del limón y un chorro de su zumo.",
+   "Escurre la pasta reservando un vaso del agua y pásala a la sartén con un chorro de esa agua y el parmesano. Mezcla 1 minuto hasta que quede cremosa.",
+   "Sirve con la menta picada y pimienta negra."
+  ]
+ },
+ {
+  "name": "Pollo a la cazadora",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 60,
+  "servings": 4,
+  "difficulty": 2,
+  "ingredients": [
+   "pollo",
+   "tomate",
+   "pimiento",
+   "champiñón",
+   "cebolla",
+   "vino",
+   "aceituna"
+  ],
+  "lines": [
+   "1 pollo troceado (unos 1,5 kg)",
+   "1 cebolla",
+   "1 pimiento rojo",
+   "250 g de champiñones",
+   "2 dientes de ajo",
+   "400 g de tomate triturado",
+   "150 ml de vino tinto",
+   "50 g de aceitunas negras",
+   "1 ramita de romero",
+   "4 cucharadas de aceite de oliva",
+   "Sal y pimienta"
+  ],
+  "steps": [
+   "Salpimienta el pollo y dóralo en el aceite en una cazuela amplia a fuego medio-alto, unos 8 minutos. Retíralo.",
+   "En la misma cazuela, sofríe la cebolla, el pimiento en tiras y el ajo durante 8 minutos.",
+   "Añade los champiñones laminados y cocina 4 minutos.",
+   "Vierte el vino y deja reducir 2 minutos. Incorpora el tomate, el romero y el pollo.",
+   "Tapa y cocina a fuego suave 30 minutos, dando la vuelta al pollo a mitad.",
+   "Añade las aceitunas los últimos 5 minutos, ajusta de sal y sirve."
+  ]
+ },
+ {
+  "name": "Burritos de ternera",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 35,
+  "servings": 4,
+  "difficulty": 1,
+  "ingredients": [
+   "tortilla",
+   "carne picada",
+   "alubia",
+   "arroz",
+   "queso",
+   "pimiento",
+   "cebolla",
+   "comino"
+  ],
+  "lines": [
+   "4 tortillas de trigo grandes",
+   "400 g de carne picada de ternera",
+   "400 g de alubias rojas cocidas",
+   "150 g de arroz",
+   "1 cebolla",
+   "1 pimiento verde",
+   "1 cucharadita de comino molido",
+   "1 cucharadita de pimentón",
+   "100 g de queso rallado",
+   "2 cucharadas de aceite de oliva",
+   "Salsa picante o pico de gallo al gusto",
+   "Sal"
+  ],
+  "steps": [
+   "Cuece el arroz en agua con sal 15 minutos y escúrrelo.",
+   "Sofríe la cebolla y el pimiento picados en el aceite 6 minutos. Añade la carne, el comino, el pimentón y sal, y cocina 8 minutos desmenuzándola.",
+   "Incorpora las alubias escurridas y cocina 3 minutos más, aplastando algunas con el tenedor.",
+   "Calienta las tortillas 20 segundos por lado en una sartén seca para que sean flexibles.",
+   "Rellena cada tortilla con arroz, carne y queso, dobla los lados hacia dentro y enrolla bien apretado.",
+   "Dora los burritos en la sartén 2 minutos por cada lado con la unión hacia abajo y sirve con salsa."
+  ]
+ },
+ {
+  "name": "Tacos de carnitas",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 150,
+  "servings": 6,
+  "difficulty": 2,
+  "ingredients": [
+   "cerdo",
+   "naranja",
+   "tortilla",
+   "cebolla",
+   "cilantro",
+   "ajo",
+   "comino",
+   "limón"
+  ],
+  "lines": [
+   "1,2 kg de paleta o aguja de cerdo sin hueso",
+   "1 naranja",
+   "4 dientes de ajo",
+   "1 cebolla",
+   "1 cucharadita de comino",
+   "1 cucharadita de orégano",
+   "2 hojas de laurel",
+   "18 tortillas de maíz pequeñas",
+   "1 manojo de cilantro",
+   "2 limas o limones",
+   "2 cucharadas de manteca de cerdo o aceite",
+   "Sal"
+  ],
+  "steps": [
+   "Corta el cerdo en dados de 5 cm y sálalo bien.",
+   "Ponlo en una cazuela con el zumo de la naranja, la cáscara exprimida, los ajos, media cebolla, el comino, el orégano, el laurel y agua justa para cubrir.",
+   "Cuece a fuego suave sin tapar unas 2 horas, hasta que el líquido se evapore casi por completo y la carne esté muy tierna.",
+   "Retira la naranja y el laurel, añade la manteca y deja que la carne se dore en su grasa 10 minutos, removiendo y desmenuzándola.",
+   "Calienta las tortillas en una sartén seca 30 segundos por lado.",
+   "Sirve la carne sobre las tortillas con la otra media cebolla picada, cilantro y gajos de lima."
+  ]
+ },
+ {
+  "name": "Tacos de pescado",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 30,
+  "servings": 4,
+  "difficulty": 1,
+  "ingredients": [
+   "pescado blanco",
+   "tortilla",
+   "col",
+   "mayonesa",
+   "limón",
+   "cilantro",
+   "aguacate"
+  ],
+  "lines": [
+   "500 g de lomos de merluza o bacalao fresco",
+   "12 tortillas de maíz o trigo pequeñas",
+   "1/4 de col lombarda o blanca",
+   "1 aguacate",
+   "4 cucharadas de mayonesa",
+   "1 cucharadita de salsa picante",
+   "2 limas o limones",
+   "1 cucharadita de pimentón",
+   "1/2 cucharadita de comino",
+   "Cilantro fresco",
+   "3 cucharadas de aceite de oliva",
+   "Sal"
+  ],
+  "steps": [
+   "Corta la col en juliana muy fina y alíñala con el zumo de medio limón y sal.",
+   "Mezcla la mayonesa con la salsa picante y un chorrito de limón.",
+   "Corta el pescado en tiras, sazónalo con sal, pimentón y comino.",
+   "Dóralo en el aceite a fuego medio-alto 2-3 minutos por lado.",
+   "Calienta las tortillas en una sartén seca y lamina el aguacate.",
+   "Monta los tacos con col, pescado, aguacate, salsa y cilantro, y sirve con gajos de limón."
+  ]
+ },
+ {
+  "name": "Nachos gratinados",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 25,
+  "servings": 4,
+  "difficulty": 1,
+  "ingredients": [
+   "nacho",
+   "carne picada",
+   "alubia",
+   "queso",
+   "tomate",
+   "aguacate",
+   "cebolla"
+  ],
+  "lines": [
+   "200 g de nachos de maíz",
+   "300 g de carne picada",
+   "200 g de alubias rojas cocidas",
+   "1 cebolla",
+   "1 cucharadita de comino",
+   "1 cucharadita de pimentón",
+   "150 g de queso cheddar rallado",
+   "2 tomates",
+   "1 aguacate",
+   "Jalapeños en rodajas (opcional)",
+   "1 cucharada de aceite de oliva",
+   "Sal"
+  ],
+  "steps": [
+   "Precalienta el horno a 200 °C.",
+   "Sofríe la mitad de la cebolla picada en el aceite 4 minutos, añade la carne con el comino, el pimentón y sal y cocina 8 minutos. Incorpora las alubias.",
+   "Extiende los nachos en una bandeja de horno y reparte por encima la carne y el queso.",
+   "Hornea 8 minutos, hasta que el queso esté fundido.",
+   "Mientras, pica los tomates, el resto de la cebolla y el aguacate y mézclalos con sal y unas gotas de limón.",
+   "Sirve los nachos recién salidos del horno con el picadillo de tomate y aguacate y los jalapeños."
+  ]
+ },
+ {
+  "name": "Lomo saltado",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 35,
+  "servings": 4,
+  "difficulty": 2,
+  "ingredients": [
+   "ternera",
+   "patata",
+   "tomate",
+   "cebolla",
+   "salsa de soja",
+   "vinagre",
+   "cilantro",
+   "arroz"
+  ],
+  "lines": [
+   "600 g de solomillo o cadera de ternera",
+   "2 cebollas rojas",
+   "3 tomates firmes",
+   "4 patatas medianas",
+   "3 cucharadas de salsa de soja",
+   "2 cucharadas de vinagre de vino",
+   "2 dientes de ajo",
+   "1 ají amarillo o guindilla (opcional)",
+   "Cilantro picado",
+   "Aceite para freír",
+   "Arroz blanco para acompañar",
+   "Sal y pimienta"
+  ],
+  "steps": [
+   "Corta las patatas en bastones y fríelas en aceite a 170 °C unos 8 minutos hasta que estén doradas. Escurre y sala.",
+   "Corta la carne en tiras de 1 cm, salpimiéntala. Corta la cebolla en gajos gruesos y el tomate en gajos sin semillas.",
+   "Calienta una sartén grande o wok a fuego muy fuerte con 2 cucharadas de aceite y saltea la carne en dos tandas, 2 minutos cada una. Retírala.",
+   "En la misma sartén saltea el ajo picado, la cebolla y el ají 2 minutos; deben quedar crujientes.",
+   "Devuelve la carne, añade el tomate, la soja y el vinagre y saltea 1 minuto.",
+   "Apaga, mezcla con las patatas fritas y el cilantro y sirve enseguida con arroz blanco."
+  ]
+ },
+ {
+  "name": "Tinga de pollo",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 45,
+  "servings": 4,
+  "difficulty": 1,
+  "ingredients": [
+   "pollo",
+   "tomate",
+   "cebolla",
+   "chipotle",
+   "ajo",
+   "tortilla"
+  ],
+  "lines": [
+   "600 g de pechuga o contramuslo de pollo",
+   "2 cebollas",
+   "2 dientes de ajo",
+   "400 g de tomate triturado",
+   "2 chiles chipotle en adobo (o 1 cucharadita de pimentón picante)",
+   "1 cucharadita de orégano",
+   "1 hoja de laurel",
+   "2 cucharadas de aceite de oliva",
+   "Tortillas de maíz o tostadas para servir",
+   "Sal"
+  ],
+  "steps": [
+   "Cuece el pollo en agua con sal, media cebolla y el laurel durante 20 minutos. Deja templar y desmenúzalo. Reserva un vaso del caldo.",
+   "Tritura el tomate con los chipotles, el ajo y un poco del caldo hasta obtener una salsa fina.",
+   "Corta la cebolla restante en juliana y pochala en el aceite 8 minutos a fuego medio.",
+   "Añade la salsa y el orégano y cocina 5 minutos.",
+   "Incorpora el pollo desmenuzado y cocina 5 minutos más, hasta que absorba la salsa. Ajusta de sal.",
+   "Sirve sobre tortillas calientes o tostadas, con aguacate o nata agria si te gusta."
+  ]
+ },
+ {
+  "name": "Sopa de tortilla",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 35,
+  "servings": 4,
+  "difficulty": 1,
+  "ingredients": [
+   "tortilla",
+   "tomate",
+   "caldo",
+   "aguacate",
+   "queso",
+   "cebolla",
+   "ajo"
+  ],
+  "lines": [
+   "8 tortillas de maíz",
+   "3 tomates maduros",
+   "1/2 cebolla",
+   "2 dientes de ajo",
+   "1 litro de caldo de pollo",
+   "1 guindilla seca (opcional)",
+   "1 aguacate",
+   "100 g de queso fresco en dados",
+   "Nata agria o crema",
+   "Aceite para freír",
+   "Sal"
+  ],
+  "steps": [
+   "Corta las tortillas en tiras finas y fríelas en aceite a 180 °C 1-2 minutos hasta que estén crujientes. Escurre.",
+   "Tritura los tomates con la cebolla, el ajo y la guindilla.",
+   "Calienta 1 cucharada de aceite en una olla y fríe el triturado 5 minutos a fuego medio.",
+   "Añade el caldo, lleva a ebullición y cocina 15 minutos a fuego suave. Ajusta de sal.",
+   "Reparte las tiras de tortilla en los platos y vierte la sopa caliente por encima.",
+   "Termina con dados de aguacate, queso fresco y una cucharada de nata agria."
+  ]
+ },
+ {
+  "name": "Ropa vieja",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 150,
+  "servings": 6,
+  "difficulty": 2,
+  "ingredients": [
+   "ternera",
+   "pimiento",
+   "cebolla",
+   "tomate",
+   "ajo",
+   "comino",
+   "vino",
+   "arroz"
+  ],
+  "lines": [
+   "1 kg de falda de ternera",
+   "1 hoja de laurel",
+   "1 cebolla grande",
+   "1 pimiento rojo",
+   "1 pimiento verde",
+   "3 dientes de ajo",
+   "400 g de tomate triturado",
+   "100 ml de vino blanco",
+   "1 cucharadita de comino",
+   "1 cucharadita de orégano",
+   "3 cucharadas de aceite de oliva",
+   "Arroz blanco para acompañar",
+   "Sal y pimienta"
+  ],
+  "steps": [
+   "Cuece la falda en agua con sal y el laurel a fuego suave durante 1 hora y 30 minutos, hasta que se deshaga. Reserva 250 ml del caldo.",
+   "Deja templar la carne y desmenúzala en hebras con dos tenedores.",
+   "Sofríe la cebolla y los pimientos en tiras con el ajo picado en el aceite durante 10 minutos.",
+   "Añade el comino y el orégano, riega con el vino y deja evaporar 2 minutos. Incorpora el tomate y cocina 10 minutos.",
+   "Agrega la carne y el caldo reservado y cocina a fuego suave 20 minutos, hasta que la salsa espese. Salpimienta.",
+   "Sirve con arroz blanco y, si quieres, plátano frito."
+  ]
+ },
+ {
+  "name": "Pad thai",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 30,
+  "servings": 4,
+  "difficulty": 2,
+  "ingredients": [
+   "fideo de arroz",
+   "gambas",
+   "huevo",
+   "cacahuete",
+   "brote de soja",
+   "salsa de soja",
+   "limón",
+   "cebolleta"
+  ],
+  "lines": [
+   "250 g de fideos de arroz planos",
+   "300 g de gambas peladas",
+   "2 huevos",
+   "150 g de brotes de soja",
+   "3 cebolletas",
+   "2 dientes de ajo",
+   "50 g de cacahuetes tostados",
+   "3 cucharadas de salsa de soja",
+   "2 cucharadas de salsa de pescado (o más soja)",
+   "2 cucharadas de azúcar moreno",
+   "2 cucharadas de zumo de lima o limón",
+   "1 cucharada de ketchup",
+   "3 cucharadas de aceite de girasol"
+  ],
+  "steps": [
+   "Remoja los fideos en agua caliente 10 minutos (o lo que indique el paquete) y escúrrelos.",
+   "Mezcla la soja, la salsa de pescado, el azúcar, el zumo de lima y el ketchup en un bol.",
+   "Calienta un wok a fuego fuerte con el aceite, saltea el ajo picado 30 segundos y añade las gambas 2 minutos.",
+   "Aparta todo a un lado, echa los huevos batidos y revuélvelos 1 minuto.",
+   "Añade los fideos y la salsa y saltea 2-3 minutos hasta que se impregnen. Incorpora los brotes de soja y la cebolleta en trozos y saltea 1 minuto más.",
+   "Sirve con los cacahuetes picados por encima y gajos de lima."
+  ]
+ },
+ {
+  "name": "Pollo teriyaki",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 25,
+  "servings": 4,
+  "difficulty": 1,
+  "ingredients": [
+   "pollo",
+   "salsa de soja",
+   "miel",
+   "jengibre",
+   "ajo",
+   "sésamo",
+   "arroz"
+  ],
+  "lines": [
+   "600 g de contramuslos de pollo deshuesados",
+   "80 ml de salsa de soja",
+   "2 cucharadas de miel",
+   "2 cucharadas de vino blanco o mirin",
+   "1 cucharadita de jengibre rallado",
+   "1 diente de ajo rallado",
+   "1 cucharadita de maicena",
+   "1 cucharada de aceite de girasol",
+   "Sésamo tostado",
+   "1 cebolleta",
+   "Arroz blanco para acompañar"
+  ],
+  "steps": [
+   "Mezcla la soja, la miel, el vino, el jengibre y el ajo. Disuelve la maicena en 2 cucharadas de agua fría.",
+   "Corta el pollo en trozos grandes y dóralo en el aceite a fuego medio-alto, con la piel o la parte lisa hacia abajo, 5 minutos por cada lado.",
+   "Retira la grasa sobrante de la sartén con papel de cocina.",
+   "Vierte la salsa y cocina 3 minutos dando la vuelta al pollo para que se glasee.",
+   "Añade la maicena disuelta y cocina 1 minuto más hasta que la salsa esté brillante y espesa.",
+   "Sirve sobre arroz blanco con sésamo y cebolleta picada."
+  ]
+ },
+ {
+  "name": "Ramen casero",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 50,
+  "servings": 4,
+  "difficulty": 2,
+  "ingredients": [
+   "fideo chino",
+   "caldo",
+   "cerdo",
+   "huevo",
+   "salsa de soja",
+   "jengibre",
+   "ajo",
+   "cebolleta",
+   "champiñón"
+  ],
+  "lines": [
+   "400 g de fideos ramen o fideos chinos de trigo",
+   "1,5 litros de caldo de pollo",
+   "400 g de panceta o lomo de cerdo",
+   "4 huevos",
+   "4 cucharadas de salsa de soja",
+   "1 cucharada de miso (opcional)",
+   "1 trozo de jengibre de 3 cm",
+   "3 dientes de ajo",
+   "150 g de champiñones o shiitake",
+   "3 cebolletas",
+   "1 cucharadita de aceite de sésamo",
+   "1 hoja de alga nori (opcional)"
+  ],
+  "steps": [
+   "Cuece los huevos 6 minutos y medio en agua hirviendo, pásalos a agua con hielo, pélalos y déjalos en un bol con 2 cucharadas de soja y 4 de agua al menos 20 minutos.",
+   "Lleva el caldo a ebullición con el jengibre en rodajas y el ajo machacado y cuece a fuego suave 20 minutos. Cuela.",
+   "Corta el cerdo en lonchas finas y dóralo en una sartén a fuego fuerte 2-3 minutos por lado. Reserva.",
+   "Añade al caldo el resto de la soja, el miso, el aceite de sésamo y los champiñones laminados y cocina 5 minutos.",
+   "Cuece los fideos aparte según el paquete y repártelos en cuencos.",
+   "Vierte el caldo caliente, coloca el cerdo, medio huevo marinado, la cebolleta picada y la nori, y sirve al momento."
+  ]
+ },
+ {
+  "name": "Nasi goreng",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 25,
+  "servings": 4,
+  "difficulty": 1,
+  "ingredients": [
+   "arroz",
+   "pollo",
+   "huevo",
+   "salsa de soja",
+   "cebolla",
+   "ajo",
+   "guindilla",
+   "pepino"
+  ],
+  "lines": [
+   "600 g de arroz cocido del día anterior",
+   "300 g de pechuga de pollo",
+   "4 huevos",
+   "1 cebolla",
+   "2 dientes de ajo",
+   "1 guindilla fresca",
+   "3 cucharadas de salsa de soja dulce (o soja con 1 cucharada de miel)",
+   "1 cucharada de ketchup",
+   "3 cucharadas de aceite de girasol",
+   "1 pepino",
+   "2 tomates",
+   "Sal"
+  ],
+  "steps": [
+   "Pica la cebolla, el ajo y la guindilla. Corta el pollo en dados pequeños.",
+   "Calienta 2 cucharadas de aceite en un wok a fuego fuerte y saltea la cebolla, el ajo y la guindilla 2 minutos.",
+   "Añade el pollo y saltea 5 minutos hasta que esté dorado.",
+   "Incorpora el arroz frío, la soja dulce y el ketchup y saltea 4 minutos, removiendo para que se dore sin pegarse.",
+   "Mientras, fríe los huevos en otra sartén con el resto del aceite.",
+   "Sirve el arroz con un huevo frito encima y rodajas de pepino y tomate al lado."
+  ]
+ },
+ {
+  "name": "Ternera con brócoli",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 25,
+  "servings": 4,
+  "difficulty": 1,
+  "ingredients": [
+   "ternera",
+   "brócoli",
+   "salsa de soja",
+   "ajo",
+   "jengibre",
+   "maicena",
+   "arroz"
+  ],
+  "lines": [
+   "500 g de filetes de ternera (cadera o babilla)",
+   "1 brócoli grande",
+   "4 cucharadas de salsa de soja",
+   "1 cucharada de salsa de ostras (opcional)",
+   "1 cucharadita de azúcar",
+   "2 cucharaditas de maicena",
+   "2 dientes de ajo",
+   "1 trozo de jengibre de 2 cm",
+   "3 cucharadas de aceite de girasol",
+   "Arroz blanco para acompañar"
+  ],
+  "steps": [
+   "Corta la ternera en tiras finas y mézclala con 1 cucharada de soja y 1 cucharadita de maicena. Deja 10 minutos.",
+   "Mezcla el resto de la soja, la salsa de ostras, el azúcar, la otra cucharadita de maicena y 100 ml de agua.",
+   "Separa el brócoli en ramilletes y escáldalos 2 minutos en agua hirviendo. Escurre.",
+   "Calienta el wok a fuego muy fuerte con 2 cucharadas de aceite y saltea la carne 2 minutos en una sola capa. Retírala.",
+   "Añade el resto del aceite, el ajo y el jengibre picados 30 segundos, y el brócoli 2 minutos.",
+   "Devuelve la carne, vierte la salsa y saltea 1 minuto hasta que espese. Sirve con arroz."
+  ]
+ },
+ {
+  "name": "Pollo kung pao",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 25,
+  "servings": 4,
+  "difficulty": 2,
+  "ingredients": [
+   "pollo",
+   "cacahuete",
+   "pimiento",
+   "guindilla",
+   "salsa de soja",
+   "ajo",
+   "jengibre",
+   "cebolleta"
+  ],
+  "lines": [
+   "600 g de pechuga de pollo",
+   "80 g de cacahuetes tostados sin sal",
+   "1 pimiento rojo",
+   "6 guindillas secas",
+   "3 cebolletas",
+   "3 dientes de ajo",
+   "1 trozo de jengibre de 2 cm",
+   "4 cucharadas de salsa de soja",
+   "1 cucharada de vinagre de arroz o de manzana",
+   "1 cucharada de azúcar",
+   "2 cucharaditas de maicena",
+   "3 cucharadas de aceite de girasol"
+  ],
+  "steps": [
+   "Corta el pollo en dados de 2 cm y mézclalo con 1 cucharada de soja y 1 cucharadita de maicena.",
+   "Prepara la salsa con el resto de la soja, el vinagre, el azúcar, la otra cucharadita de maicena y 60 ml de agua.",
+   "Calienta el wok a fuego fuerte con el aceite y saltea las guindillas partidas 30 segundos, sin que se quemen.",
+   "Añade el pollo y saltea 5 minutos hasta que esté dorado.",
+   "Incorpora el pimiento en dados, el ajo y el jengibre picados y la parte blanca de la cebolleta, y saltea 2 minutos.",
+   "Vierte la salsa, añade los cacahuetes y cocina 1 minuto hasta que se glasee. Sirve con la parte verde de la cebolleta y arroz blanco."
+  ]
+ },
+ {
+  "name": "Curry verde tailandés",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 30,
+  "servings": 4,
+  "difficulty": 1,
+  "ingredients": [
+   "pollo",
+   "leche de coco",
+   "curry",
+   "calabacín",
+   "judía verde",
+   "albahaca",
+   "arroz"
+  ],
+  "lines": [
+   "600 g de pechuga de pollo",
+   "400 ml de leche de coco",
+   "2-3 cucharadas de pasta de curry verde",
+   "1 calabacín",
+   "150 g de judías verdes",
+   "1 pimiento rojo",
+   "1 cucharada de salsa de pescado o soja",
+   "1 cucharadita de azúcar",
+   "Unas hojas de albahaca",
+   "1 cucharada de aceite de girasol",
+   "Arroz jazmín para acompañar"
+  ],
+  "steps": [
+   "Corta el pollo en tiras, el calabacín en medias lunas, el pimiento en tiras y las judías en trozos de 3 cm.",
+   "Calienta el aceite en una cazuela y fríe la pasta de curry 1 minuto a fuego medio, removiendo.",
+   "Añade la mitad de la leche de coco y cocina 2 minutos hasta que se separe un poco el aceite.",
+   "Incorpora el pollo y cocina 4 minutos. Añade el resto de la leche de coco, las verduras, la salsa de pescado y el azúcar.",
+   "Cocina a fuego suave 10 minutos, hasta que el pollo esté hecho y las verduras tiernas pero firmes.",
+   "Añade la albahaca al final y sirve con arroz jazmín."
+  ]
+ },
+ {
+  "name": "Dal de lentejas rojas",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 35,
+  "servings": 4,
+  "difficulty": 1,
+  "ingredients": [
+   "lenteja",
+   "tomate",
+   "cebolla",
+   "ajo",
+   "jengibre",
+   "cúrcuma",
+   "comino",
+   "leche de coco"
+  ],
+  "lines": [
+   "300 g de lentejas rojas",
+   "1 cebolla",
+   "3 dientes de ajo",
+   "1 trozo de jengibre de 3 cm",
+   "2 tomates",
+   "1 cucharadita de cúrcuma",
+   "1 cucharadita de comino en grano o molido",
+   "1 cucharadita de garam masala o curry",
+   "200 ml de leche de coco",
+   "750 ml de agua",
+   "2 cucharadas de aceite",
+   "Cilantro y limón para servir",
+   "Sal"
+  ],
+  "steps": [
+   "Lava las lentejas en un colador hasta que el agua salga clara.",
+   "Calienta el aceite en una cazuela y tuesta el comino 30 segundos. Añade la cebolla picada y pocha 6 minutos.",
+   "Incorpora el ajo y el jengibre rallados, la cúrcuma y el garam masala y remueve 1 minuto.",
+   "Añade los tomates picados y cocina 3 minutos. Agrega las lentejas y el agua.",
+   "Cuece a fuego suave 20 minutos, removiendo de vez en cuando, hasta que las lentejas se deshagan. Añade la leche de coco y sal y cocina 3 minutos más.",
+   "Sirve con cilantro picado, un chorrito de limón y arroz basmati o pan naan."
+  ]
+ },
+ {
+  "name": "Gyozas de cerdo",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 50,
+  "servings": 4,
+  "difficulty": 2,
+  "ingredients": [
+   "oblea de gyoza",
+   "carne picada",
+   "col",
+   "jengibre",
+   "ajo",
+   "salsa de soja",
+   "cebolleta"
+  ],
+  "lines": [
+   "30 obleas para gyozas",
+   "300 g de carne picada de cerdo",
+   "150 g de col china o col blanca",
+   "2 cebolletas",
+   "1 diente de ajo",
+   "1 cucharadita de jengibre rallado",
+   "2 cucharadas de salsa de soja",
+   "1 cucharadita de aceite de sésamo",
+   "2 cucharadas de aceite de girasol",
+   "100 ml de agua",
+   "Para la salsa: 3 cucharadas de soja y 1 de vinagre de arroz"
+  ],
+  "steps": [
+   "Pica muy fina la col, sálala y déjala 10 minutos. Escúrrela apretando para quitarle el agua.",
+   "Mezcla la carne con la col, la cebolleta picada, el ajo, el jengibre, la soja y el aceite de sésamo.",
+   "Pon una cucharadita de relleno en el centro de cada oblea, moja el borde con agua, dóblala por la mitad y haz pliegues para cerrarla.",
+   "Calienta el aceite en una sartén antiadherente con tapa y coloca las gyozas con la base plana hacia abajo. Dóralas 2 minutos a fuego medio.",
+   "Vierte el agua, tapa enseguida y cocina 6 minutos al vapor.",
+   "Destapa y deja 1-2 minutos más hasta que se evapore el agua y la base quede crujiente. Sirve con la salsa de soja y vinagre."
+  ]
+ },
+ {
+  "name": "Yakisoba",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 25,
+  "servings": 4,
+  "difficulty": 1,
+  "ingredients": [
+   "fideo chino",
+   "cerdo",
+   "col",
+   "zanahoria",
+   "cebolla",
+   "salsa de soja",
+   "pimiento"
+  ],
+  "lines": [
+   "400 g de fideos yakisoba o fideos chinos de trigo",
+   "250 g de lomo de cerdo o panceta en tiras",
+   "1/4 de col",
+   "1 zanahoria",
+   "1 cebolla",
+   "1/2 pimiento verde",
+   "3 cucharadas de salsa de soja",
+   "2 cucharadas de salsa Worcestershire",
+   "1 cucharada de ketchup",
+   "1 cucharadita de azúcar",
+   "2 cucharadas de aceite de girasol",
+   "Sésamo y cebolleta para servir"
+  ],
+  "steps": [
+   "Cuece los fideos según el paquete, escúrrelos y pásalos por agua fría.",
+   "Mezcla la soja, la Worcestershire, el ketchup y el azúcar.",
+   "Corta la col en tiras, la zanahoria en bastones finos, la cebolla en juliana y el pimiento en tiras.",
+   "Calienta el wok a fuego fuerte con el aceite y saltea el cerdo 3 minutos. Añade la cebolla y la zanahoria y saltea 2 minutos.",
+   "Agrega la col y el pimiento y saltea 2 minutos más.",
+   "Incorpora los fideos y la salsa y saltea 2 minutos hasta que todo esté bien mezclado. Sirve con sésamo y cebolleta."
+  ]
+ },
+ {
+  "name": "Bibimbap",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 45,
+  "servings": 4,
+  "difficulty": 2,
+  "ingredients": [
+   "arroz",
+   "ternera",
+   "huevo",
+   "espinaca",
+   "zanahoria",
+   "champiñón",
+   "salsa de soja",
+   "sésamo"
+  ],
+  "lines": [
+   "300 g de arroz redondo",
+   "300 g de carne picada o filetes finos de ternera",
+   "4 huevos",
+   "200 g de espinacas",
+   "2 zanahorias",
+   "200 g de champiñones",
+   "1 pepino",
+   "4 cucharadas de salsa de soja",
+   "1 cucharada de miel",
+   "2 dientes de ajo",
+   "2 cucharaditas de aceite de sésamo",
+   "2 cucharadas de salsa picante (sriracha o gochujang)",
+   "2 cucharadas de aceite de girasol",
+   "Sésamo tostado"
+  ],
+  "steps": [
+   "Cuece el arroz en el doble de agua 15 minutos y deja reposar tapado.",
+   "Marina la carne 10 minutos con 3 cucharadas de soja, la miel, un ajo rallado y 1 cucharadita de aceite de sésamo. Saltéala a fuego fuerte 4 minutos.",
+   "Saltea por separado, con un poco de aceite y sal, las espinacas con el otro ajo (1 minuto), la zanahoria en bastones (3 minutos) y los champiñones laminados (4 minutos).",
+   "Corta el pepino en bastones finos y alíñalo con la soja restante y el resto del aceite de sésamo.",
+   "Fríe los huevos dejando la yema líquida.",
+   "Reparte el arroz en cuencos, coloca encima cada ingrediente por secciones y el huevo en el centro. Sirve con salsa picante y sésamo, y mézclalo todo al comer."
+  ]
+ },
+ {
+  "name": "Pollo satay",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 40,
+  "servings": 4,
+  "difficulty": 1,
+  "ingredients": [
+   "pollo",
+   "crema de cacahuete",
+   "leche de coco",
+   "salsa de soja",
+   "curry",
+   "limón",
+   "ajo"
+  ],
+  "lines": [
+   "600 g de pechuga de pollo",
+   "3 cucharadas de salsa de soja",
+   "1 cucharadita de curry en polvo",
+   "1 cucharadita de cúrcuma",
+   "1 diente de ajo",
+   "1 cucharada de miel",
+   "Para la salsa: 4 cucharadas de crema de cacahuete",
+   "200 ml de leche de coco",
+   "1 cucharada de salsa de soja",
+   "1 cucharadita de salsa picante",
+   "Zumo de 1 lima o limón",
+   "Brochetas de madera"
+  ],
+  "steps": [
+   "Remoja las brochetas en agua 20 minutos para que no se quemen.",
+   "Corta el pollo en tiras largas y marínalo 15 minutos con la soja, el curry, la cúrcuma, el ajo rallado y la miel.",
+   "Ensarta el pollo en las brochetas.",
+   "Para la salsa, calienta la leche de coco con la crema de cacahuete, la soja y la salsa picante a fuego bajo 4 minutos, removiendo hasta que esté lisa. Añade el zumo de lima.",
+   "Cocina las brochetas en una plancha o sartén muy caliente 3-4 minutos por cada lado, hasta que estén doradas.",
+   "Sirve con la salsa templada, arroz y pepino en rodajas."
+  ]
+ },
+ {
+  "name": "Cuscús de pollo y verduras",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 50,
+  "servings": 4,
+  "difficulty": 1,
+  "ingredients": [
+   "cuscús",
+   "pollo",
+   "zanahoria",
+   "calabacín",
+   "garbanzo",
+   "cebolla",
+   "caldo",
+   "comino"
+  ],
+  "lines": [
+   "300 g de cuscús",
+   "4 contramuslos de pollo",
+   "2 zanahorias",
+   "1 calabacín",
+   "1 cebolla",
+   "400 g de garbanzos cocidos",
+   "1 tomate",
+   "1 cucharadita de comino",
+   "1 cucharadita de cúrcuma",
+   "1/2 cucharadita de canela",
+   "1 litro de caldo de pollo",
+   "30 g de mantequilla",
+   "3 cucharadas de aceite de oliva",
+   "Sal y pimienta"
+  ],
+  "steps": [
+   "Dora el pollo salpimentado en el aceite en una olla 6 minutos. Añade la cebolla picada y el tomate rallado y sofríe 5 minutos.",
+   "Incorpora las especias, remueve 1 minuto y añade 800 ml del caldo. Cuece tapado 15 minutos.",
+   "Añade la zanahoria en trozos grandes y cocina 10 minutos. Agrega el calabacín y los garbanzos y cocina 8 minutos más.",
+   "Mientras, calienta los 200 ml restantes de caldo (completa con caldo del guiso si hace falta hasta 300 ml) y viértelo sobre el cuscús en un bol con la mantequilla. Tapa y deja 5 minutos.",
+   "Desgrana el cuscús con un tenedor.",
+   "Sirve el cuscús con el pollo y las verduras por encima y riega con el caldo del guiso."
+  ]
+ },
+ {
+  "name": "Hummus con carne especiada",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 25,
+  "servings": 4,
+  "difficulty": 1,
+  "ingredients": [
+   "garbanzo",
+   "tahini",
+   "carne picada",
+   "piñón",
+   "limón",
+   "ajo",
+   "comino",
+   "pan"
+  ],
+  "lines": [
+   "400 g de garbanzos cocidos",
+   "3 cucharadas de tahini",
+   "1 limón",
+   "1 diente de ajo",
+   "300 g de carne picada de cordero o ternera",
+   "1/2 cebolla",
+   "1 cucharadita de comino",
+   "1/2 cucharadita de canela",
+   "1 cucharadita de pimentón",
+   "30 g de piñones",
+   "4 cucharadas de aceite de oliva",
+   "Perejil picado",
+   "Pan de pita para acompañar",
+   "Sal"
+  ],
+  "steps": [
+   "Tritura los garbanzos escurridos con el tahini, el zumo del limón, el ajo, 2 cucharadas de aceite, sal y 4-5 cucharadas de agua fría hasta que quede muy cremoso.",
+   "Tuesta los piñones en una sartén sin aceite 2 minutos y resérvalos.",
+   "En la misma sartén, pocha la cebolla picada con el resto del aceite 4 minutos.",
+   "Añade la carne, el comino, la canela, el pimentón y sal y cocina 6-8 minutos hasta que se dore.",
+   "Extiende el hummus en una fuente formando un hueco en el centro.",
+   "Coloca la carne caliente en el centro, añade los piñones, el perejil y un hilo de aceite. Sirve con pan de pita caliente."
+  ]
+ },
+ {
+  "name": "Kofta de cordero",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 35,
+  "servings": 4,
+  "difficulty": 1,
+  "ingredients": [
+   "carne picada",
+   "cebolla",
+   "perejil",
+   "comino",
+   "yogur",
+   "ajo",
+   "pepino"
+  ],
+  "lines": [
+   "600 g de carne picada de cordero (o mezcla de cordero y ternera)",
+   "1 cebolla pequeña",
+   "1 manojo de perejil",
+   "2 dientes de ajo",
+   "1 cucharadita de comino",
+   "1 cucharadita de pimentón",
+   "1/2 cucharadita de canela",
+   "250 g de yogur griego",
+   "1/2 pepino",
+   "Hojas de menta",
+   "1 cucharada de aceite de oliva",
+   "Sal y pimienta"
+  ],
+  "steps": [
+   "Ralla la cebolla y escúrrela bien. Pica el perejil y un diente de ajo.",
+   "Mezcla la carne con la cebolla, el perejil, el ajo, las especias, sal y pimienta. Amasa 2 minutos.",
+   "Forma 12 cilindros alargados alrededor de brochetas o a mano y refrigéralos 10 minutos.",
+   "Para la salsa, mezcla el yogur con el pepino rallado y escurrido, el otro ajo rallado, la menta picada y sal.",
+   "Cocina las koftas en una plancha o sartén con el aceite a fuego medio-alto, 8-10 minutos en total, girándolas para que se doren por todos lados.",
+   "Sirve con la salsa de yogur, pan de pita y ensalada de tomate y cebolla."
+  ]
+ },
+ {
+  "name": "Tajín de pollo",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 60,
+  "servings": 4,
+  "difficulty": 2,
+  "ingredients": [
+   "pollo",
+   "limón",
+   "aceituna",
+   "cebolla",
+   "ajo",
+   "jengibre",
+   "cúrcuma",
+   "cilantro"
+  ],
+  "lines": [
+   "1 pollo troceado (unos 1,5 kg)",
+   "2 cebollas",
+   "3 dientes de ajo",
+   "1 limón en conserva o 1 limón fresco",
+   "100 g de aceitunas verdes",
+   "1 cucharadita de jengibre molido",
+   "1 cucharadita de cúrcuma",
+   "1 cucharadita de comino",
+   "1 pizca de azafrán",
+   "250 ml de caldo de pollo",
+   "1 manojo de cilantro",
+   "4 cucharadas de aceite de oliva",
+   "Sal y pimienta"
+  ],
+  "steps": [
+   "Mezcla las especias con el ajo picado, 2 cucharadas de aceite y sal, y unta el pollo. Deja reposar 15 minutos.",
+   "Dora el pollo en el resto del aceite en una cazuela amplia 6 minutos y retíralo.",
+   "Pocha las cebollas en juliana en la misma cazuela 8 minutos.",
+   "Devuelve el pollo, vierte el caldo con el azafrán, tapa y cocina a fuego suave 30 minutos.",
+   "Añade el limón en cuartos (si es fresco, en rodajas finas) y las aceitunas y cocina 10 minutos más sin tapar para que la salsa reduzca.",
+   "Sirve con cilantro picado y pan o cuscús."
+  ]
+ },
+ {
+  "name": "Souvlaki de cerdo",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 30,
+  "servings": 4,
+  "difficulty": 1,
+  "ingredients": [
+   "cerdo",
+   "limón",
+   "orégano",
+   "ajo",
+   "pan de pita",
+   "tomate",
+   "cebolla",
+   "yogur"
+  ],
+  "lines": [
+   "700 g de lomo o aguja de cerdo",
+   "1 limón",
+   "2 dientes de ajo",
+   "2 cucharaditas de orégano seco",
+   "4 cucharadas de aceite de oliva",
+   "4 panes de pita",
+   "2 tomates",
+   "1 cebolla morada",
+   "200 g de tzatziki o yogur griego con ajo",
+   "Brochetas",
+   "Sal y pimienta"
+  ],
+  "steps": [
+   "Corta el cerdo en dados de 3 cm.",
+   "Marínalo al menos 15 minutos con el zumo del limón, el ajo picado, el orégano, el aceite, sal y pimienta.",
+   "Ensarta los dados en las brochetas (si son de madera, remójalas antes 20 minutos).",
+   "Cocina en una plancha o barbacoa muy caliente 10-12 minutos, girándolas para dorarlas por todos lados.",
+   "Calienta los panes de pita 1 minuto por lado en la plancha.",
+   "Sirve las brochetas sobre la pita con tomate en dados, cebolla en aros y tzatziki."
+  ]
+ },
+ {
+  "name": "Shawarma de pollo",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 45,
+  "servings": 4,
+  "difficulty": 1,
+  "ingredients": [
+   "pollo",
+   "pan de pita",
+   "yogur",
+   "ajo",
+   "limón",
+   "comino",
+   "pimentón",
+   "lechuga"
+  ],
+  "lines": [
+   "700 g de contramuslos de pollo deshuesados",
+   "1 cucharadita de comino",
+   "1 cucharadita de pimentón",
+   "1/2 cucharadita de cúrcuma",
+   "1/2 cucharadita de canela",
+   "2 dientes de ajo",
+   "1 limón",
+   "3 cucharadas de aceite de oliva",
+   "4 panes de pita grandes",
+   "200 g de yogur griego",
+   "Lechuga, tomate y cebolla morada",
+   "Sal"
+  ],
+  "steps": [
+   "Mezcla las especias, un ajo rallado, el zumo de medio limón, el aceite y sal. Unta el pollo y deja marinar 20 minutos (o toda la noche en la nevera).",
+   "Precalienta el horno a 220 °C. Extiende el pollo en una bandeja y hornea 20-25 minutos, hasta que esté dorado por los bordes.",
+   "Mientras, mezcla el yogur con el otro ajo rallado, el zumo del resto del limón y sal.",
+   "Corta el pollo en tiras finas y dóralas 2 minutos en una sartén muy caliente para que queden tostadas.",
+   "Calienta los panes de pita.",
+   "Rellena cada pita con lechuga, tomate, cebolla, pollo y salsa de yogur, enróllala y sirve."
+  ]
+ },
+ {
+  "name": "Harira",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 60,
+  "servings": 6,
+  "difficulty": 2,
+  "ingredients": [
+   "garbanzo",
+   "lenteja",
+   "tomate",
+   "cordero",
+   "cebolla",
+   "apio",
+   "cilantro",
+   "fideo"
+  ],
+  "lines": [
+   "300 g de carne de cordero o ternera en dados pequeños",
+   "400 g de garbanzos cocidos",
+   "100 g de lentejas pardinas",
+   "1 cebolla",
+   "2 ramas de apio",
+   "400 g de tomate triturado",
+   "1 cucharadita de jengibre molido",
+   "1 cucharadita de cúrcuma",
+   "1/2 cucharadita de canela",
+   "50 g de fideos finos",
+   "1 manojo de cilantro y perejil",
+   "1,5 litros de agua o caldo",
+   "2 cucharadas de aceite de oliva",
+   "1 limón",
+   "Sal y pimienta"
+  ],
+  "steps": [
+   "Rehoga la carne en el aceite en una olla 5 minutos. Añade la cebolla y el apio picados y cocina 5 minutos más.",
+   "Incorpora las especias, remueve 1 minuto y añade el tomate. Cocina 5 minutos.",
+   "Vierte el agua o el caldo, añade las lentejas lavadas y la mitad de las hierbas picadas y cuece tapado a fuego suave 30 minutos.",
+   "Agrega los garbanzos escurridos y los fideos y cocina 6 minutos más.",
+   "Ajusta de sal y pimienta y añade el resto de las hierbas.",
+   "Sirve bien caliente con gajos de limón."
+  ]
+ },
+ {
+  "name": "Mac and cheese",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 35,
+  "servings": 4,
+  "difficulty": 1,
+  "ingredients": [
+   "pasta",
+   "queso",
+   "leche",
+   "mantequilla",
+   "pan rallado",
+   "mostaza"
+  ],
+  "lines": [
+   "350 g de macarrones cortos (coditos)",
+   "40 g de mantequilla",
+   "40 g de harina",
+   "600 ml de leche",
+   "200 g de queso cheddar rallado",
+   "50 g de queso emmental rallado",
+   "1 cucharadita de mostaza",
+   "30 g de pan rallado",
+   "Nuez moscada",
+   "Sal y pimienta"
+  ],
+  "steps": [
+   "Precalienta el horno a 200 °C. Cuece la pasta 2 minutos menos de lo que indique el paquete y escúrrela.",
+   "Derrite la mantequilla en un cazo, añade la harina y remueve 1 minuto.",
+   "Vierte la leche poco a poco sin dejar de remover y cocina 6 minutos hasta que espese.",
+   "Fuera del fuego, añade la mostaza, el cheddar y la mitad del emmental y remueve hasta que se fundan. Sazona con sal, pimienta y nuez moscada.",
+   "Mezcla la salsa con la pasta, pásala a una fuente y cubre con el resto del emmental y el pan rallado.",
+   "Hornea 15 minutos, hasta que la superficie esté dorada y crujiente."
+  ]
+ },
+ {
+  "name": "Quiche lorraine",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 60,
+  "servings": 6,
+  "difficulty": 2,
+  "ingredients": [
+   "masa quebrada",
+   "beicon",
+   "huevo",
+   "nata",
+   "queso",
+   "nuez moscada"
+  ],
+  "lines": [
+   "1 lámina de masa quebrada",
+   "200 g de beicon en tiras",
+   "4 huevos",
+   "300 ml de nata para cocinar",
+   "100 ml de leche",
+   "100 g de queso emmental o gruyer rallado",
+   "Nuez moscada",
+   "Sal y pimienta"
+  ],
+  "steps": [
+   "Precalienta el horno a 190 °C. Forra un molde de tarta de unos 24 cm con la masa y pínchala con un tenedor.",
+   "Cubre la masa con papel de horno y legumbres secas y hornéala 12 minutos. Retira el peso y hornea 5 minutos más.",
+   "Mientras, dora el beicon en una sartén sin aceite 5 minutos y escúrrelo sobre papel.",
+   "Bate los huevos con la nata, la leche, sal, pimienta y nuez moscada.",
+   "Reparte el beicon y el queso sobre la base y vierte la mezcla de huevo.",
+   "Baja el horno a 180 °C y hornea 30-35 minutos, hasta que esté cuajada y dorada. Deja templar 10 minutos antes de cortar."
+  ]
+ },
+ {
+  "name": "Strogonoff de ternera",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 30,
+  "servings": 4,
+  "difficulty": 1,
+  "ingredients": [
+   "ternera",
+   "champiñón",
+   "cebolla",
+   "nata",
+   "mostaza",
+   "pimentón",
+   "arroz"
+  ],
+  "lines": [
+   "600 g de solomillo o cadera de ternera",
+   "250 g de champiñones",
+   "1 cebolla",
+   "200 ml de nata para cocinar",
+   "1 cucharada de mostaza",
+   "1 cucharadita de pimentón dulce",
+   "50 ml de brandy o vino blanco",
+   "20 g de mantequilla",
+   "2 cucharadas de aceite de oliva",
+   "Perejil picado",
+   "Arroz blanco para acompañar",
+   "Sal y pimienta"
+  ],
+  "steps": [
+   "Corta la carne en tiras finas y salpimiéntala.",
+   "Dórala en una sartén muy caliente con el aceite en dos tandas, 1-2 minutos cada una. Retírala.",
+   "Baja el fuego, añade la mantequilla y pocha la cebolla en juliana 5 minutos. Agrega los champiñones laminados y cocina 5 minutos.",
+   "Espolvorea el pimentón, riega con el brandy y deja evaporar 1 minuto.",
+   "Añade la nata y la mostaza, cocina 3 minutos y devuelve la carne con su jugo. Calienta 1 minuto sin que hierva fuerte.",
+   "Sirve con perejil picado y arroz blanco o patatas."
+  ]
+ },
+ {
+  "name": "Pulled pork",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 240,
+  "servings": 6,
+  "difficulty": 2,
+  "ingredients": [
+   "cerdo",
+   "ketchup",
+   "pimentón",
+   "miel",
+   "cebolla",
+   "pan",
+   "col"
+  ],
+  "lines": [
+   "1,5 kg de paleta de cerdo deshuesada",
+   "2 cucharadas de pimentón dulce ahumado",
+   "1 cucharada de azúcar moreno",
+   "1 cucharadita de ajo en polvo",
+   "1 cucharadita de comino",
+   "1 cebolla",
+   "150 ml de ketchup",
+   "2 cucharadas de miel",
+   "2 cucharadas de vinagre de manzana",
+   "1 cucharada de mostaza",
+   "200 ml de agua",
+   "6 panecillos de hamburguesa",
+   "Ensalada de col para acompañar",
+   "Sal"
+  ],
+  "steps": [
+   "Mezcla el pimentón, el azúcar, el ajo en polvo, el comino y 2 cucharaditas de sal y frota bien la carne con esta mezcla.",
+   "Precalienta el horno a 150 °C. Coloca la cebolla en rodajas en una cazuela apta para horno, pon la carne encima y añade el agua.",
+   "Tapa y hornea 3 horas y 30 minutos, hasta que la carne se deshaga al pincharla.",
+   "Mientras, mezcla el ketchup, la miel, el vinagre y la mostaza en un cazo y cocina 5 minutos a fuego suave.",
+   "Desmenuza la carne con dos tenedores, desecha la grasa y mézclala con la salsa y un poco del jugo de la cazuela.",
+   "Sirve en panecillos tostados con ensalada de col."
+  ]
+ },
+ {
+  "name": "Tartiflette",
+  "meals": [
+   "comida",
+   "cena"
+  ],
+  "time": 60,
+  "servings": 4,
+  "difficulty": 2,
+  "ingredients": [
+   "patata",
+   "beicon",
+   "cebolla",
+   "queso",
+   "nata",
+   "vino"
+  ],
+  "lines": [
+   "1 kg de patatas",
+   "200 g de beicon en tiras",
+   "1 cebolla",
+   "100 ml de vino blanco",
+   "150 ml de nata para cocinar",
+   "250 g de queso reblochon o queso cremoso de corteza lavada",
+   "1 diente de ajo",
+   "Sal y pimienta"
+  ],
+  "steps": [
+   "Cuece las patatas con piel en agua con sal 20 minutos, hasta que estén casi tiernas. Pélalas y córtalas en rodajas gruesas.",
+   "Precalienta el horno a 200 °C.",
+   "Dora el beicon en una sartén sin aceite 4 minutos, añade la cebolla en juliana y cocina 6 minutos. Riega con el vino y deja reducir 2 minutos.",
+   "Frota una fuente de horno con el ajo partido y alterna capas de patata y beicon con cebolla, salpimentando ligeramente.",
+   "Vierte la nata por encima y coloca el queso cortado por la mitad a lo largo, con la corteza hacia arriba (o en lonchas).",
+   "Hornea 20-25 minutos, hasta que el queso esté fundido y dorado. Sirve con una ensalada verde."
+  ]
+ }
+]

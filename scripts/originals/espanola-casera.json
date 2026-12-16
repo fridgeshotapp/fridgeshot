@@ -1,0 +1,226 @@
+[
+{"name": "Lentejas con costilla", "meals": ["comida"], "time": 75, "servings": 4, "difficulty": 1,
+ "ingredients": ["lenteja", "cerdo", "chorizo", "zanahoria", "cebolla", "pimiento", "ajo", "pimentón"],
+ "lines": ["400 g de lentejas pardinas", "500 g de costilla de cerdo troceada", "1 chorizo para guisar", "2 zanahorias", "1 cebolla", "1 pimiento verde", "2 dientes de ajo", "1 patata", "1 cucharadita de pimentón dulce", "1 hoja de laurel", "Aceite de oliva", "Sal"],
+ "steps": ["Pon las lentejas en remojo 1 hora si son pardinas (opcional) y escúrrelas.", "En una olla con 3 cucharadas de aceite dora la costilla salada a fuego fuerte durante 5 minutos y reserva.", "En el mismo aceite pocha la cebolla, el pimiento y el ajo picados 8 minutos a fuego medio. Añade la zanahoria en rodajas y rehoga 2 minutos más.", "Aparta del fuego, añade el pimentón, remueve 10 segundos y vuelve a poner la costilla, las lentejas, el chorizo en rodajas gruesas y el laurel.", "Cubre con 1,5 litros de agua fría y lleva a ebullición. Baja el fuego y cuece tapado 35 minutos.", "Añade la patata cascada en trozos y cuece 15 minutos más, hasta que la lenteja esté tierna. Rectifica de sal y deja reposar 5 minutos antes de servir."]},
+
+{"name": "Garbanzos con chorizo", "meals": ["comida"], "time": 40, "servings": 4, "difficulty": 1,
+ "ingredients": ["garbanzo", "chorizo", "cebolla", "pimiento", "tomate", "ajo", "pimentón", "patata"],
+ "lines": ["600 g de garbanzos cocidos", "2 chorizos para guisar", "1 cebolla", "1 pimiento rojo", "2 tomates maduros", "2 dientes de ajo", "1 patata grande", "1 cucharadita de pimentón de la Vera", "750 ml de caldo de verduras", "Aceite de oliva", "Sal"],
+ "steps": ["Lava y escurre los garbanzos cocidos.", "En una cazuela con 3 cucharadas de aceite sofríe la cebolla, el pimiento y el ajo picados durante 10 minutos a fuego medio.", "Añade el chorizo en rodajas y rehoga 3 minutos para que suelte su grasa.", "Incorpora el tomate rallado y cocina 8 minutos hasta que reduzca. Aparta del fuego y añade el pimentón.", "Agrega la patata cascada en trozos, los garbanzos y el caldo caliente. Cuece a fuego suave 20 minutos, hasta que la patata esté tierna.", "Machaca un par de trozos de patata contra la cazuela para espesar el caldo, rectifica de sal y sirve."]},
+
+{"name": "Pochas a la riojana", "meals": ["comida"], "time": 60, "servings": 4, "difficulty": 1,
+ "ingredients": ["alubia", "chorizo", "pimiento", "cebolla", "tomate", "ajo", "guindilla"],
+ "lines": ["800 g de pochas frescas o congeladas", "1 chorizo para guisar", "1 pimiento verde", "1 cebolla", "1 tomate", "3 dientes de ajo", "4 guindillas en vinagre para acompañar", "Aceite de oliva", "Sal"],
+ "steps": ["Pon las pochas en una olla con la cebolla y el pimiento enteros, el tomate partido, el ajo y un chorrito de aceite. Cubre con agua fría dos dedos por encima.", "Lleva a ebullición, baja el fuego al mínimo y cuece tapado 40 minutos. Si hace falta, añade agua fría poco a poco para 'asustarlas' y que no se rompan.", "Saca las verduras, tritúralas con un poco de caldo y devuelve el puré a la olla.", "Mientras, dora el chorizo en rodajas en una sartén con unas gotas de aceite 3 minutos.", "Añade el chorizo a las pochas, sala y cuece 10 minutos más a fuego suave moviendo la olla en vaivén, sin remover con cuchara.", "Sirve caliente con guindillas en vinagre aparte."]},
+
+{"name": "Caldo gallego", "meals": ["comida"], "time": 150, "servings": 6, "difficulty": 1,
+ "ingredients": ["alubia", "grelo", "patata", "lacón", "chorizo", "manteca de cerdo"],
+ "lines": ["200 g de alubias blancas secas", "400 g de grelos o berza", "4 patatas", "300 g de lacón o punta de jamón", "2 chorizos", "1 hueso de jamón", "1 cucharada de manteca de cerdo", "Sal"],
+ "steps": ["Pon las alubias en remojo la noche anterior.", "Coloca en una olla grande las alubias escurridas, el lacón, el hueso y 3 litros de agua. Lleva a ebullición, retira la espuma y cuece a fuego suave 1 hora y media.", "Lava los grelos, quítales los tallos duros y trocéalos.", "Añade a la olla las patatas cascadas, los grelos, los chorizos enteros y la manteca. Cuece 30 minutos más.", "Saca el lacón y los chorizos, trocéalos y vuelve a echarlos a la olla.", "Rectifica de sal y deja reposar 10 minutos fuera del fuego antes de servir; está mejor de un día para otro."]},
+
+{"name": "Patatas a la riojana", "meals": ["comida", "cena"], "time": 45, "servings": 4, "difficulty": 1,
+ "ingredients": ["patata", "chorizo", "cebolla", "pimiento", "ajo", "pimentón"],
+ "lines": ["1 kg de patatas", "2 chorizos para guisar", "1 cebolla", "1 pimiento verde", "2 dientes de ajo", "1 cucharada de carne de pimiento choricero", "1 cucharadita de pimentón dulce", "1 hoja de laurel", "Aceite de oliva", "Sal"],
+ "steps": ["Pela las patatas y cáscalas en trozos medianos para que suelten almidón.", "En una cazuela con 3 cucharadas de aceite pocha la cebolla, el pimiento y el ajo picados 10 minutos a fuego medio.", "Añade el chorizo en rodajas gruesas y rehoga 3 minutos.", "Incorpora las patatas y el choricero, y rehoga 2 minutos. Aparta del fuego, añade el pimentón y remueve.", "Cubre justo con agua, añade el laurel y sal. Cuece a fuego medio 25 minutos sin remover, moviendo la cazuela de vez en cuando.", "Deja reposar 5 minutos para que el caldo espese y sirve."]},
+
+{"name": "Patatas con calamares", "meals": ["comida"], "time": 55, "servings": 4, "difficulty": 1,
+ "ingredients": ["patata", "calamar", "cebolla", "pimiento", "tomate", "ajo", "vino", "guisante"],
+ "lines": ["800 g de patatas", "600 g de calamares limpios", "1 cebolla", "1 pimiento verde", "2 tomates", "2 dientes de ajo", "100 ml de vino blanco", "100 g de guisantes", "1 cucharadita de pimentón dulce", "750 ml de caldo de pescado", "Aceite de oliva", "Sal"],
+ "steps": ["Corta los calamares en anillas o trozos y sécalos.", "En una cazuela con 3 cucharadas de aceite sofríe la cebolla, el pimiento y el ajo picados 10 minutos.", "Añade los calamares y rehoga 5 minutos a fuego fuerte. Agrega el tomate rallado y cocina 5 minutos más.", "Vierte el vino y deja que se evapore 2 minutos. Añade el pimentón y el caldo caliente, tapa y cuece 15 minutos a fuego suave.", "Incorpora las patatas cascadas y los guisantes, sala y cuece 20 minutos más hasta que la patata esté tierna.", "Deja reposar 5 minutos y sirve."]},
+
+{"name": "Sopa de picadillo", "meals": ["comida", "cena"], "time": 20, "servings": 4, "difficulty": 1,
+ "ingredients": ["caldo", "jamón", "huevo", "pasta", "menta"],
+ "lines": ["1,5 l de caldo de cocido o de pollo", "100 g de jamón serrano en taquitos", "2 huevos", "80 g de fideos finos", "4 hojas de hierbabuena", "Sal"],
+ "steps": ["Cuece los huevos en agua hirviendo 10 minutos, enfríalos en agua fría, pélalos y pícalos.", "Calienta el caldo en una olla hasta que hierva.", "Añade los fideos y cuécelos el tiempo que indique el paquete, unos 3 o 4 minutos.", "Apaga el fuego, incorpora el jamón y el huevo picado y prueba de sal (el jamón ya sala).", "Sirve muy caliente con una hoja de hierbabuena en cada plato."]},
+
+{"name": "Estofado de ternera", "meals": ["comida"], "time": 120, "servings": 4, "difficulty": 2,
+ "ingredients": ["ternera", "patata", "zanahoria", "cebolla", "tomate", "vino", "ajo", "guisante"],
+ "lines": ["800 g de ternera para guisar (morcillo o aguja)", "4 patatas", "3 zanahorias", "1 cebolla", "2 tomates", "3 dientes de ajo", "200 ml de vino tinto", "100 g de guisantes", "2 hojas de laurel", "1 cucharada de harina", "500 ml de caldo de carne", "Aceite de oliva", "Sal y pimienta"],
+ "steps": ["Corta la carne en dados de 4 cm, salpimiéntala y pásala por harina.", "Dórala por tandas en una olla con 4 cucharadas de aceite a fuego fuerte, unos 5 minutos por tanda. Reserva.", "En la misma olla pocha la cebolla y el ajo picados 10 minutos. Añade el tomate rallado y cocina 5 minutos.", "Vuelve a poner la carne, vierte el vino y deja que hierva 3 minutos. Añade el caldo y el laurel, tapa y cuece a fuego suave 1 hora.", "Incorpora las zanahorias en rodajas y las patatas cascadas. Cuece 25 minutos más.", "Añade los guisantes en los últimos 5 minutos, rectifica de sal y sirve."]},
+
+{"name": "Arroz meloso de setas", "meals": ["comida", "cena"], "time": 40, "servings": 4, "difficulty": 2,
+ "ingredients": ["arroz", "seta", "champiñón", "cebolla", "ajo", "vino", "caldo", "queso"],
+ "lines": ["320 g de arroz bomba", "400 g de setas variadas", "200 g de champiñones", "1 cebolla", "2 dientes de ajo", "100 ml de vino blanco", "1,2 l de caldo de verduras", "40 g de queso curado rallado", "1 ramita de tomillo", "Aceite de oliva", "Sal"],
+ "steps": ["Limpia y trocea las setas y los champiñones. Saltéalos en una cazuela ancha con 3 cucharadas de aceite a fuego fuerte 5 minutos. Sala y reserva.", "En la misma cazuela pocha la cebolla y el ajo picados 8 minutos a fuego medio.", "Añade el arroz y nácaralo 2 minutos. Vierte el vino y deja que se evapore.", "Agrega 1 litro de caldo caliente y el tomillo, y cuece 10 minutos a fuego medio removiendo de vez en cuando.", "Incorpora las setas y cuece 7 u 8 minutos más, añadiendo el resto del caldo si se queda seco.", "Apaga el fuego, añade el queso, remueve con energía 30 segundos y deja reposar 2 minutos tapado."]},
+
+{"name": "Arroz con conejo", "meals": ["comida"], "time": 60, "servings": 4, "difficulty": 2,
+ "ingredients": ["arroz", "conejo", "judía verde", "tomate", "pimiento", "ajo", "azafrán", "pimentón"],
+ "lines": ["1 conejo troceado", "320 g de arroz bomba", "200 g de judías verdes planas", "1 pimiento rojo", "1 tomate maduro", "3 dientes de ajo", "1 cucharadita de pimentón dulce", "1 pizca de azafrán", "1 ramita de romero", "1,2 l de agua", "Aceite de oliva", "Sal"],
+ "steps": ["En una paella con 6 cucharadas de aceite dora el conejo salado a fuego medio 15 minutos, hasta que esté bien tostado.", "Añade el pimiento en tiras y las judías troceadas, y rehoga 5 minutos.", "Haz un hueco en el centro y sofríe el ajo picado 1 minuto. Añade el tomate rallado y cocina 5 minutos.", "Agrega el pimentón, remueve 10 segundos y vierte el agua. Añade el azafrán, sala y cuece 20 minutos a fuego medio.", "Reparte el arroz en forma de cruz, extiéndelo y pon la ramita de romero. Cuece 10 minutos a fuego fuerte y 8 minutos a fuego suave, sin remover.", "Retira del fuego, tapa con un paño limpio y deja reposar 5 minutos."]},
+
+{"name": "Arroz del senyoret", "meals": ["comida"], "time": 50, "servings": 4, "difficulty": 2,
+ "ingredients": ["arroz", "gambas", "calamar", "sepia", "tomate", "ajo", "pimentón", "azafrán"],
+ "lines": ["320 g de arroz bomba", "300 g de gambas peladas", "200 g de calamar limpio", "200 g de sepia limpia", "2 tomates maduros", "3 dientes de ajo", "1 cucharadita de pimentón dulce", "1 pizca de azafrán", "1 l de caldo de pescado", "Aceite de oliva", "Sal"],
+ "steps": ["Corta el calamar y la sepia en dados pequeños.", "En una paella con 5 cucharadas de aceite saltea las gambas 1 minuto y resérvalas.", "En el mismo aceite rehoga la sepia y el calamar 6 minutos a fuego medio. Añade el ajo picado y sofríe 1 minuto.", "Agrega el tomate rallado y cocina 6 minutos. Añade el pimentón, remueve y echa el arroz; nacáralo 2 minutos.", "Vierte el caldo caliente con el azafrán, sala y cuece 10 minutos a fuego fuerte y 7 minutos a fuego suave sin remover.", "Reparte las gambas por encima en los últimos 3 minutos. Reposa 5 minutos tapado con un paño y sirve con alioli si quieres."]},
+
+{"name": "Arroz caldoso con pollo", "meals": ["comida"], "time": 50, "servings": 4, "difficulty": 1,
+ "ingredients": ["arroz", "pollo", "pimiento", "tomate", "cebolla", "ajo", "caldo", "guisante"],
+ "lines": ["600 g de muslos de pollo troceados", "280 g de arroz", "1 pimiento rojo", "1 cebolla", "2 tomates", "2 dientes de ajo", "100 g de guisantes", "1,5 l de caldo de pollo", "1 cucharadita de pimentón dulce", "1 pizca de azafrán", "Aceite de oliva", "Sal"],
+ "steps": ["Dora el pollo salado en una cazuela con 4 cucharadas de aceite a fuego medio-alto 8 minutos. Reserva.", "En el mismo aceite sofríe la cebolla, el pimiento y el ajo picados 8 minutos.", "Añade el tomate rallado y cocina 5 minutos. Incorpora el pimentón y vuelve a poner el pollo.", "Vierte el caldo caliente con el azafrán y cuece 15 minutos a fuego suave.", "Añade el arroz y los guisantes, y cuece 16 o 17 minutos a fuego medio, removiendo de vez en cuando. Debe quedar con bastante caldo.", "Rectifica de sal y sirve enseguida, antes de que el arroz absorba todo el líquido."]},
+
+{"name": "Pollo al vino blanco", "meals": ["comida", "cena"], "time": 50, "servings": 4, "difficulty": 1,
+ "ingredients": ["pollo", "vino", "cebolla", "ajo", "zanahoria", "laurel"],
+ "lines": ["1 pollo troceado (1,5 kg)", "250 ml de vino blanco", "2 cebollas", "4 dientes de ajo", "2 zanahorias", "2 hojas de laurel", "1 ramita de tomillo", "1 cucharada de harina", "Aceite de oliva", "Sal y pimienta"],
+ "steps": ["Salpimienta el pollo y dóralo en una cazuela con 4 cucharadas de aceite a fuego fuerte 8 minutos. Reserva.", "En el mismo aceite pocha la cebolla en juliana, los ajos laminados y la zanahoria en rodajas 10 minutos a fuego medio.", "Añade la harina y rehoga 1 minuto para que se tueste.", "Vuelve a poner el pollo, vierte el vino y deja que hierva 3 minutos. Añade 200 ml de agua, el laurel y el tomillo.", "Tapa y cuece a fuego suave 25 minutos, dando la vuelta al pollo a mitad de cocción.", "Si quieres una salsa fina, tritura las verduras con el jugo. Sirve con patatas fritas o arroz blanco."]},
+
+{"name": "Pollo en escabeche", "meals": ["comida", "cena"], "time": 50, "servings": 4, "difficulty": 1,
+ "ingredients": ["pollo", "cebolla", "zanahoria", "ajo", "vinagre", "laurel", "vino"],
+ "lines": ["1 kg de contramuslos de pollo", "2 cebollas", "2 zanahorias", "1 cabeza de ajos", "150 ml de vinagre de vino", "150 ml de vino blanco", "150 ml de aceite de oliva", "3 hojas de laurel", "1 cucharadita de pimienta en grano", "1 cucharadita de pimentón dulce", "Sal"],
+ "steps": ["Sala el pollo y dóralo en una cazuela con el aceite a fuego medio-alto 8 minutos. Reserva.", "En el mismo aceite rehoga la cebolla en juliana, la zanahoria en rodajas y los ajos enteros sin pelar 8 minutos.", "Añade el laurel, la pimienta y el pimentón, y remueve unos segundos.", "Vuelve a poner el pollo y vierte el vinagre, el vino y 150 ml de agua. Lleva a ebullición.", "Tapa y cuece a fuego suave 25 minutos.", "Deja templar en la cazuela. Está mejor tras reposar unas horas en la nevera; sírvelo templado o frío con ensalada."]},
+
+{"name": "Pollo en salsa de almendras", "meals": ["comida"], "time": 50, "servings": 4, "difficulty": 2,
+ "ingredients": ["pollo", "almendra", "pan", "ajo", "cebolla", "vino", "azafrán"],
+ "lines": ["1 kg de pollo troceado", "60 g de almendras crudas peladas", "1 rebanada de pan", "4 dientes de ajo", "1 cebolla", "150 ml de vino blanco", "400 ml de caldo de pollo", "1 pizca de azafrán", "Aceite de oliva", "Sal y pimienta"],
+ "steps": ["En una cazuela con 5 cucharadas de aceite fríe las almendras, los ajos pelados y el pan hasta que estén dorados, unos 3 minutos. Reserva.", "Salpimienta el pollo y dóralo en el mismo aceite 8 minutos. Reserva.", "Pocha la cebolla picada 8 minutos a fuego medio. Vuelve a poner el pollo y vierte el vino; deja que hierva 2 minutos.", "Tritura en el mortero o con batidora las almendras, el ajo, el pan y el azafrán con un poco de caldo hasta tener una pasta.", "Añade la majada y el resto del caldo a la cazuela, tapa y cuece a fuego suave 25 minutos.", "Rectifica de sal y sirve con patatas fritas o arroz."]},
+
+{"name": "Pollo guisado con patatas", "meals": ["comida"], "time": 55, "servings": 4, "difficulty": 1,
+ "ingredients": ["pollo", "patata", "cebolla", "pimiento", "tomate", "ajo", "vino", "pimentón"],
+ "lines": ["1 kg de muslos y contramuslos de pollo", "4 patatas", "1 cebolla", "1 pimiento verde", "2 tomates", "3 dientes de ajo", "100 ml de vino blanco", "1 cucharadita de pimentón dulce", "1 hoja de laurel", "Aceite de oliva", "Sal"],
+ "steps": ["Sala el pollo y dóralo en una cazuela con 4 cucharadas de aceite 8 minutos a fuego fuerte. Reserva.", "En el mismo aceite sofríe la cebolla, el pimiento y el ajo picados 10 minutos.", "Añade el tomate rallado y cocina 5 minutos. Aparta del fuego, agrega el pimentón y remueve.", "Vuelve a poner el pollo, vierte el vino y deja que hierva 2 minutos. Añade agua hasta casi cubrir y el laurel. Cuece tapado 15 minutos.", "Incorpora las patatas cascadas, sala y cuece 20 minutos más hasta que estén tiernas.", "Deja reposar 5 minutos y sirve."]},
+
+{"name": "Pechugas de pollo con champiñones", "meals": ["comida", "cena"], "time": 25, "servings": 4, "difficulty": 1,
+ "ingredients": ["pollo", "champiñón", "nata", "ajo", "cebolla", "vino"],
+ "lines": ["4 pechugas de pollo fileteadas", "300 g de champiñones", "200 ml de nata para cocinar", "1 cebolla pequeña", "2 dientes de ajo", "80 ml de vino blanco", "Perejil picado", "Aceite de oliva", "Sal y pimienta"],
+ "steps": ["Salpimienta los filetes y dóralos en una sartén con 2 cucharadas de aceite a fuego fuerte 2 minutos por cada lado. Reserva.", "En la misma sartén pocha la cebolla y el ajo picados 5 minutos.", "Añade los champiñones laminados y saltéalos 5 minutos hasta que pierdan el agua.", "Vierte el vino y deja que reduzca 2 minutos. Añade la nata y cocina 3 minutos a fuego suave.", "Vuelve a poner el pollo en la salsa y cocina 3 minutos más. Espolvorea perejil y sirve."]},
+
+{"name": "Pollo al ajo cabañil", "meals": ["comida", "cena"], "time": 40, "servings": 4, "difficulty": 1,
+ "ingredients": ["pollo", "ajo", "vinagre", "pimentón", "patata"],
+ "lines": ["1 kg de pollo troceado pequeño", "8 dientes de ajo", "60 ml de vinagre de vino", "1 cucharadita de pimentón dulce", "3 patatas", "Aceite de oliva", "Sal"],
+ "steps": ["Pela las patatas, córtalas en rodajas finas y fríelas en abundante aceite a 170 °C hasta que estén doradas, unos 12 minutos. Escurre y sala.", "Sala el pollo y fríelo en una sartén amplia con 5 cucharadas de aceite a fuego medio 20 minutos, hasta que esté hecho y dorado.", "Machaca en el mortero los ajos con una pizca de sal hasta hacer una pasta. Añade el pimentón, el vinagre y 4 cucharadas de agua, y mezcla.", "Vierte el majado sobre el pollo, sube el fuego y cocina 3 minutos removiendo para que se impregne.", "Sirve el pollo con su salsa sobre las patatas fritas."]},
+
+{"name": "Albóndigas en salsa de almendras", "meals": ["comida"], "time": 60, "servings": 4, "difficulty": 2,
+ "ingredients": ["carne picada", "huevo", "pan", "ajo", "almendra", "cebolla", "vino", "perejil"],
+ "lines": ["600 g de carne picada mixta", "1 huevo", "1 rebanada de pan remojada en leche", "3 dientes de ajo", "1 cucharada de perejil picado", "50 g de almendras tostadas", "1 cebolla", "100 ml de vino blanco", "400 ml de caldo de carne", "Harina para rebozar", "Aceite de oliva", "Sal y pimienta"],
+ "steps": ["Mezcla la carne con el huevo, el pan escurrido, 1 ajo picado, el perejil, sal y pimienta. Forma bolas del tamaño de una nuez.", "Pásalas por harina y fríelas en una sartén con aceite a fuego medio-alto 4 minutos, hasta que estén doradas. Reserva.", "En una cazuela con 3 cucharadas de ese aceite pocha la cebolla picada y los 2 ajos restantes 10 minutos.", "Vierte el vino y deja que reduzca 2 minutos. Añade el caldo y las almendras, y cuece 5 minutos. Tritura la salsa hasta que quede fina.", "Introduce las albóndigas en la salsa y cuece tapado a fuego suave 15 minutos.", "Sirve con patatas fritas o arroz blanco."]},
+
+{"name": "Filetes en salsa", "meals": ["comida"], "time": 45, "servings": 4, "difficulty": 1,
+ "ingredients": ["ternera", "cebolla", "ajo", "zanahoria", "vino", "tomate frito"],
+ "lines": ["600 g de filetes de ternera finos", "2 cebollas", "3 dientes de ajo", "1 zanahoria", "150 ml de vino blanco", "3 cucharadas de tomate frito", "1 hoja de laurel", "Harina para enharinar", "Aceite de oliva", "Sal y pimienta"],
+ "steps": ["Salpimienta los filetes, enharínalos y fríelos en una sartén con aceite a fuego fuerte 1 minuto por cada lado. Pásalos a una cazuela.", "En 3 cucharadas del mismo aceite pocha la cebolla, el ajo y la zanahoria picados 12 minutos a fuego medio.", "Añade el tomate frito y el vino, y deja que hierva 3 minutos. Agrega 250 ml de agua y el laurel.", "Tritura la salsa (sin el laurel) y viértela sobre los filetes.", "Cuece tapado a fuego suave 20 minutos, hasta que la carne esté tierna. Sirve con patatas fritas."]},
+
+{"name": "Escalopines al cabrales", "meals": ["comida", "cena"], "time": 25, "servings": 4, "difficulty": 1,
+ "ingredients": ["ternera", "queso", "nata", "huevo", "pan rallado"],
+ "lines": ["600 g de escalopines de ternera", "100 g de queso de Cabrales", "200 ml de nata para cocinar", "2 huevos", "Pan rallado", "Harina", "Aceite de oliva", "Sal y pimienta"],
+ "steps": ["Salpimienta los escalopines y pásalos por harina, huevo batido y pan rallado.", "Fríelos en una sartén con 1 cm de aceite a 180 °C 1 minuto y medio por cada lado. Escurre en papel absorbente.", "En un cazo calienta la nata a fuego suave y añade el queso desmenuzado.", "Remueve 4 o 5 minutos hasta que el queso se funda y la salsa espese ligeramente.", "Sirve los escalopines con la salsa por encima o aparte, acompañados de patatas fritas o pimientos."]},
+
+{"name": "Solomillo al whisky", "meals": ["comida", "cena"], "time": 30, "servings": 4, "difficulty": 1,
+ "ingredients": ["cerdo", "ajo", "whisky", "limón"],
+ "lines": ["2 solomillos de cerdo", "1 cabeza de ajos", "120 ml de whisky", "150 ml de caldo de carne", "1 limón (su zumo)", "Aceite de oliva", "Sal y pimienta"],
+ "steps": ["Corta los solomillos en medallones de 2 cm y salpimiéntalos.", "Pela los ajos y lamínalos. Dóralos en una cazuela con 5 cucharadas de aceite a fuego suave 3 minutos y retíralos.", "Sube el fuego y dora los medallones 2 minutos por cada lado.", "Vuelve a poner los ajos, vierte el whisky y deja que se evapore el alcohol 2 minutos.", "Añade el caldo y el zumo de limón, y cuece 8 minutos a fuego medio hasta que la salsa reduzca a la mitad.", "Sirve con patatas fritas para mojar en la salsa."]},
+
+{"name": "Lomo con pimientos", "meals": ["comida", "cena"], "time": 35, "servings": 4, "difficulty": 1,
+ "ingredients": ["cerdo", "pimiento", "ajo", "cebolla"],
+ "lines": ["8 filetes de lomo de cerdo", "2 pimientos rojos", "4 pimientos verdes italianos", "1 cebolla", "3 dientes de ajo", "Aceite de oliva", "Sal"],
+ "steps": ["Corta los pimientos en tiras y la cebolla en juliana.", "En una sartén con 5 cucharadas de aceite pocha los pimientos y la cebolla a fuego medio-bajo 20 minutos, removiendo de vez en cuando. Añade los ajos laminados los últimos 5 minutos y sala.", "Sala los filetes de lomo.", "En otra sartén con unas gotas de aceite muy caliente haz el lomo 1 minuto y medio por cada lado.", "Sirve los filetes con los pimientos por encima y un chorrito de su aceite."]},
+
+{"name": "Costillas adobadas al horno", "meals": ["comida"], "time": 100, "servings": 4, "difficulty": 1,
+ "ingredients": ["cerdo", "ajo", "pimentón", "orégano", "patata", "vino"],
+ "lines": ["1,5 kg de costillas de cerdo en tiras", "4 dientes de ajo", "2 cucharadas de pimentón dulce", "1 cucharadita de pimentón picante", "1 cucharadita de orégano", "1 cucharadita de comino", "50 ml de vinagre", "100 ml de vino blanco", "4 patatas", "Aceite de oliva", "Sal"],
+ "steps": ["Machaca los ajos con sal y mézclalos con los pimentones, el orégano, el comino, el vinagre y 4 cucharadas de aceite.", "Unta bien las costillas con el adobo y déjalas reposar en la nevera al menos 2 horas (mejor toda la noche).", "Precalienta el horno a 180 °C. Pon en una bandeja las patatas en rodajas de 1 cm, sala y riega con un poco de aceite.", "Coloca las costillas encima, vierte el vino y hornea 40 minutos.", "Dales la vuelta, sube a 200 °C y hornea 25 minutos más, hasta que estén doradas y tiernas.", "Deja reposar 5 minutos y sirve."]},
+
+{"name": "Cordero al chilindrón", "meals": ["comida"], "time": 100, "servings": 4, "difficulty": 2,
+ "ingredients": ["cordero", "pimiento", "tomate", "cebolla", "ajo", "jamón", "vino"],
+ "lines": ["1,2 kg de cordero troceado (pierna o paletilla)", "2 pimientos rojos", "1 cebolla", "4 dientes de ajo", "400 g de tomate triturado", "100 g de jamón serrano en taquitos", "2 cucharadas de carne de pimiento choricero", "150 ml de vino blanco", "Aceite de oliva", "Sal y pimienta"],
+ "steps": ["Salpimienta el cordero y dóralo en una cazuela con 4 cucharadas de aceite a fuego fuerte 8 minutos. Reserva.", "En el mismo aceite sofríe el jamón 1 minuto y añade la cebolla, el ajo y los pimientos en tiras. Pocha 15 minutos a fuego medio.", "Incorpora el choricero y el tomate, y cocina 10 minutos.", "Vuelve a poner el cordero, vierte el vino y deja que hierva 3 minutos.", "Tapa y cuece a fuego suave 1 hora, añadiendo un poco de agua si la salsa se seca.", "Rectifica de sal y sirve; acompáñalo de pan o patatas fritas."]},
+
+{"name": "Codillo al horno", "meals": ["comida"], "time": 180, "servings": 4, "difficulty": 2,
+ "ingredients": ["cerdo", "cerveza", "cebolla", "ajo", "patata", "mostaza"],
+ "lines": ["4 codillos de cerdo frescos", "500 ml de cerveza", "2 cebollas", "1 cabeza de ajos", "4 patatas", "2 cucharadas de mostaza", "2 hojas de laurel", "Aceite de oliva", "Sal y pimienta"],
+ "steps": ["Cuece los codillos en una olla con agua, sal y laurel a fuego suave 1 hora y media (o 40 minutos en olla rápida). Escúrrelos.", "Precalienta el horno a 190 °C. Pinta los codillos con la mostaza mezclada con 2 cucharadas de aceite y salpimiéntalos.", "Coloca en una bandeja la cebolla en gajos, la cabeza de ajos partida y las patatas en cuartos. Pon los codillos encima.", "Vierte la cerveza y hornea 50 minutos, dándoles la vuelta y regándolos con el jugo cada 15 minutos.", "Sube a 220 °C los últimos 10 minutos para que la piel quede crujiente. Sirve con las patatas y la salsa."]},
+
+{"name": "Carne mechada", "meals": ["comida"], "time": 150, "servings": 6, "difficulty": 2,
+ "ingredients": ["ternera", "jamón", "zanahoria", "cebolla", "ajo", "vino", "tomate"],
+ "lines": ["1,2 kg de redondo de ternera", "100 g de jamón serrano en tiras", "3 zanahorias", "2 cebollas", "4 dientes de ajo", "2 tomates", "250 ml de vino blanco", "300 ml de caldo de carne", "2 hojas de laurel", "Aceite de oliva", "Sal y pimienta"],
+ "steps": ["Con un cuchillo fino haz cortes profundos a lo largo de la carne e introduce las tiras de jamón y 1 zanahoria cortada en bastones.", "Ata la pieza con hilo de cocina, salpiméntala y dórala en una olla con 4 cucharadas de aceite a fuego fuerte 10 minutos por todos los lados.", "Añade la cebolla, el ajo, las zanahorias restantes y el tomate troceados, y rehoga 10 minutos.", "Vierte el vino, deja que hierva 3 minutos y añade el caldo y el laurel.", "Tapa y cuece a fuego suave 1 hora y 45 minutos, girando la carne cada 30 minutos.", "Saca la carne, tritura las verduras con el jugo para hacer la salsa, corta la carne en rodajas finas y sírvela napada."]},
+
+{"name": "Conejo a la cazadora", "meals": ["comida"], "time": 60, "servings": 4, "difficulty": 2,
+ "ingredients": ["conejo", "champiñón", "cebolla", "tomate", "ajo", "vino", "tomillo"],
+ "lines": ["1 conejo troceado", "250 g de champiñones", "1 cebolla", "3 dientes de ajo", "2 tomates", "200 ml de vino blanco", "1 ramita de tomillo", "1 hoja de laurel", "Aceite de oliva", "Sal y pimienta"],
+ "steps": ["Salpimienta el conejo y dóralo en una cazuela con 4 cucharadas de aceite a fuego fuerte 10 minutos. Reserva.", "En el mismo aceite pocha la cebolla y el ajo picados 8 minutos.", "Añade los champiñones laminados y saltea 5 minutos. Incorpora el tomate rallado y cocina 5 minutos más.", "Vuelve a poner el conejo, vierte el vino y deja que hierva 3 minutos. Añade el tomillo, el laurel y 150 ml de agua.", "Tapa y cuece a fuego suave 30 minutos, hasta que el conejo esté tierno.", "Rectifica de sal y sirve con patatas fritas o pan."]},
+
+{"name": "Sardinas al horno", "meals": ["comida", "cena"], "time": 30, "servings": 4, "difficulty": 1,
+ "ingredients": ["sardina", "ajo", "perejil", "pan rallado", "limón"],
+ "lines": ["1 kg de sardinas limpias y abiertas", "3 dientes de ajo", "1 manojo de perejil", "4 cucharadas de pan rallado", "1 limón", "Aceite de oliva", "Sal"],
+ "steps": ["Precalienta el horno a 200 °C.", "Pica muy fino el ajo y el perejil y mézclalos con el pan rallado y 4 cucharadas de aceite.", "Coloca las sardinas abiertas con la piel hacia abajo en una bandeja engrasada y sálalas.", "Reparte la mezcla de pan por encima y riega con un hilo de aceite.", "Hornea 10 o 12 minutos, hasta que estén hechas y el pan dorado.", "Sirve enseguida con gajos de limón."]},
+
+{"name": "Dorada a la sal", "meals": ["comida", "cena"], "time": 35, "servings": 2, "difficulty": 1,
+ "ingredients": ["dorada", "sal", "limón"],
+ "lines": ["1 dorada de 800 g limpia, sin escamar", "1,5 kg de sal gorda", "1 clara de huevo", "1 limón", "Aceite de oliva virgen extra"],
+ "steps": ["Precalienta el horno a 220 °C.", "Mezcla la sal gorda con la clara de huevo y 3 cucharadas de agua hasta que tenga textura de arena húmeda.", "Extiende una capa de 1 cm de sal en una bandeja, coloca la dorada encima y cúbrela por completo con el resto, presionando bien.", "Hornea 20 minutos (unos 25 minutos por kilo de pescado).", "Rompe la costra con el mango de un cuchillo, retira la sal y la piel, y saca los lomos.", "Sirve con un chorrito de aceite y limón."]},
+
+{"name": "Lubina a la espalda", "meals": ["comida", "cena"], "time": 25, "servings": 2, "difficulty": 1,
+ "ingredients": ["lubina", "ajo", "guindilla", "vinagre", "perejil"],
+ "lines": ["1 lubina de 1 kg abierta a la espalda", "4 dientes de ajo", "1 guindilla", "1 cucharada de vinagre de vino", "Perejil picado", "Aceite de oliva", "Sal"],
+ "steps": ["Precalienta el horno a 220 °C.", "Sala la lubina y colócala abierta con la piel hacia abajo en una bandeja con un poco de aceite.", "Hornea 12 o 15 minutos, hasta que la carne esté blanca y se separe de la espina.", "Mientras, dora los ajos laminados y la guindilla en una sartén con 6 cucharadas de aceite a fuego suave 3 minutos.", "Retira la sartén del fuego y añade el vinagre con cuidado.", "Saca la lubina, vierte el refrito por encima, espolvorea perejil y sirve."]},
+
+{"name": "Merluza al horno con patatas", "meals": ["comida", "cena"], "time": 50, "servings": 4, "difficulty": 1,
+ "ingredients": ["merluza", "patata", "cebolla", "ajo", "vino", "perejil"],
+ "lines": ["4 lomos de merluza", "4 patatas", "1 cebolla", "3 dientes de ajo", "100 ml de vino blanco", "Perejil picado", "1 cucharadita de pimentón dulce", "Aceite de oliva", "Sal"],
+ "steps": ["Precalienta el horno a 190 °C.", "Corta las patatas en rodajas de medio centímetro y la cebolla en juliana. Ponlas en una bandeja, sala y riega con 5 cucharadas de aceite.", "Hornea 25 minutos, hasta que las patatas estén casi tiernas.", "Coloca encima los lomos de merluza salados, riega con el vino y hornea 12 minutos.", "Mientras, dora los ajos laminados en 4 cucharadas de aceite, aparta del fuego y añade el pimentón y el perejil.", "Vierte el refrito sobre la merluza y sirve enseguida."]},
+
+{"name": "Calamares encebollados", "meals": ["comida", "cena"], "time": 50, "servings": 4, "difficulty": 1,
+ "ingredients": ["calamar", "cebolla", "ajo", "vino", "perejil"],
+ "lines": ["800 g de calamares limpios", "3 cebollas", "2 dientes de ajo", "100 ml de vino blanco", "Perejil picado", "Aceite de oliva", "Sal"],
+ "steps": ["Corta los calamares en anillas o tiras y sécalos.", "En una cazuela con 5 cucharadas de aceite pocha la cebolla en juliana a fuego suave 20 minutos, hasta que esté blanda y dorada.", "Añade el ajo picado y rehoga 1 minuto.", "Sube el fuego, incorpora los calamares y saltéalos 3 minutos.", "Vierte el vino, sala, tapa y cuece a fuego suave 15 minutos, hasta que estén tiernos.", "Espolvorea perejil y sirve con pan o arroz blanco."]},
+
+{"name": "Sepia con guisantes", "meals": ["comida", "cena"], "time": 50, "servings": 4, "difficulty": 1,
+ "ingredients": ["sepia", "guisante", "cebolla", "tomate", "ajo", "vino"],
+ "lines": ["800 g de sepia limpia", "400 g de guisantes", "1 cebolla", "2 tomates maduros", "2 dientes de ajo", "100 ml de vino blanco", "1 hoja de laurel", "Aceite de oliva", "Sal"],
+ "steps": ["Corta la sepia en dados de 3 cm.", "En una cazuela con 4 cucharadas de aceite sofríe la sepia 5 minutos a fuego fuerte. Retírala.", "En el mismo aceite pocha la cebolla y el ajo picados 10 minutos. Añade el tomate rallado y cocina 6 minutos.", "Vuelve a poner la sepia, vierte el vino y deja que se evapore 2 minutos. Añade 200 ml de agua y el laurel, tapa y cuece 20 minutos.", "Incorpora los guisantes, sala y cuece 8 minutos más.", "Deja reposar 5 minutos y sirve."]},
+
+{"name": "Atún con tomate", "meals": ["comida", "cena"], "time": 35, "servings": 4, "difficulty": 1,
+ "ingredients": ["atún", "tomate", "cebolla", "pimiento", "ajo"],
+ "lines": ["700 g de atún o bonito fresco en dados", "800 g de tomate triturado", "1 cebolla", "1 pimiento verde", "2 dientes de ajo", "1 cucharadita de azúcar", "Aceite de oliva", "Sal"],
+ "steps": ["En una cazuela con 4 cucharadas de aceite pocha la cebolla, el pimiento y el ajo picados 12 minutos a fuego medio.", "Añade el tomate, el azúcar y sal, y cocina a fuego suave 15 minutos, removiendo de vez en cuando.", "Sala ligeramente los dados de atún.", "Incorpora el atún a la salsa y cuece solo 4 o 5 minutos, para que quede jugoso.", "Apaga el fuego y deja reposar 5 minutos tapado antes de servir."]},
+
+{"name": "Truchas a la navarra", "meals": ["comida", "cena"], "time": 25, "servings": 4, "difficulty": 1,
+ "ingredients": ["trucha", "jamón", "harina"],
+ "lines": ["4 truchas limpias", "8 lonchas finas de jamón serrano", "Harina para enharinar", "1 limón", "Aceite de oliva", "Sal"],
+ "steps": ["Sala ligeramente las truchas por dentro (el jamón aporta sal) e introduce 2 lonchas de jamón en el interior de cada una.", "Enharínalas y sacude el exceso.", "Fríelas en una sartén con 1 cm de aceite caliente a fuego medio 4 o 5 minutos por cada lado, hasta que estén doradas.", "Escúrrelas en papel absorbente.", "Sirve con gajos de limón y una ensalada o patatas cocidas."]},
+
+{"name": "Bacalao con pisto", "meals": ["comida", "cena"], "time": 60, "servings": 4, "difficulty": 1,
+ "ingredients": ["bacalao", "calabacín", "pimiento", "cebolla", "tomate", "ajo"],
+ "lines": ["4 lomos de bacalao desalado", "1 calabacín", "1 pimiento rojo", "1 pimiento verde", "1 cebolla", "500 g de tomate triturado", "2 dientes de ajo", "Harina para enharinar", "Aceite de oliva", "Sal"],
+ "steps": ["Corta todas las verduras en dados pequeños.", "En una cazuela con 5 cucharadas de aceite pocha la cebolla y el ajo 8 minutos. Añade los pimientos y cocina 10 minutos.", "Incorpora el calabacín y rehoga 8 minutos. Añade el tomate, sala y cocina a fuego suave 15 minutos.", "Seca el bacalao, enharínalo y fríelo con la piel hacia arriba en una sartén con aceite a fuego medio 3 minutos por cada lado.", "Coloca el bacalao sobre el pisto, tapa y cocina 3 minutos más a fuego suave. Sirve."]},
+
+{"name": "Guisantes con jamón", "meals": ["comida", "cena"], "time": 20, "servings": 4, "difficulty": 1,
+ "ingredients": ["guisante", "jamón", "cebolla", "ajo"],
+ "lines": ["600 g de guisantes frescos o congelados", "120 g de jamón serrano en taquitos", "1 cebolla", "1 diente de ajo", "100 ml de caldo de verduras", "Aceite de oliva", "Sal"],
+ "steps": ["En una sartén honda con 3 cucharadas de aceite pocha la cebolla y el ajo picados a fuego medio 8 minutos.", "Añade el jamón y rehoga 1 minuto.", "Incorpora los guisantes y el caldo, tapa y cocina a fuego suave 8 minutos (10 si son frescos), hasta que estén tiernos.", "Prueba de sal antes de añadirla, porque el jamón ya sala.", "Sirve solos o con un huevo escalfado encima."]},
+
+{"name": "Tumbet mallorquín", "meals": ["comida", "cena"], "time": 75, "servings": 4, "difficulty": 2,
+ "ingredients": ["patata", "berenjena", "pimiento", "tomate", "ajo"],
+ "lines": ["3 patatas", "2 berenjenas", "3 pimientos rojos", "800 g de tomate triturado", "3 dientes de ajo", "1 hoja de laurel", "Aceite de oliva", "Sal"],
+ "steps": ["Corta la berenjena en rodajas de 1 cm, sálala y déjala sudar 20 minutos. Sécala con papel.", "Corta las patatas en rodajas finas y fríelas en aceite a 170 °C 8 minutos hasta que estén doradas. Escurre y sala. Fríe después la berenjena 4 minutos y los pimientos en tiras 6 minutos.", "Prepara la salsa: dora el ajo picado en 3 cucharadas de aceite, añade el tomate, el laurel y sal, y cocina 20 minutos a fuego suave.", "Precalienta el horno a 180 °C. En una fuente de barro coloca una capa de patata, otra de berenjena y otra de pimiento, con un poco de salsa entre capas.", "Cubre con el resto de la salsa y hornea 15 minutos.", "Deja reposar 10 minutos; se puede comer caliente o templado."]},
+
+{"name": "Alboronía", "meals": ["comida", "cena"], "time": 60, "servings": 4, "difficulty": 1,
+ "ingredients": ["berenjena", "calabacín", "calabaza", "pimiento", "tomate", "cebolla", "ajo", "comino"],
+ "lines": ["1 berenjena", "1 calabacín", "300 g de calabaza", "1 pimiento verde", "1 pimiento rojo", "1 cebolla", "4 tomates maduros", "2 dientes de ajo", "1 cucharadita de comino molido", "1 cucharadita de pimentón dulce", "Aceite de oliva", "Sal"],
+ "steps": ["Corta todas las verduras en dados de 2 cm.", "En una cazuela con 6 cucharadas de aceite pocha la cebolla y el ajo picados 8 minutos a fuego medio.", "Añade los pimientos y cocina 8 minutos. Incorpora la berenjena y la calabaza, y rehoga 10 minutos.", "Agrega el calabacín, el comino y el pimentón, y remueve 1 minuto.", "Añade el tomate pelado y troceado, sala, tapa y cocina a fuego suave 25 minutos, hasta que todo esté muy tierno.", "Sírvela caliente o templada, con pan o con un huevo frito."]},
+
+{"name": "Pimientos asados", "meals": ["comida", "cena"], "time": 70, "servings": 4, "difficulty": 1,
+ "ingredients": ["pimiento", "ajo", "vinagre"],
+ "lines": ["6 pimientos rojos grandes", "3 dientes de ajo", "1 cucharada de vinagre de Jerez", "Aceite de oliva virgen extra", "Sal"],
+ "steps": ["Precalienta el horno a 200 °C. Lava los pimientos, sécalos y úntalos con un poco de aceite.", "Ásalos en una bandeja 50 minutos, dándoles la vuelta cada 15 minutos, hasta que la piel esté tostada.", "Mételos en un recipiente tapado 15 minutos para que suden y se pelen con facilidad.", "Pélalos, quítales las semillas y córtalos en tiras, reservando el jugo que suelten.", "Aliña con el ajo laminado, el jugo colado, el vinagre, sal y un buen chorro de aceite. Sírvelos templados o fríos, solos o con ventresca."]},
+
+{"name": "Coliflor al ajoarriero", "meals": ["comida", "cena"], "time": 25, "servings": 4, "difficulty": 1,
+ "ingredients": ["coliflor", "ajo", "pimentón", "vinagre"],
+ "lines": ["1 coliflor mediana", "4 dientes de ajo", "1 cucharadita de pimentón dulce", "1 cucharada de vinagre", "Aceite de oliva", "Sal"],
+ "steps": ["Separa la coliflor en ramilletes y cuécela en agua hirviendo con sal 8 minutos, hasta que esté tierna pero firme. Escurre bien.", "En una sartén con 6 cucharadas de aceite dora los ajos laminados a fuego suave 2 minutos.", "Aparta la sartén del fuego, añade el pimentón y remueve 10 segundos para que no se queme. Añade el vinagre.", "Vierte el refrito sobre la coliflor y mezcla con cuidado.", "Sirve caliente."]},
+
+{"name": "Patatas alioli", "meals": ["comida", "cena"], "time": 30, "servings": 4, "difficulty": 1,
+ "ingredients": ["patata", "ajo", "huevo", "perejil"],
+ "lines": ["1 kg de patatas", "2 dientes de ajo", "1 huevo", "200 ml de aceite de oliva suave", "1 cucharadita de zumo de limón", "Perejil picado", "Sal"],
+ "steps": ["Pela las patatas, córtalas en dados de 2 cm y cuécelas en agua con sal 10 a 12 minutos, hasta que estén tiernas pero enteras. Escurre y deja enfriar.", "Pon en el vaso de la batidora el huevo, los ajos, el limón y una pizca de sal.", "Añade el aceite y bate con la batidora en el fondo sin moverla 10 segundos; luego súbela poco a poco hasta que emulsione.", "Mezcla las patatas frías con el alioli con cuidado de no romperlas.", "Espolvorea perejil y deja en la nevera al menos 30 minutos antes de servir."]},
+
+{"name": "Chopitos fritos", "meals": ["comida", "cena"], "time": 20, "servings": 4, "difficulty": 1,
+ "ingredients": ["calamar", "harina", "limón"],
+ "lines": ["600 g de chopitos limpios", "Harina de garbanzo o harina especial para freír", "1 limón", "Aceite de oliva para freír", "Sal"],
+ "steps": ["Seca muy bien los chopitos con papel de cocina y sálalos.", "Pásalos por la harina y sacúdelos en un colador para quitar el exceso.", "Calienta abundante aceite a 180 °C.", "Fríelos en tandas pequeñas 1 minuto y medio, hasta que estén dorados y crujientes.", "Escúrrelos en papel absorbente y sírvelos al momento con gajos de limón."]},
+
+{"name": "Croquetas de bacalao", "meals": ["comida", "cena"], "time": 60, "servings": 6, "difficulty": 2,
+ "ingredients": ["bacalao", "leche", "cebolla", "huevo", "pan rallado", "harina"],
+ "lines": ["300 g de bacalao desalado", "750 ml de leche entera", "1 cebolla pequeña", "90 g de harina", "70 g de mantequilla", "2 huevos", "Pan rallado", "1 pizca de nuez moscada", "Aceite de oliva para freír", "Sal"],
+ "steps": ["Cuece el bacalao en la leche a fuego suave 4 minutos. Sácalo, desmígalo quitando piel y espinas, y reserva la leche.", "En una sartén derrite la mantequilla y pocha la cebolla picada muy fina 8 minutos.", "Añade la harina y cocina 2 minutos removiendo. Incorpora la leche caliente poco a poco, sin dejar de remover, y cocina 10 minutos a fuego suave hasta tener una bechamel espesa.", "Añade el bacalao y la nuez moscada, prueba de sal y extiende la masa en una fuente. Tapa a piel y enfría en la nevera al menos 4 horas.", "Forma las croquetas, pásalas por huevo batido y pan rallado.", "Fríelas en aceite a 180 °C 2 minutos, hasta que estén doradas, y escúrrelas en papel absorbente."]}
+]

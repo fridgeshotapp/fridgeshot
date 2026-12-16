@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-FridgeShot is a PWA recipe finder: the user marks what's in the fridge, picks desayuno/comida/cena, and gets real recipes ranked by how few ingredients are missing. Live at fridgeshot.app. **There is no AI and no per-use cost** (since 2026-12, after the OpenAI account ran out of credits): recipes come from a static catalog built offline from Wikilibros, and matching runs in the browser. No framework, no build step — vanilla JS frontend + Vercel serverless Node.js backend (only health, client-error, waitlist and dormant Stripe).
+FridgeShot is a PWA recipe finder (935 recipes: ~587 from Wikilibros + ~348 originals in scripts/originals/): the user marks what's in the fridge, picks desayuno/comida/cena, and gets real recipes ranked by how few ingredients are missing. Live at fridgeshot.app. **There is no AI and no per-use cost** (since 2026-12, after the OpenAI account ran out of credits): recipes come from a static catalog built offline from Wikilibros, and matching runs in the browser. No framework, no build step — vanilla JS frontend + Vercel serverless Node.js backend (only health, client-error, waitlist and dormant Stripe).
 
 ## Working copy
 
