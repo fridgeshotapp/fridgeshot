@@ -45,3 +45,20 @@ test('lineIsMissing: reconoce el ingrediente en la línea (plurales incluidos)',
   assert.equal(lineIsMissing('2 huevos', ['lenteja', 'chorizo']), false);
   assert.equal(lineIsMissing('Sal', []), false);
 });
+
+test('sumQuantities: suma por unidad, convierte kg/l y separa lo que no se puede leer', () => {
+  const { sumQuantities } = require('../assets/match.js');
+  assert.deepEqual(sumQuantities(['8 huevos', '2 huevos', '4 Huevos']), { text: '14', unknown: 0 });
+  assert.deepEqual(sumQuantities(['1 kg de patatas', '800 g de patata', '3 patatas']), { text: '3 · 1,8 kg', unknown: 0 });
+  assert.deepEqual(sumQuantities(['1/2 litro de leche', '250 ml de leche']), { text: '750 ml', unknown: 0 });
+  assert.deepEqual(sumQuantities(['1 ½ tazas de arroz', '2 tazas de arroz']), { text: '3,5 tazas', unknown: 0 });
+  assert.deepEqual(sumQuantities(['200 g de chorizo', 'Chorizo']), { text: '200 g', unknown: 1 });
+  assert.deepEqual(sumQuantities(['Sal']), { text: '', unknown: 1 });
+});
+
+test('lineIsMissing: la coincidencia empieza en palabra ("arroz" no casa con "macarrones")', () => {
+  const { lineIsMissing } = require('../assets/match.js');
+  assert.equal(lineIsMissing('250 g de macarrones', ['arroz']), false);
+  assert.equal(lineIsMissing('2 tazas de arroz', ['arroz']), true);
+  assert.equal(lineIsMissing('Ajo (3 dientes)', ['ajo']), true);
+});

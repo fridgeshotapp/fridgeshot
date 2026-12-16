@@ -92,7 +92,7 @@ marketing/          Non-deployed marketing material (see Marketing)
 
 `vercel.json` sets `maxDuration` 15s for the Stripe webhook; the rest use the default.
 
-**App flow (`app.html`):** setup (meal, preselected by hour) → ingredients picker (collapsible groups from `CATALOG.vocabulary`, search, "Mi nevera" persisted in `localStorage.fridgeshot_fridge` + `user_preferences.pantry_items`) → results (`generateRecipes()` — historical name, it only queries the catalog; pages of 20) → detail (missing ingredients highlighted, servings scaler, step mode, shopping list, share, credits). `toAppRecipe()` maps catalog entries to the legacy recipe shape the saved/shopping/share code expects; `enrichFromCatalog()` adds photo/source to recipes saved in the AI era. **Mi semana** (`screen-week`): recipes assigned to weekdays in `localStorage.fridgeshot_week` (device only, not synced), with a combined shopping list of what's missing vs "Mi nevera".
+**App flow (`app.html`):** setup (meal, preselected by hour) → ingredients picker (collapsible groups from `CATALOG.vocabulary`, search, "Mi nevera" persisted in `localStorage.fridgeshot_fridge` + `user_preferences.pantry_items`) → results (`generateRecipes()` — historical name, it only queries the catalog; pages of 20) → detail (missing ingredients highlighted, servings scaler, step mode, shopping list, share, credits). `toAppRecipe()` maps catalog entries to the legacy recipe shape the saved/shopping/share code expects; `enrichFromCatalog()` adds photo/source to recipes saved in the AI era. **Mi semana** (`screen-week`): recipes assigned to weekdays in `localStorage.fridgeshot_week` (+ `fridgeshot_week_at`, last edit time), synced to `user_preferences.week_menu` when signed in (newest `at` wins; catalog recipes stored by id only; sync silently disables itself if migration `20261214000000_week_menu.sql` isn't applied). Combined shopping list of what's missing vs "Mi nevera", with quantities summed by `FridgeMatch.sumQuantities()`. Recipes without a photo show a colour cover (`recipe.art = {e: emoji, c: colour}`, computed in `build-catalog.js` from the main ingredient; `recipeArtHtml()`), also used as the `onerror` fallback of broken photos.
 
 ## Key patterns
 
@@ -150,7 +150,7 @@ PostHog only loads in `app.html`; the landing forwards its query string (UTM par
 |---|---|
 | `user_subscriptions` | Stripe subscription status per user (`active`, `trialing`, `cancelled`) |
 | `saved_recipes` | Recipes favourited by users |
-| `user_preferences` | `pantry_items` = the user's "Mi nevera" selection; other columns (time, servings, diet, `kitchen_tools`, `appliance`) are AI-era legacy, written with neutral values |
+| `user_preferences` | `pantry_items` = the user's "Mi nevera" selection; `week_menu` = Mi semana (jsonb `{at, items}`); other columns (time, servings, diet, `kitchen_tools`, `appliance`) are AI-era legacy, written with neutral values |
 | `waitlist` | Email capture (upsert by email, rate-limited 5/h) |
 
 Schema changes live in `supabase/migrations/` (the Supabase MCP is read-only, so apply them from the Supabase dashboard SQL editor).

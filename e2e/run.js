@@ -64,7 +64,7 @@ const ok = msg => console.log(`  ✓ ${++step}. ${msg}`);
   ok(`detalle: ${await page.textContent('.recipe-detail-name')}`);
 
   // 2. Mi semana
-  await page.click('text=📅 Añadir a mi semana');
+  await page.click('button:has-text("Añadir a mi semana")');
   await page.click('#weekDayButtons .week-day-btn >> nth=0');
   await page.click('#detailBackBtn');
   await page.waitForSelector('#screen-recipes.active');

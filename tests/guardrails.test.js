@@ -136,6 +136,7 @@ test('catálogo: data/recipes.json es válido y completo', () => {
     ids.add(r.id);
     assert.ok(r.name && r.source, r.id);
     if (r.origin) assert.equal(r.origin, 'fridgeshot', `${r.id}: origin desconocido`);
+    assert.ok(r.art && r.art.e && /^#[0-9A-Fa-f]{6}$/.test(r.art.c), `${r.id}: sin portada (art) válida`);
     assert.ok(r.meals.length && r.meals.every(m => MEALS.includes(m)), `${r.id}: meals ${r.meals}`);
     assert.ok(r.ingredients.length >= 1 && r.lines.length >= 2 && r.steps.length >= 1, r.id);
     r.ingredients.forEach(i => used.add(i));
@@ -177,4 +178,10 @@ test('páginas /recetas: generadas y al día con el catálogo (npm run pages), c
   for (const [, href] of read('index.html').matchAll(/href="(\/recetas\/[^"]*)"/g)) {
     assert.ok(fs.existsSync(path.join(ROOT, href, 'index.html')), `la landing enlaza a ${href}, que no existe`);
   }
+});
+
+test('rate limit: Redis falla rápido y la librería nunca deja pasar por timeout (se usa el respaldo en memoria)', () => {
+  const src = read('api/_ratelimit.js');
+  assert.match(src, /retry:\s*\{\s*retries:\s*1/, 'el cliente Redis debe reintentar como mucho 1 vez');
+  assert.match(src, /timeout:\s*0/, 'Ratelimit necesita timeout: 0 (si no, a los 5 s devuelve success:true)');
 });

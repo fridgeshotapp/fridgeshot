@@ -29,6 +29,7 @@ const diffLabel = d => !d ? null : d <= 2 ? 'Fácil' : d === 3 ? 'Media' : 'Dif�
 const isOriginal = r => r.origin === 'fridgeshot';
 const wikibooksUrl = source => 'https://es.wikibooks.org/wiki/' + source.split('/').map(p => encodeURIComponent(p.replace(/ /g, '_'))).join('/');
 const recipeUrl = r => `/recetas/${r.id}/`;
+const art = (r, cls) => `<span class="art ${cls}" style="--art:${/^#[0-9a-f]{6}$/i.test(r.art?.c) ? r.art.c : '#5B4B9E'}"><span>${esc(r.art?.e || '🍽️')}</span></span>`;
 const basics = new Set(cat.basics);
 const mainIngs = r => r.ingredients.filter(i => !basics.has(i));
 
@@ -88,7 +89,7 @@ const cta = (href, text = 'Abrir en FridgeShot') => `
 
 function cardList(list) {
   return `<ul class="cards">${list.map(r => `
-  <li><a href="${recipeUrl(r)}">${r.image ? `<img src="${esc(r.image.url)}" alt="" loading="lazy" width="72" height="72">` : '<span class="ph">🍽️</span>'}
+  <li><a href="${recipeUrl(r)}">${r.image ? `<img src="${esc(r.image.url)}" alt="" loading="lazy" width="72" height="72">` : art(r, 'ph')}
     <span><b>${esc(r.name)}</b><small>${[r.time && `${r.time} min`, mainIngs(r).slice(0, 4).join(', ')].filter(Boolean).map(esc).join(' · ')}</small></span></a></li>`).join('')}
 </ul>`;
 }
@@ -135,7 +136,7 @@ function recipePage(r) {
 <article>
   <h1>${esc(r.name)}</h1>
   <p class="meta">${meta.map(m => `<span>${esc(m)}</span>`).join('')}</p>
-  ${r.image ? `<img class="hero" src="${esc(r.image.url)}" alt="${esc(r.name)}" width="640" height="420">` : ''}
+  ${r.image ? `<img class="hero" src="${esc(r.image.url)}" alt="${esc(r.name)}" width="640" height="420">` : art(r, 'hero hero-art')}
   ${cta(`/app?receta=${encodeURIComponent(r.id)}&utm_source=recetas&utm_medium=seo`, '¿Qué me falta? Ábrela en FridgeShot')}
   <h2>Ingredientes</h2>
   <ul class="lines">${r.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul>
@@ -213,6 +214,8 @@ h1{font-size:30px;line-height:1.2;margin:8px 0 10px}h2{font-size:20px;margin:28p
 .cards{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .cards a{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;text-decoration:none;color:var(--text)}
 .cards img,.cards .ph{width:72px;height:72px;border-radius:10px;object-fit:cover;flex:none;background:#232736;display:flex;align-items:center;justify-content:center;font-size:30px}
+.art,.cards .art{display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:var(--art);background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--art) 70%,white) 0%,var(--art) 55%,color-mix(in srgb,var(--art) 60%,black) 100%)}
+.art>span{filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}.hero-art{height:220px}.hero-art>span{font-size:96px}
 .cards b{display:block;line-height:1.3}.cards small{color:var(--muted);font-size:13px}
 .az{columns:2;padding-left:18px;font-size:14px}.az li{break-inside:avoid}
 .foot{border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:13px;padding:20px}.foot a{color:var(--muted)}

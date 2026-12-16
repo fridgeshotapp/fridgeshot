@@ -12,6 +12,9 @@ function getRedis() {
     redis = new Redis({
       url: process.env.UPSTASH_REDIS_REST_URL,
       token: process.env.UPSTASH_REDIS_REST_TOKEN,
+      // Por defecto reintenta 5 veces con espera exponencial (~4,3 s): con Redis caído cada petición
+      // se colgaba. Un reintento rápido basta; si falla, entra el respaldo en memoria.
+      retry: { retries: 1, backoff: () => 100 },
     });
   }
   return redis;
@@ -24,6 +27,9 @@ function getLimiter(key, requests, window) {
       redis: getRedis(),
       limiter: Ratelimit.slidingWindow(requests, window),
       prefix: `fridgeshot:${key}`,
+      // timeout 0: sin esto, a los 5 s la librería deja pasar la petición (success: true) y se salta
+      // nuestro respaldo en memoria. El único timeout es REDIS_TIMEOUT_MS en rateLimit().
+      timeout: 0,
     });
   }
   return limiters[key];

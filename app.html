@@ -2732,6 +2732,14 @@
     .recipe-credits { color: var(--text-muted); font-size: 11.5px; line-height: 1.5; margin: 16px 2px 8px; }
     .recipe-credits a { color: var(--text-muted); text-decoration: underline; }
   
+    /* PORTADAS DE COLOR (recetas sin foto) */
+    .recipe-art { display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+      background: var(--art);  /* navegadores sin color-mix */
+      background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--art) 70%, white) 0%, var(--art) 55%, color-mix(in srgb, var(--art) 60%, black) 100%); }
+    .recipe-art span { font-size: 40px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.35)); }
+    .recipe-art::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 6px, transparent 6px 14px); }
+    .detail-hero-art { height: 190px; }
+    .detail-hero-art span { font-size: 86px; }
     /* MI SEMANA */
     .week-day { margin: 0 0 14px; }
     .week-day h3 { font-size: 15px; margin: 0 0 8px; color: var(--text); }
@@ -2741,6 +2749,7 @@
     .week-day-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .week-day-btn { padding: 14px 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--card, #1A1D27); color: var(--text); font-size: 15px; font-weight: 600; cursor: pointer; }
     .week-day-btn.today { border-color: #00C896; }
+    .week-qty { color: #00C896; font-weight: 700; font-size: 13px; margin-left: 4px; }
     #weekActions .btn-secondary { margin-top: 10px; }
 </style>
   <script src="/assets/supabase.min.js"></script>
@@ -3454,6 +3463,9 @@
     const { error: upsertErr } = await _supabase.from('user_preferences').upsert(cloudPrefsRow());
     if (upsertErr) console.error('user_preferences upsert:', upsertErr);
 
+    // 6. Mi semana (la versión más reciente gana)
+    try { await syncWeekWithCloud(cloudPrefs); } catch (e) { console.error('week sync:', e); }
+
     return !savedErr && !upsertErr;
   }
 
@@ -3904,6 +3916,7 @@
       steps: r.steps,
       servings: r.servings || null,
       image: r.image || null,
+      art: r.art || null,
       source: r.source,
       meals: r.meals,
       ingredients: r.ingredients,
@@ -3944,11 +3957,16 @@
     more.textContent = `Ver más recetas (${left})`;
   }
 
+  // Portada de color (emoji + color del ingrediente principal, calculada en build-catalog) para recetas sin foto
+  function recipeArtHtml(recipe, cls) {
+    const art = recipe.art || { e: (recipe.meals || [])[0] === 'desayuno' && (recipe.meals || []).length === 1 ? '🥐' : '🍽️', c: '#5B4B9E' };
+    const c = /^#[0-9a-f]{6}$/i.test(art.c) ? art.c : '#5B4B9E';
+    return `<div class="${cls} recipe-art" style="--art:${c}"><span>${escapeHtml(art.e)}</span></div>`;
+  }
   function recipeThumbHtml(recipe, cls = 'recipe-thumb') {
-    const ph = (recipe.meals || [])[0] === 'desayuno' && (recipe.meals || []).length === 1 ? '🥐' : '🍽️';
-    if (!recipe.image?.url) return `<div class="${cls} recipe-thumb-ph">${ph}</div>`;
+    if (!recipe.image?.url) return recipeArtHtml(recipe, cls);
     return `<img class="${cls}" src="${escapeHtml(recipe.image.url)}" alt="" loading="lazy" decoding="async"
-      onerror="this.outerHTML='<div class=&quot;${cls} recipe-thumb-ph&quot;>${ph}</div>'">`;
+      onerror="this.outerHTML=this.dataset.fallback" data-fallback="${escapeHtml(recipeArtHtml(recipe, cls))}">`;
   }
 
   function recipeCardEl(recipe, i) {
@@ -4051,9 +4069,9 @@
 
   function renderRecipePhotoSection(recipe) {
     const el = document.getElementById('recipePhotoSection');
-    el.innerHTML = recipe?.image?.url
-      ? `<img class="detail-hero" src="${escapeHtml(recipe.image.url)}" alt="${escapeHtml(recipe.name)}" onerror="this.remove()">`
-      : '';
+    el.innerHTML = !recipe ? '' : recipe.image?.url
+      ? `<img class="detail-hero" src="${escapeHtml(recipe.image.url)}" alt="${escapeHtml(recipe.name)}" onerror="this.outerHTML=this.dataset.fallback" data-fallback="${escapeHtml(recipeArtHtml(recipe, 'detail-hero detail-hero-art'))}">`
+      : recipeArtHtml(recipe, 'detail-hero detail-hero-art');
   }
 
   function showRecipeDetail(index) {
@@ -4321,7 +4339,7 @@
     const c = CATALOG && (CATALOG.byId.get(recipe.id) || CATALOG.byName.get(String(recipe.name || '').toLowerCase()));
     if (!c) return recipe;
     const base = toAppRecipe(c);
-    return { ...base, ...recipe, image: recipe.image || base.image, source: recipe.source || base.source,
+    return { ...base, ...recipe, image: recipe.image || base.image, source: recipe.source || base.source, art: recipe.art || base.art,
       meals: recipe.meals || base.meals, servings: recipe.servings || base.servings, ingredients: recipe.ingredients || base.ingredients };
   }
   function toggleSaveCurrentRecipe() {
@@ -4535,7 +4553,55 @@
   function getWeek() {
     try { return JSON.parse(localStorage.getItem('fridgeshot_week') || '[]'); } catch { return []; }
   }
-  function setWeek(w) { localStorage.setItem('fridgeshot_week', JSON.stringify(w)); }
+  function setWeek(w, { at = Date.now(), sync = true } = {}) {
+    localStorage.setItem('fridgeshot_week', JSON.stringify(w));
+    localStorage.setItem('fridgeshot_week_at', String(at));
+    if (sync) scheduleWeekPush();
+  }
+  const getWeekAt = () => Number(localStorage.getItem('fridgeshot_week_at') || 0);
+
+  // ── Sincronización con la cuenta (user_preferences.week_menu) ──
+  // Gana la versión editada más recientemente ("at"). Si la columna aún no existe
+  // (migración 20261214000000_week_menu.sql sin aplicar), se desactiva sin molestar.
+  let _weekColumnMissing = false, _weekPushTimer = null;
+  function scheduleWeekPush() {
+    clearTimeout(_weekPushTimer);
+    _weekPushTimer = setTimeout(pushWeekToCloud, 1500);
+  }
+  function weekToCloud() {
+    return {
+      at: getWeekAt(),
+      items: getWeek().map(({ day, recipe }) => recipe.id && CATALOG?.byId?.has(recipe.id) ? { d: day, id: recipe.id } : { d: day, r: recipe }),
+    };
+  }
+  async function weekFromCloud(menu) {
+    const c = await loadCatalog().catch(() => null);
+    return (menu.items || []).map(it => {
+      const cr = it.id && c?.byId.get(it.id);
+      const recipe = cr ? weekSnapshot(toAppRecipe(cr)) : it.r;
+      return recipe ? { day: Math.min(6, Math.max(0, it.d | 0)), recipe } : null;
+    }).filter(Boolean);
+  }
+  async function pushWeekToCloud() {
+    if (!_currentUser || !_supabase || _weekColumnMissing) return;
+    await loadCatalog().catch(() => {});
+    const { error } = await _supabase.from('user_preferences').upsert({ user_id: _currentUser.id, week_menu: weekToCloud() });
+    if (error) {
+      if (/week_menu/.test(error.message || '') || error.code === 'PGRST204' || error.code === '42703') _weekColumnMissing = true;
+      else console.error('week_menu upsert:', error);
+    }
+  }
+  async function syncWeekWithCloud(cloudPrefs) {
+    if (!cloudPrefs) { if (getWeek().length) await pushWeekToCloud(); return; } // usuario nuevo: la fila se acaba de crear
+    if (!('week_menu' in cloudPrefs)) { _weekColumnMissing = true; return; }      // migración sin aplicar
+    const cloud = cloudPrefs.week_menu || {};
+    if ((cloud.at || 0) > getWeekAt()) {
+      setWeek(await weekFromCloud(cloud), { at: cloud.at, sync: false });
+      if (_currentScreen === 'week') renderWeek();
+    } else if (getWeekAt() > (cloud.at || 0)) {
+      await pushWeekToCloud();
+    }
+  }
   // Copia ligera de la receta (como las guardadas) para no depender del catálogo
   function weekSnapshot(r) {
     const { missing, ...rest } = r;
@@ -4615,20 +4681,28 @@
   // Lista conjunta: lo que falta (según Mi nevera) en todas las recetas de la semana,
   // agrupado por ingrediente y con las recetas que lo usan.
   function showWeekShoppingList() {
-    const need = new Map();
+    const need = new Map(); // ingrediente → { used: [receta (día)], lines: [líneas de cantidad] }
     for (const { day, recipe } of getWeek()) {
+      const lines = recipe.all_ingredients || [];
       for (const ing of recipeMissing({ ...recipe, missing: null })) {
-        if (!need.has(ing)) need.set(ing, []);
-        need.get(ing).push(`${recipe.name} (${WEEK_DAYS[day].slice(0, 3).toLowerCase()})`);
+        if (!need.has(ing)) need.set(ing, { used: [], lines: [] });
+        const e = need.get(ing);
+        e.used.push(`${recipe.name} (${WEEK_DAYS[day].slice(0, 3).toLowerCase()})`);
+        const line = lines.find(l => FridgeMatch.lineIsMissing(l, [ing]));
+        e.lines.push(line || '');
       }
     }
-    const items = [...need].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], 'es'));
-    shoppingMissingItems = items.map(([ing, used]) => `${cap(ing)}${used.length > 1 ? ` (x${used.length})` : ''}`);
+    const qtyText = e => {
+      const { text, unknown } = FridgeMatch.sumQuantities(e.lines);
+      return [text, unknown && text ? '+ al gusto' : (!text ? 'al gusto' : '')].filter(Boolean).join(' ');
+    };
+    const items = [...need].sort((a, b) => b[1].used.length - a[1].used.length || a[0].localeCompare(b[0], 'es'));
+    shoppingMissingItems = items.map(([ing, e]) => `${cap(ing)}: ${qtyText(e)}`);
     document.getElementById('shoppingContent').innerHTML = items.length
-      ? items.map(([ing, used]) => `<div class="shopping-item">
+      ? items.map(([ing, e]) => `<div class="shopping-item">
           <div class="shopping-dot dot-missing"></div>
-          <span><b>${escapeHtml(cap(ing))}</b><br><small style="color:var(--text-muted)">${used.map(escapeHtml).join(' · ')}</small></span>
-        </div>`).join('') + '<p class="kitchen-hint">Se descuenta lo que tienes marcado en «Mi nevera». Sal, aceite y otros básicos se dan por supuestos.</p>'
+          <span style="flex:1"><b>${escapeHtml(cap(ing))}</b> <span class="week-qty">${escapeHtml(qtyText(e))}</span><br><small style="color:var(--text-muted)">${e.used.map(escapeHtml).join(' · ')}</small></span>
+        </div>`).join('') + '<p class="kitchen-hint">Cantidades sumadas de las recetas de la semana (para sus raciones originales). Se descuenta lo que tienes en «Mi nevera»; sal, aceite y otros básicos se dan por supuestos.</p>'
       : '<p style="color:var(--text-muted);font-size:14px;padding:12px 0">¡Tienes todo lo de la semana! 🎉</p>';
     document.getElementById('shoppingModal').classList.add('show');
     posthog.capture('week_shopping_list_opened', { recipes: getWeek().length, items: items.length });

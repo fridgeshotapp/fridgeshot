@@ -186,6 +186,53 @@ async function openverseOne(name) {
   return null;
 }
 
+// "Portada" para recetas sin foto: emoji + color del ingrediente que mejor representa el plato.
+// Prioridad: pescado/marisco > carne > base del plato (pasta, arroz, legumbre…) > resto, en el orden de la receta.
+const EMOJI = {
+  gambas: '🦐', calamar: '🦑', sepia: '🦑', pulpo: '🐙', mejillón: '🦪', almeja: '🦪', salmón: '🐟', atún: '🐟', bacalao: '🐟',
+  'pescado blanco': '🐟', sardina: '🐟', anchoa: '🐟', boquerón: '🐟', trucha: '🐟', dorada: '🐟', lubina: '🐟', caballa: '🐟', rape: '🐟',
+  pollo: '🍗', pavo: '🍗', pato: '🍗', ternera: '🥩', 'carne picada': '🥩', cordero: '🥩', cabrito: '🥩', conejo: '🥩', cerdo: '🥓',
+  beicon: '🥓', jamón: '🥓', lacón: '🥓', chorizo: '🌭', salchicha: '🌭', longaniza: '🌭', butifarra: '🌭', morcilla: '🌭', sobrasada: '🌭',
+  pasta: '🍝', arroz: '🍚', lenteja: '🫘', garbanzo: '🫘', alubia: '🫘', 'tortilla de trigo': '🌯', hojaldre: '🥐', avena: '🥣',
+  huevo: '🥚', queso: '🧀', leche: '🥛', yogur: '🥛', nata: '🥛', mantequilla: '🧈',
+  patata: '🥔', tomate: '🍅', calabacín: '🥒', pepino: '🥒', berenjena: '🍆', champiñón: '🍄', seta: '🍄', zanahoria: '🥕',
+  pimiento: '🫑', guindilla: '🌶️', maíz: '🌽', aguacate: '🥑', brócoli: '🥦', coliflor: '🥦', lechuga: '🥬', espinaca: '🥬',
+  acelga: '🥬', col: '🥬', calabaza: '🎃', boniato: '🍠', cebolla: '🧅', puerro: '🧅', ajo: '🧄', guisante: '🫛', 'judía verde': '🫛',
+  plátano: '🍌', manzana: '🍎', pera: '🍐', fresa: '🍓', naranja: '🍊', limón: '🍋', piña: '🍍', melocotón: '🍑', mango: '🥭',
+  coco: '🥥', cereza: '🍒', uva: '🍇', kiwi: '🥝', chocolate: '🍫', cacao: '🍫', miel: '🍯', pan: '🍞', almendra: '🌰', nuez: '🌰',
+};
+const GROUP_COLOR = {
+  'Pescado y marisco': '#1F6FA8', Carne: '#B3412E', 'Huevos y lácteos': '#C2901A', 'Verduras y hortalizas': '#3C8D4A',
+  Despensa: '#9A6230', Fruta: '#C2457A', 'Especias y hierbas': '#5E7D2F',
+};
+const BASE = new Set(['pasta', 'arroz', 'lenteja', 'garbanzo', 'alubia', 'tortilla de trigo', 'hojaldre', 'avena']);
+// Tipo de plato por la primera palabra del nombre (tiene prioridad sobre el ingrediente).
+const DISH = [
+  [/^(macarron|espagueti|tallarin|fideo|lasana|canelon|fettuccine|nyoqui|noqui|pasta)/, '🍝'], [/^(paella|arroz)/, '🥘'],
+  [/^(ensalada|ensaladilla)/, '🥗'], [/^(sopa|crema|caldo|pure|potaje|cocido|guiso|estofado|gazpacho|salmorejo|porrusalda)/, '🍲'],
+  [/^pizza/, '🍕'], [/^hamburguesa/, '🍔'], [/^(sandwich|bocadillo|croque|mollete|club)/, '🥪'], [/^(tostada|tosta)/, '🍞'],
+  [/^(bizcocho|tarta|pastel|mug cake|muffin|magdalena)/, '🍰'], [/^(galleta|cookie)/, '🍪'], [/^(empanad)/, '🥟'],
+  [/^(tortitas|pancake|crep)/, '🥞'], [/^gofre/, '🧇'], [/^(batido|zumo|smoothie)/, '🥤'], [/^(porridge|avena|bowl|granola)/, '🥣'],
+  [/^(tortilla de patata|tortilla espanola)/, '🍳'], [/^(huevo|revuelto)/, '🍳'],
+];
+function recipeArt(r) {
+  const dish = DISH.find(([re]) => re.test(plain(r.name)))?.[1];
+  if (dish) {
+    const main = r.ingredients.find(i => GROUP_OF[i] === 'Pescado y marisco') || r.ingredients.find(i => GROUP_OF[i] === 'Carne') || r.ingredients.find(i => GROUP_OF[i]);
+    return { e: dish, c: GROUP_COLOR[GROUP_OF[main]] || '#5B4B9E' };
+  }
+  // 1º: el ingrediente que aparece antes en el nombre ("Lentejas con chorizo" → lenteja)
+  const nm = ' ' + plain(r.name) + ' ';
+  const inName = Object.keys(EMOJI).map(i => ({ i, at: nm.search(new RegExp(`\\s${plain(i)}(e?s)?\\s`)) }))
+    .filter(x => x.at >= 0).sort((a, b) => a.at - b.at)[0]?.i;
+  if (inName) return { e: EMOJI[inName], c: GROUP_COLOR[GROUP_OF[inName]] || '#5B4B9E' };
+  const ings = r.ingredients.filter(i => EMOJI[i]);
+  const pick = ings.find(i => GROUP_OF[i] === 'Pescado y marisco') || ings.find(i => GROUP_OF[i] === 'Carne')
+    || ings.find(i => BASE.has(i)) || (/^(tostada|bizcoch|torta|galleta|magdalena|muffin|crep|gofre|tortita)/i.test(r.name) ? null : ings[0]);
+  if (!pick) return { e: r.meals.length === 1 && r.meals[0] === 'desayuno' ? '🥐' : '🍽️', c: '#5B4B9E' };
+  return { e: EMOJI[pick], c: GROUP_COLOR[GROUP_OF[pick]] || '#5B4B9E' };
+}
+
 // Recetas escritas para FridgeShot (texto propio).
 function loadOriginals() {
   const dir = path.join(__dirname, 'originals');
@@ -506,6 +553,7 @@ function parseRecipe(page) {
 
   const ov = await cachedLookup('openverse.json', recipes.filter(r => !r.image).map(r => r.name), openverseOne);
   for (const r of recipes) if (!r.image && ov[r.name] && !OV_REJECT.has(r.name)) r.image = ov[r.name];
+  for (const r of recipes) r.art = recipeArt(r);
 
   // Vocabulario de ingredientes (con nº de recetas) para el selector de la app
   const count = {};
