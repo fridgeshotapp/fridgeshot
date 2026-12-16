@@ -1,4 +1,4 @@
-const CACHE = 'fridgeshot-v14';
+const CACHE = 'fridgeshot-v15';
 const STATIC = ['/app', '/assets/logo.svg', '/assets/favicon.svg', '/manifest.json', '/assets/icon-180-v2.png', '/assets/icon-192-v2.png', '/assets/icon-512-v2.png', '/assets/supabase.min.js', '/assets/match.js'];
 
 self.addEventListener('install', e => {

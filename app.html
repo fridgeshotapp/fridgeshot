@@ -1794,7 +1794,7 @@
     /* ─── PWA INSTALL BANNER ─────────────────────────────────── */
     .install-banner {
       position: fixed;
-      bottom: -100px;
+      bottom: -220px;
       left: 50%;
       transform: translateX(-50%);
       width: min(460px, calc(100vw - 24px));
@@ -2826,6 +2826,135 @@
     body.tabs-on .install-banner.visible { bottom: calc(80px + env(safe-area-inset-bottom)); }
     body.tabs-on.install-visible .screen.active { padding-bottom: calc(180px + env(safe-area-inset-bottom)); }
 
+
+    /* ─── PANTALLAS INTERIORES — estilo app (ingredientes, resultados, detalle) ─── */
+    .app-header { gap: 12px; }
+    .app-title { font-size: 19px; font-weight: 800; color: var(--text); letter-spacing: -.2px; }
+    .app-title-wrap { min-width: 0; }
+    .app-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 1px; }
+    .icon-btn { width: 40px; height: 40px; border-radius: 12px; border: 1px solid #2A2F3B; background: #161922; color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; flex: none; -webkit-tap-highlight-color: transparent; }
+    .header .back-btn.icon-btn { width: 40px; height: 40px; border-radius: 12px; background: #161922; border: 1px solid #2A2F3B; font-size: 0; }
+    .icon-btn .ic { width: 21px; height: 21px; }
+    .icon-btn.ghost { border: none; background: none; width: 36px; height: 36px; color: #8B949E; }
+    .ic.heart.on { color: #F25C78; }
+    .search-field { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; margin: 0 0 12px; border-radius: 14px; background: #1A1D27; border: 1px solid #2A2F3B; cursor: text; }
+    .search-field:focus-within { border-color: #00C896; }
+    .search-field .ic { color: #8B949E; width: 19px; height: 19px; }
+    .search-field input { flex: 1; min-width: 0; height: 100%; border: none; outline: none; background: none; color: var(--text); font: inherit; font-size: 16px; padding: 0; }
+    .search-field input::placeholder { color: #6E7681; }
+    .search-field.compact { height: 42px; margin: 10px 0 10px; }
+    .search-field.compact input { font-size: 15px; }
+    .ing-chip { display: inline-flex; align-items: center; gap: 5px; }
+    .ing-chip.on { background: #00C896; border-color: #00C896; color: #06281f; font-weight: 700; }
+    .chip-ic { width: 15px; height: 15px; stroke-width: 2.4; }
+    .ing-selected-box { background: #161922; border: 1px solid #23273A; border-style: solid; }
+    .sel-head { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .5px; }
+    .sel-head span { color: #00C896; }
+    .ing-group-head .ing-group-meta { display: inline-flex; align-items: center; gap: 8px; color: var(--text-muted); }
+    .ing-group-meta b { color: #06281f; background: #00C896; border-radius: 999px; min-width: 20px; height: 20px; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px; }
+    .grp-chev { width: 18px; height: 18px; transition: transform .2s; }
+    .ing-group.open .grp-chev { transform: rotate(180deg); }
+    .hits-head { margin: 4px 0 6px; font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .5px; }
+    #ingRecipeHits { margin-bottom: 10px; }
+    .hit-row { width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px; margin-bottom: 6px; border-radius: 14px; background: #1A1D27; border: 1px solid #2A2F3B;
+      color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+    .hit-thumb { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex: none; }
+    .hit-thumb.recipe-art span { font-size: 24px; }
+    .hit-body { flex: 1; min-width: 0; }
+    .hit-body b { display: block; font-size: 14.5px; line-height: 1.3; }
+    .hit-body small { display: block; font-size: 12.5px; color: var(--text-muted); }
+    .hit-chev { color: #5A6270; }
+    .ing-ready { text-align: center; font-size: 13px; color: var(--text-muted); margin: 0 0 8px; }
+
+    #screen-recipes .seg.results-seg { grid-template-columns: repeat(4, 1fr); margin-top: 0; }
+    #screen-recipes .seg-btn { height: 34px; font-size: 13.5px; background: none; border: none; font-family: inherit; }
+    #screen-recipes .seg-btn.selected { background: #262A36; color: #F0F2F5; }
+    .filter-row { display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px 14px; padding: 0 20px; scrollbar-width: none; }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .filter-pill { flex: none; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid #2A2F3B; background: #161922; color: #C9D1D9; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+    .filter-pill.on { background: rgba(0,200,150,.16); border-color: #00C896; color: #00C896; }
+    .filter-pill[hidden] { display: none; }
+    .recipe-card.catalog-card { background: #1A1D27; border: 1px solid #23273A; border-radius: 16px; padding: 10px; gap: 14px; box-shadow: none; }
+    .recipe-card.catalog-card .recipe-thumb { width: 88px; height: 88px; border-radius: 12px; }
+    .catalog-card .recipe-name { font-size: 15.5px; font-weight: 700; line-height: 1.3; }
+    .rc-meta2 { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 5px 0 4px; color: var(--text-muted); font-size: 12.5px; }
+    .rc-meta2 .dot { width: 3px; height: 3px; border-radius: 50%; background: #4A5160; margin: 0 4px; }
+    .rc-ic { width: 14px; height: 14px; margin-right: 3px; vertical-align: -2px; }
+    .rc-ok, .rc-missing, .rc-key { display: block; font-size: 13px; font-weight: 600; }
+    .rc-ok { color: #00C896; } .rc-missing { color: #F0A060; } .rc-key { color: var(--text-muted); font-weight: 500; }
+    .catalog-card .save-btn.icon-btn.ghost { align-self: flex-start; }
+    .empty-ic { width: 40px; height: 40px; color: #4A5160; }
+
+    #screen-detail .header { margin-bottom: 0; }
+    #recipePhotoSection { margin: 0 -20px; }
+    #recipePhotoSection .detail-hero { width: 100%; height: 280px; border-radius: 0; margin: 0; object-fit: cover; }
+    #recipePhotoSection .detail-hero-art { height: 220px; }
+    .recipe-detail-header.plain { background: none; border: none; box-shadow: none; padding: 18px 0 4px; margin: 0; }
+    .detail-kicker { margin: 0 0 4px; font-size: 12.5px; font-weight: 700; color: #00C896; text-transform: uppercase; letter-spacing: .6px; }
+    .recipe-detail-header.plain .recipe-detail-name { font-size: 26px; font-weight: 800; line-height: 1.2; letter-spacing: -.3px; color: var(--text); margin: 0 0 14px; }
+    .detail-facts { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid #23273A; border-radius: 16px; background: #161922; }
+    .fact { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 6px; }
+    .fact + .fact { border-left: 1px solid #23273A; }
+    .fact .ic { color: #00C896; width: 20px; height: 20px; margin-bottom: 2px; }
+    .fact b { font-size: 14.5px; } .fact small { font-size: 11.5px; color: var(--text-muted); }
+    .have-card { margin: 14px 0 0; padding: 14px 16px; border-radius: 16px; background: rgba(249,115,22,.08); border: 1px solid rgba(249,115,22,.30); }
+    .have-card.ok { background: rgba(0,200,150,.08); border-color: rgba(0,200,150,.35); }
+    .have-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 14.5px; }
+    .have-top span { font-size: 13px; color: var(--text-muted); font-weight: 700; }
+    .have-bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.08); margin: 10px 0 0; overflow: hidden; }
+    .have-bar i { display: block; height: 100%; border-radius: 3px; background: #F97316; }
+    .have-card.ok .have-bar i { background: #00C896; }
+    .have-card p { margin: 10px 0 0; font-size: 13px; color: var(--text-muted); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .miss-chip { padding: 3px 10px; border-radius: 999px; background: rgba(249,115,22,.15); color: #F0A060; font-weight: 600; font-size: 12.5px; }
+    .detail-actions { margin: 14px 0 6px; }
+    .detail-actions .btn-primary, .detail-actions .btn-secondary { display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .detail-actions .btn-primary .ic { width: 18px; height: 18px; fill: currentColor; }
+    .detail-actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .detail-actions-row .btn-secondary { margin: 0; font-size: 13.5px; padding: 12px 8px; }
+    .detail-actions-row .ic { width: 18px; height: 18px; }
+    #screen-detail .section-card { background: #161922; border: 1px solid #23273A; border-radius: 16px; box-shadow: none; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .section-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
+    .section-head small { font-size: 12px; color: var(--text-muted); }
+    .section-head .servings-scaler { margin: 0; padding: 3px; gap: 6px; background: #1F2330; border-radius: 999px; }
+    .section-head .servings-scaler-btn { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+    .section-head .servings-scaler-btn .ic { width: 15px; height: 15px; }
+    .section-head .servings-scaler-label { font-size: 13px; min-width: 76px; text-align: center; }
+    #screen-detail .ingredient-list li { position: relative; padding-left: 26px; }
+    #screen-detail .ingredient-list li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: #4A5160; }
+    #screen-detail .ingredient-list li.ing-have::before { width: 12px; height: 7px; border-radius: 0; background: none; border-left: 2px solid #00C896; border-bottom: 2px solid #00C896; transform: rotate(-45deg); top: .42em; left: 0; }
+    #screen-detail .ingredient-list li.ing-missing::before { background: #F97316; }
+    #screen-detail .ingredient-list li.ing-missing::after { content: 'falta'; margin-left: 6px; font-size: 11px; font-weight: 700; color: #F0A060; background: rgba(249,115,22,.15); border-radius: 999px; padding: 1px 7px; vertical-align: 1px; opacity: 1; }
+
+    #screen-detail .section-card h3, .section-head h3 { text-transform: none; color: var(--text); letter-spacing: -.2px; font-size: 17px; font-weight: 800; }
+    .detail-actions-row .btn-secondary { flex-direction: column; gap: 4px; white-space: nowrap; font-size: 12.5px; padding: 11px 6px; }
+    .search-field input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; height: 18px; width: 18px; border-radius: 50%; cursor: pointer;
+      background: #3A404D url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F0F2F5' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7 7 17'/%3E%3C/svg%3E") center/10px no-repeat; }
+
+    /* Pulido: bienvenida, vacíos, modo cocina, tipografía de botones */
+    button, input, select, textarea { font-family: inherit; }
+    .ob-hero { position: relative; width: 132px; height: 132px; margin: 0 auto 32px; border-radius: 36px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(145deg, #00C896, #00936E); box-shadow: 0 24px 60px rgba(0,200,150,.28); }
+    .ob-hero-ring { position: absolute; inset: -14px; border-radius: 46px; border: 1px solid rgba(0,200,150,.25); }
+    .ob-hero-ic { width: 64px; height: 64px; color: #06281f; stroke-width: 1.6; }
+    .ob-step-icon { width: 48px; height: 48px; border-radius: 14px; background: rgba(0,200,150,.14); color: #00C896; display: flex; align-items: center; justify-content: center; font-size: 0; flex: none; }
+    .ob-step-icon .ic { width: 24px; height: 24px; }
+    .ob-next { font-family: inherit; font-weight: 800; }
+    .empty-state p b { color: var(--text); font-size: 16px; display: inline-block; margin-bottom: 4px; }
+    .empty-state .empty-ic { width: 44px; height: 44px; color: #4A5160; stroke-width: 1.5; }
+    .empty-state-icon { margin-bottom: 12px; }
+    .btn-ic { display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn-ic .ic { width: 19px; height: 19px; }
+    #screen-saved .filter-chip { font-family: inherit; }
+    .step-text-big { font-size: 21px !important; line-height: 1.55 !important; text-align: left !important; font-weight: 600 !important; max-width: 640px; }
+    .step-close-btn { display: flex; align-items: center; justify-content: center; }
+    .step-close-btn .ic { width: 20px; height: 20px; }
+    .step-nav-btn { font-family: inherit; font-weight: 700; }
+    #screen-saved .saved-filters { margin: 0 -20px 16px; padding: 0 20px 2px; }
+    #screen-saved .filter-chip { flex: none; }
+    .auth-btn.logged-in { display: inline-flex; align-items: center; justify-content: center; }
+    .auth-btn.logged-in .ic { width: 20px; height: 20px; }
     /* Aviso de instalar: oscuro y legible; deja hueco para no tapar el botón principal */
     .install-banner { background: #1A1D27; color: #F0F2F5; border: 1px solid rgba(0,200,150,.45); box-shadow: 0 12px 36px rgba(0,0,0,.55); }
     .install-banner-text strong { color: #F0F2F5; }
@@ -2917,7 +3046,7 @@
 
       <!-- Slide 1 -->
       <div class="ob-slide active" id="ob-1">
-        <div class="ob-icon">🧊</div>
+        <div class="ob-hero"><span class="ob-hero-ring"></span><svg class="ic ob-hero-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M5 10h14"/><path d="M8.5 6v1.5M8.5 13v2.5"/></svg></div>
         <div class="ob-title">¿Sin ideas para comer?</div>
         <p class="ob-text">Dinos qué tienes en la nevera y te enseñamos todas las recetas que puedes hacer con ello.</p>
       </div>
@@ -2927,23 +3056,23 @@
         <div class="ob-title" style="margin-bottom:24px">Así de fácil</div>
         <div class="ob-steps">
           <div class="ob-step">
-            <div class="ob-step-icon">🥕</div>
+            <div class="ob-step-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M5 10h14"/><path d="M8.5 6v1.5M8.5 13v2.5"/></svg></div>
             <div class="ob-step-text">
               <strong>Marca lo que tienes</strong>
               <span>Toca los ingredientes de tu nevera y tu despensa</span>
             </div>
           </div>
           <div class="ob-step">
-            <div class="ob-step-icon">🌅</div>
+            <div class="ob-step-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></div>
             <div class="ob-step-text">
               <strong>Elige la comida</strong>
               <span>Desayuno, comida o cena</span>
             </div>
           </div>
           <div class="ob-step">
-            <div class="ob-step-icon">🍽️</div>
+            <div class="ob-step-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></div>
             <div class="ob-step-text">
-              <strong>Cientos de recetas al instante</strong>
+              <strong>Más de 900 recetas al instante</strong>
               <span>Con foto, paso a paso y lo que te falta</span>
             </div>
           </div>
@@ -2991,7 +3120,7 @@
     </div>
 
     <button class="home-search" id="setupNextBtn" type="button">
-      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Añade lo que tienes en la nevera…</span>
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Busca ingredientes o recetas…</span>
     </button>
 
     <div class="seg meal-grid" role="radiogroup" aria-label="Tipo de comida">
@@ -3025,18 +3154,17 @@
        SCREEN 2: INGREDIENTS (selector, sin fotos ni IA)
   ═══════════════════════════════════════════════════════ -->
   <div class="screen" id="screen-ingredients">
-    <div class="header">
-      <button class="back-btn" onclick="showScreen('setup')">←</button>
-      <div>
-        <div class="logo" style="font-size:20px">¿Qué tienes en casa?</div>
-      </div>
+    <div class="header app-header">
+      <button class="back-btn icon-btn" onclick="showScreen('setup')" aria-label="Volver"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="app-title">Tu nevera</div>
     </div>
 
-    <input type="search" id="ingSearch" class="ing-search" placeholder="🔍 Buscar ingrediente (pollo, arroz, huevo…)" autocomplete="off" enterkeyhint="done">
+    <label class="search-field"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="ingSearch" placeholder="Busca un ingrediente o una receta" autocomplete="off" enterkeyhint="done"></label>
     <div id="ingSearchResults" class="ing-chips"></div>
+    <div id="ingRecipeHits"></div>
 
     <div class="ing-selected-box">
-      <p class="photo-gallery-label" style="margin:0 0 8px">🧺 Tienes (<span id="ingSelectedCount">0</span>)</p>
+      <p class="sel-head">Tienes <span id="ingSelectedCount">0</span></p>
       <div id="ingSelected" class="ing-chips"></div>
     </div>
     <p class="kitchen-hint">Sal, aceite, pimienta, azúcar, vinagre y harina se dan por supuestos.</p>
@@ -3046,7 +3174,7 @@
     <div class="spacer"></div>
     <div class="ing-cta">
       <p class="ing-ready" id="ingReadyHint"></p>
-      <button class="btn-primary" id="generateBtn" onclick="generateRecipes()">Ver recetas 🍽️</button>
+      <button class="btn-primary" id="generateBtn" onclick="generateRecipes()">Ver recetas</button>
     </div>
   </div>
 
@@ -3054,20 +3182,28 @@
        SCREEN 5: RECIPES
   ═══════════════════════════════════════════════════════ -->
   <div class="screen" id="screen-recipes">
-    <div class="header">
-      <button class="back-btn" onclick="showScreen('ingredients')">←</button>
-      <div>
-        <div class="logo" style="font-size:20px">Tus recetas 🍽️</div>
-      </div>
-      <button class="settings-btn" onclick="showScreen('setup')" title="Cambiar tipo de comida">⚙️</button>
+    <div class="header app-header">
+      <button class="back-btn icon-btn" onclick="showScreen('ingredients')" aria-label="Volver"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="app-title-wrap"><div class="app-title">Recetas</div><div class="app-sub" id="recipesSubtitle"></div></div>
     </div>
 
-    <p class="subtitle" id="recipesSubtitle"></p>
+    <div class="seg results-seg" role="radiogroup" aria-label="Tipo de comida">
+      <button type="button" class="res-meal seg-btn" data-meal="">Todas</button>
+      <button type="button" class="res-meal seg-btn" data-meal="desayuno">Desayuno</button>
+      <button type="button" class="res-meal seg-btn" data-meal="comida">Comida</button>
+      <button type="button" class="res-meal seg-btn" data-meal="cena">Cena</button>
+    </div>
+    <label class="search-field compact"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="resultsSearch" placeholder="Buscar en estas recetas" autocomplete="off" enterkeyhint="search"></label>
+    <div class="filter-row" id="resultFilters">
+      <button type="button" class="filter-pill" data-f="ready">Tienes todo</button>
+      <button type="button" class="filter-pill" data-f="quick">Menos de 30 min</button>
+      <button type="button" class="filter-pill" data-f="easy">Fácil</button>
+    </div>
 
     <div id="recipeCards" class="recipe-cards"></div>
 
     <button class="btn-secondary" id="moreRecipesBtn" onclick="renderMoreRecipes()" style="display:none">Ver más recetas</button>
-    <button class="btn-secondary" onclick="showScreen('ingredients')">✏️ Cambiar ingredientes</button>
+    <button class="btn-secondary" onclick="showScreen('ingredients')">Cambiar ingredientes</button>
   </div>
 
   <!-- ══════════════════════════════════════════════════════
@@ -3075,21 +3211,21 @@
   ═══════════════════════════════════════════════════════ -->
   <div class="screen" id="screen-saved">
     <div class="header">
-      <button class="back-btn" onclick="showScreen('setup')">←</button>
-      <div class="logo" style="font-size:20px">Guardadas</div>
+      <button class="back-btn icon-btn" onclick="showScreen('setup')" aria-label="Volver"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="app-title">Guardadas</div>
     </div>
-    <input class="saved-search" id="savedSearch" type="search" placeholder="🔍 Buscar receta guardada..." oninput="renderSavedList()">
+    <label class="search-field"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="savedSearch" type="search" placeholder="Buscar receta guardada" oninput="renderSavedList()"></label>
     <div class="saved-filters">
       <button class="filter-chip active" data-filter="todas" onclick="setSavedFilter('todas')">Todas</button>
-      <button class="filter-chip" data-filter="fácil" onclick="setSavedFilter('fácil')">😊 Fácil</button>
-      <button class="filter-chip" data-filter="medio" onclick="setSavedFilter('medio')">🤔 Medio</button>
-      <button class="filter-chip" data-filter="difícil" onclick="setSavedFilter('difícil')">💪 Difícil</button>
-      <button class="filter-chip" data-filter="rapidas" onclick="setSavedFilter('rapidas')">⚡ &lt;20 min</button>
+      <button class="filter-chip" data-filter="fácil" onclick="setSavedFilter('fácil')">Fácil</button>
+      <button class="filter-chip" data-filter="medio" onclick="setSavedFilter('medio')">Media</button>
+      <button class="filter-chip" data-filter="difícil" onclick="setSavedFilter('difícil')">Difícil</button>
+      <button class="filter-chip" data-filter="rapidas" onclick="setSavedFilter('rapidas')">Menos de 20 min</button>
     </div>
     <div id="savedList" class="recipe-cards"></div>
     <div id="savedEmpty" class="empty-state" style="display:none">
-      <div class="empty-state-icon">🤍</div>
-      <p>Aún no has guardado recetas.<br>Toca ❤️ en cualquier receta para guardarla.</p>
+      <div class="empty-state-icon"><svg class="ic empty-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9-9.4C1.9 7.6 4.2 4.5 7.5 4.5c2 0 3.5 1.2 4.5 2.7 1-1.5 2.5-2.7 4.5-2.7 3.3 0 5.6 3.1 4.5 6.6-1.5 4.8-9 9.4-9 9.4z"/></svg></div>
+      <p><b>Aún no has guardado recetas</b><br>Toca el corazón de cualquier receta para tenerla aquí.</p>
     </div>
   </div>
 
@@ -3098,16 +3234,16 @@
   ═══════════════════════════════════════════════════════ -->
   <div class="screen" id="screen-week">
     <div class="header">
-      <button class="back-btn" onclick="showScreen('setup')">←</button>
-      <div class="logo" style="font-size:20px">Mi semana</div>
+      <button class="back-btn icon-btn" onclick="showScreen('setup')" aria-label="Volver"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="app-title">Mi semana</div>
     </div>
     <div id="weekList"></div>
     <div id="weekEmpty" class="empty-state" style="display:none">
-      <div class="empty-state-icon">📅</div>
-      <p>Tu semana está vacía.<br>Abre una receta y toca «📅 Añadir a mi semana».</p>
+      <div class="empty-state-icon"><svg class="ic empty-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4"/></svg></div>
+      <p><b>Tu semana está vacía</b><br>Abre una receta y toca «Añadir a mi semana» para planificar tus comidas.</p>
     </div>
     <div id="weekActions">
-      <button class="btn-primary" onclick="showWeekShoppingList()">🛒 Lista de la compra de la semana</button>
+      <button class="btn-primary btn-ic" onclick="showWeekShoppingList()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M2.5 3.5h2.6l2.4 11.5h10.6l2-8.5H6.2"/></svg>Lista de la compra de la semana</button>
       <button class="btn-secondary" onclick="clearWeek()">Vaciar semana</button>
     </div>
   </div>
@@ -3116,7 +3252,7 @@
   <div class="modal-overlay" id="weekModal" onclick="if(event.target===this)closeWeekModal()">
     <div class="modal-sheet">
       <div class="modal-header">
-        <div class="modal-title">📅 ¿Qué día?</div>
+        <div class="modal-title">¿Qué día?</div>
         <button class="modal-close" onclick="closeWeekModal()">✕</button>
       </div>
       <div id="weekDayButtons" class="week-day-buttons"></div>
@@ -3128,10 +3264,10 @@
   ═══════════════════════════════════════════════════════ -->
   <div class="screen" id="screen-detail">
     <div class="header">
-      <button class="back-btn" id="detailBackBtn" onclick="showScreen('recipes')">←</button>
-      <div class="logo" style="font-size:18px">Receta</div>
-      <button class="save-btn" id="detailSaveBtn" onclick="proGate('save', toggleSaveCurrentRecipe)" title="Guardar receta">🤍</button>
-      <button class="settings-btn" onclick="shareCurrentRecipe()" title="Compartir receta">📤</button>
+      <button class="back-btn icon-btn" id="detailBackBtn" onclick="showScreen('recipes')" aria-label="Volver"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="app-title" style="flex:1"></div>
+      <button class="icon-btn" id="detailSaveBtn" onclick="proGate('save', toggleSaveCurrentRecipe)" title="Guardar receta" aria-label="Guardar receta"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9-9.4C1.9 7.6 4.2 4.5 7.5 4.5c2 0 3.5 1.2 4.5 2.7 1-1.5 2.5-2.7 4.5-2.7 3.3 0 5.6 3.1 4.5 6.6-1.5 4.8-9 9.4-9 9.4z"/></svg></button>
+      <button class="icon-btn" onclick="shareCurrentRecipe()" title="Compartir receta" aria-label="Compartir receta"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
     </div>
 
     <div id="recipePhotoSection"></div>
@@ -3142,11 +3278,11 @@
   <div class="modal-overlay" id="shoppingModal" onclick="if(event.target===this)closeShoppingList()">
     <div class="modal-sheet">
       <div class="modal-header">
-        <div class="modal-title">🛒 Lista de la compra</div>
+        <div class="modal-title">Lista de la compra</div>
         <button class="modal-close" onclick="closeShoppingList()">✕</button>
       </div>
       <div id="shoppingContent"></div>
-      <button class="btn-secondary" style="margin-top:16px" onclick="copyShoppingList()">📋 Copiar lista</button>
+      <button class="btn-secondary btn-ic" style="margin-top:16px" onclick="copyShoppingList()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>Copiar lista</button>
     </div>
   </div>
 
@@ -3155,7 +3291,7 @@
     <div class="step-overlay-top">
       <div class="step-overlay-header">
         <span class="step-counter" id="stepCounter">Paso 1 de 1</span>
-        <button class="step-close-btn" onclick="closeStepMode()">✕</button>
+        <button class="step-close-btn" onclick="closeStepMode()" aria-label="Cerrar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
       <div class="step-progress">
         <div class="step-progress-bar" id="stepProgressBar" style="width:0%"></div>
@@ -3172,8 +3308,8 @@
       </div>
     </div>
     <div class="step-nav">
-      <button class="step-nav-btn" id="stepPrevBtn" onclick="goToStep(stepModeIndex-1)">← Anterior</button>
-      <button class="step-nav-btn primary" id="stepNextBtn">Siguiente →</button>
+      <button class="step-nav-btn" id="stepPrevBtn" onclick="goToStep(stepModeIndex-1)">Anterior</button>
+      <button class="step-nav-btn primary" id="stepNextBtn">Siguiente</button>
     </div>
   </div>
 
@@ -3204,7 +3340,7 @@
 <div class="auth-overlay" id="authOverlay" onclick="if(event.target===this)closeAuthModal()">
   <div class="auth-sheet">
     <div id="authFormView">
-      <h3>Bienvenido 👋</h3>
+      <h3>Guarda tus recetas</h3>
       <p>Guarda tus recetas en la nube y accede desde cualquier dispositivo.</p>
       <button type="button" class="google-signin-btn" onclick="signInWithGoogle()" aria-label="Continuar con Google">
         <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
@@ -3386,7 +3522,7 @@
     const btn = document.getElementById('authBtn');
     if (!btn) return;
     if (_currentUser) {
-      btn.textContent = '👤';
+      btn.innerHTML = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
       btn.classList.add('logged-in');
       btn.title = _currentUser.email;
     } else {
@@ -3573,7 +3709,7 @@
   function updateProUI() {
     const btn = document.getElementById('authBtn');
     if (btn && _currentUser) {
-      btn.textContent = _isPro ? '⭐' : '👤';
+      btn.innerHTML = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
       btn.title = _isPro ? `Pro · ${_currentUser.email}` : _currentUser.email;
     }
     // Badge en chat
@@ -3710,10 +3846,31 @@
   }
 
 
+
+  // Iconos de línea (mismo trazo que la barra de pestañas)
+  const ICON_PATHS = {
+    heart: '<path d="M12 20.5s-7.5-4.6-9-9.4C1.9 7.6 4.2 4.5 7.5 4.5c2 0 3.5 1.2 4.5 2.7 1-1.5 2.5-2.7 4.5-2.7 3.3 0 5.6 3.1 4.5 6.6-1.5 4.8-9 9.4-9 9.4z"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    bars: '<path d="M6 20v-5M12 20V9M18 20V4"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.3-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.6 3 5.2"/>',
+    check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    cart: '<circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M2.5 3.5h2.6l2.4 11.5h10.6l2-8.5H6.2"/>',
+    calendar: '<rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4"/>',
+    play: '<path d="M7 4.5v15l12-7.5z"/>',
+    chevron: '<path d="m9 6 6 6-6 6"/>',
+    down: '<path d="m6 9 6 6 6-6"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    minus: '<path d="M5 12h14"/>',
+    x: '<path d="M6 6l12 12M18 6 6 18"/>',
+    list: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+  };
+  const icon = (n, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[n]}</svg>`;
+  const heartIcon = on => `<svg class="ic heart${on ? ' on' : ''}" viewBox="0 0 24 24" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS.heart}</svg>`;
+
   // ─── Inicio: saludo, tarjeta de la nevera, ideas con foto, temporada ───
   function greeting() {
     const h = new Date().getHours();
-    return h < 6 ? 'Buenas noches 🌙' : h < 13 ? 'Buenos días ☀️' : h < 21 ? 'Buenas tardes 👋' : 'Buenas noches 🌙';
+    return h < 6 ? 'Buenas noches' : h < 13 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches';
   }
   // Barajado estable por día y comida: las ideas cambian cada día, no en cada visita
   function dailyShuffle(list, key) {
@@ -3729,14 +3886,14 @@
     return (m === 12 && day >= 1) || (m === 1 && day <= 7);
   }
   function renderHome() {
-    document.getElementById('homeGreet').textContent = greeting().replace(/\s\S+$/u, '');
+    document.getElementById('homeGreet').textContent = greeting();
     const fridge = state.selected, n = fridge.length;
     const card = document.getElementById('fridgeCard');
     card.hidden = !n;
     document.getElementById('fridgeCardTitle').textContent = n;
     document.getElementById('fridgeChips').innerHTML = fridge.slice(0, 6).map(i => `<span>${escapeHtml(cap(i))}</span>`).join('')
       + (n > 6 ? `<span>+${n - 6}</span>` : '');
-    document.querySelector('#setupNextBtn span').textContent = n ? 'Añadir o quitar ingredientes…' : 'Añade lo que tienes en la nevera…';
+    document.querySelector('#setupNextBtn span').textContent = n ? 'Busca ingredientes o recetas…' : 'Busca ingredientes o recetas…';
     document.getElementById('seasonCard').hidden = !inSeason();
     updateTabBadges();
     renderHomeIdeas();
@@ -3801,12 +3958,8 @@
     // Meal type buttons — single-select, deselectable (ninguno = cualquier comida)
     document.querySelectorAll('.meal-option').forEach(opt => {
       opt.addEventListener('click', () => {
-        const meal = opt.dataset.meal;
         const wasSelected = opt.classList.contains('selected');
-        document.querySelectorAll('.meal-option').forEach(o => o.classList.remove('selected'));
-        if (!wasSelected) { opt.classList.add('selected'); state.mealTypes = [meal]; }
-        else state.mealTypes = [];
-        renderHomeIdeas();
+        setMeal(wasSelected ? null : opt.dataset.meal);
       });
     });
 
@@ -3824,6 +3977,26 @@
       else if (t === 'saved') showSavedScreen();
     });
     updateTabbar('setup');
+    document.querySelectorAll('.res-meal').forEach(b => b.addEventListener('click', () => setMeal(b.dataset.meal || null)));
+    document.getElementById('resultFilters').addEventListener('click', e => {
+      const b = e.target.closest('.filter-pill');
+      if (!b) return;
+      state.filters ||= new Set();
+      if (state.filters.has(b.dataset.f)) state.filters.delete(b.dataset.f); else state.filters.add(b.dataset.f);
+      posthog.capture('results_filtered', { filter: b.dataset.f, on: state.filters.has(b.dataset.f) });
+      renderRecipes();
+    });
+    let _rsT;
+    document.getElementById('resultsSearch').addEventListener('input', e => {
+      clearTimeout(_rsT);
+      _rsT = setTimeout(() => { state.q = e.target.value.trim(); renderRecipes(); }, 150);
+    });
+    document.getElementById('ingRecipeHits').addEventListener('click', e => {
+      const b = e.target.closest('.hit-row');
+      if (!b) return;
+      posthog.capture('recipe_searched', { recipe_id: b.dataset.id, q: document.getElementById('ingSearch').value.trim() });
+      openRecipeById(b.dataset.id, 'search');
+    });
     document.getElementById('homeIdeas').addEventListener('click', e => {
       const card = e.target.closest('.idea-card');
       if (card) openRecipeById(card.dataset.id, 'home');
@@ -3992,7 +4165,7 @@
 
   function chipHtml(name) {
     const on = state.selected.includes(name);
-    return `<button type="button" class="ing-chip${on ? ' on' : ''}" data-ing="${escapeHtml(name)}" onclick="toggleIngredient(this.dataset.ing)">${on ? '✓ ' : ''}${escapeHtml(cap(name))}</button>`;
+    return `<button type="button" class="ing-chip${on ? ' on' : ''}" data-ing="${escapeHtml(name)}" onclick="toggleIngredient(this.dataset.ing)" aria-pressed="${on}">${on ? icon('check', 'ic chip-ic') : ''}${escapeHtml(cap(name))}</button>`;
   }
 
   function renderIngredientPicker() {
@@ -4000,7 +4173,7 @@
     document.getElementById('ingSelectedCount').textContent = state.selected.length;
     document.getElementById('ingSelected').innerHTML = state.selected.length
       ? state.selected.map(chipHtml).join('') + '<button type="button" class="ing-clear" onclick="clearIngredients()">Vaciar</button>'
-      : '<p class="ing-empty">Toca los ingredientes que tienes en casa.</p>';
+      : '<p class="ing-empty">Toca abajo los ingredientes que tienes en casa.</p>';
 
     const byGroup = {};
     for (const v of CATALOG.vocabulary) (byGroup[v.group] ||= []).push(v.name);
@@ -4010,8 +4183,8 @@
       const open = _openGroups.has(g);
       return `<div class="ing-group${open ? ' open' : ''}">
         <button type="button" class="ing-group-head" data-group="${escapeHtml(g)}" onclick="toggleGroup(this.dataset.group)" aria-expanded="${open}">
-          <span>${GROUP_EMOJI[g] || '🧺'} ${escapeHtml(g)}</span>
-          <span class="ing-group-meta">${n ? `<b>${n}</b> · ` : ''}${open ? '▴' : '▾'}</span>
+          <span>${escapeHtml(g)}</span>
+          <span class="ing-group-meta">${n ? `<b>${n}</b>` : ''}${icon('down', 'ic grp-chev')}</span>
         </button>
         ${open ? `<div class="ing-chips">${list.map(chipHtml).join('')}</div>` : ''}
       </div>`;
@@ -4043,6 +4216,7 @@
   function renderIngSearch() {
     const box = document.getElementById('ingSearchResults');
     const q = _norm(document.getElementById('ingSearch').value.trim());
+    renderRecipeHits(q);
     if (!q || !CATALOG) { box.innerHTML = ''; return; }
     const hits = CATALOG.vocabulary
       .filter(v => _norm(v.name).includes(q))
@@ -4050,7 +4224,30 @@
       .slice(0, 16);
     box.innerHTML = hits.length
       ? hits.map(v => chipHtml(v.name)).join('')
-      : '<p class="ing-empty">Ninguna receta usa ese ingrediente.</p>';
+      : '';
+  }
+
+  // Búsqueda por nombre de receta (todas las palabras, cada una al principio de una palabra del nombre)
+  function searchRecipesByName(q, list) {
+    const words = _norm(q).split(/\s+/).filter(w => w.length > 1);
+    if (!words.length) return [];
+    return list.filter(r => {
+      const n = ' ' + _norm(r.name).replace(/[^a-z0-9ñ]+/g, ' ');
+      return words.every(w => n.includes(' ' + w));
+    });
+  }
+  function renderRecipeHits(q) {
+    const box = document.getElementById('ingRecipeHits');
+    if (!q || q.length < 2 || !CATALOG) { box.innerHTML = ''; return; }
+    const hits = searchRecipesByName(q, CATALOG.recipes)
+      .sort((a, b) => (_norm(a.name).startsWith(q) ? 0 : 1) - (_norm(b.name).startsWith(q) ? 0 : 1) || (b.image ? 1 : 0) - (a.image ? 1 : 0))
+      .slice(0, 6);
+    const ingHits = CATALOG.vocabulary.some(v => _norm(v.name).includes(q));
+    box.innerHTML = hits.length
+      ? `<p class="hits-head">Recetas</p>` + hits.map(r => `<button type="button" class="hit-row" data-id="${escapeHtml(r.id)}">
+          ${recipeThumbHtml(r, 'hit-thumb')}<span class="hit-body"><b>${escapeHtml(r.name)}</b><small>${escapeHtml([r.time && r.time + ' min', r.difficulty && cap(diffLabel(r.difficulty))].filter(Boolean).join(' · ') || 'Receta casera')}</small></span>${icon('chevron', 'ic hit-chev')}
+        </button>`).join('')
+      : ingHits ? '' : '<p class="ing-empty">No encontramos ningún ingrediente ni receta con ese nombre.</p>';
   }
 
   function updateRecipesButton() {
@@ -4059,15 +4256,15 @@
     const btn = document.getElementById('generateBtn');
     if (!state.selected.length) {
       hint.textContent = '';
-      btn.textContent = 'Ver ideas de recetas 🍽️';
+      btn.textContent = 'Ver ideas de recetas';
       return;
     }
     const results = matchRecipes();
     const ready = results.filter(x => !x.missing.length).length;
     hint.textContent = results.length
-      ? `${results.length} recetas · ${ready} con todo lo que tienes`
+      ? (ready ? `${ready} con todo lo que tienes` : 'A todas te falta algo: añade más ingredientes')
       : 'Aún ninguna receta encaja: añade algún ingrediente más';
-    btn.textContent = 'Ver recetas 🍽️';
+    btn.textContent = results.length ? `Ver ${results.length} receta${results.length === 1 ? '' : 's'}` : 'Ver recetas';
   }
 
   // ─────────────────────────────────────────────────────────
@@ -4084,6 +4281,9 @@
     state.results = matchRecipes();
     state.shown = 0;
     state.recipes = [];
+    state.filters = new Set();
+    state.q = '';
+    document.getElementById('resultsSearch').value = '';
     posthog.capture('recipes_generated', {
       recipe_count: state.results.length,
       ready_count: state.results.filter(x => !x.missing.length).length,
@@ -4117,35 +4317,63 @@
     };
   }
 
+  // Lista visible = resultados del emparejamiento + filtros rápidos + búsqueda por nombre
+  function filteredResults() {
+    const f = state.filters || new Set();
+    let list = state.results;
+    if (f.has('ready') && state.selected.length) list = list.filter(x => !x.missing.length);
+    if (f.has('quick')) list = list.filter(x => x.recipe.time && x.recipe.time <= 30);
+    if (f.has('easy')) list = list.filter(x => x.recipe.difficulty && x.recipe.difficulty <= 2);
+    if (state.q) { const ok = new Set(searchRecipesByName(state.q, list.map(x => x.recipe))); list = list.filter(x => ok.has(x.recipe)); }
+    return list;
+  }
   function renderRecipes() {
     const meal = currentMeal();
-    const mealTxt = meal ? `${MEALS[meal].emoji} ${MEALS[meal].label}` : '🍽️ Cualquier comida';
     const ready = state.results.filter(x => !x.missing.length).length;
+    state.view = filteredResults();
+    state.shown = 0;
+    state.recipes = [];
+    const n = state.view.length;
     document.getElementById('recipesSubtitle').textContent = !state.selected.length
-      ? `${mealTxt} · ${state.results.length} ideas para inspirarte`
-      : state.results.length
-        ? `${mealTxt} · ${state.results.length} recetas · ${ready} con todo lo que tienes`
-        : mealTxt;
+      ? `${n} ideas${meal ? ' de ' + MEALS[meal].label.toLowerCase() : ''}`
+      : `${n} receta${n === 1 ? '' : 's'}${ready ? ` · ${ready} con todo lo que tienes` : ''}`;
+    document.querySelectorAll('.res-meal').forEach(b => b.classList.toggle('selected', (b.dataset.meal || null) === meal));
+    document.querySelectorAll('#resultFilters .filter-pill').forEach(b => {
+      b.classList.toggle('on', state.filters?.has(b.dataset.f));
+      if (b.dataset.f === 'ready') b.hidden = !state.selected.length;
+    });
     const container = document.getElementById('recipeCards');
-    container.innerHTML = state.results.length ? '' : `
+    const filtered = n === 0 && state.results.length > 0;
+    container.innerHTML = n ? '' : `
       <div class="empty-state">
-        <div class="empty-state-icon">🤷</div>
-        <p>No hay recetas con esos ingredientes${meal ? ' para ' + MEALS[meal].label.toLowerCase() : ''}.<br>
-        Añade alguno más${meal ? ' o prueba con otra comida' : ''}.</p>
+        <div class="empty-state-icon">${icon('search', 'ic empty-ic')}</div>
+        <p>${filtered ? 'Ninguna receta cumple esos filtros.' : `No hay recetas con esos ingredientes${meal ? ' para ' + MEALS[meal].label.toLowerCase() : ''}.`}<br>
+        ${filtered ? '<button type="button" class="link-btn" onclick="clearResultFilters()">Quitar filtros</button>' : `Añade alguno más${meal ? ' o prueba con otra comida' : ''}.`}</p>
       </div>`;
     renderMoreRecipes();
+  }
+  function clearResultFilters() {
+    state.filters = new Set(); state.q = ''; document.getElementById('resultsSearch').value = '';
+    renderRecipes();
+  }
+  function setMeal(meal) {
+    state.mealTypes = meal ? [meal] : [];
+    document.querySelectorAll('.meal-option').forEach(o => o.classList.toggle('selected', o.dataset.meal === meal));
+    renderHomeIdeas();
+    if (_currentScreen === 'recipes') { state.results = matchRecipes(); renderRecipes(); }
+    if (_currentScreen === 'ingredients') updateRecipesButton();
   }
 
   function renderMoreRecipes() {
     const container = document.getElementById('recipeCards');
-    const next = state.results.slice(state.shown, state.shown + PAGE_SIZE);
+    const next = (state.view || state.results).slice(state.shown, state.shown + PAGE_SIZE);
     for (const { recipe, missing } of next) {
       const i = state.recipes.push(toAppRecipe(recipe, state.selected.length ? missing : null)) - 1;
       container.appendChild(recipeCardEl(state.recipes[i], i));
     }
     state.shown += next.length;
     const more = document.getElementById('moreRecipesBtn');
-    const left = state.results.length - state.shown;
+    const left = (state.view || state.results).length - state.shown;
     more.style.display = left > 0 ? '' : 'none';
     more.textContent = `Ver más recetas (${left})`;
   }
@@ -4170,19 +4398,17 @@
     const status = m === null
       ? `<span class="rc-key">${recipe.key_ingredients.map(escapeHtml).join(' · ')}</span>`
       : !m.length
-        ? '<span class="rc-ok">✅ Tienes todo</span>'
-        : `<span class="rc-missing">Te falta: ${m.slice(0, 3).map(escapeHtml).join(', ')}${m.length > 3 ? '…' : ''}</span>`;
+        ? `<span class="rc-ok">${icon('check', 'ic rc-ic')}Tienes todo</span>`
+        : `<span class="rc-missing">Falta ${m.slice(0, 2).map(escapeHtml).join(', ')}${m.length > 2 ? ` y ${m.length - 2} más` : ''}</span>`;
+    const meta = [recipe.time_minutes && `${icon('clock', 'ic rc-ic')}${recipe.time_minutes} min`, recipe.difficulty && `${icon('bars', 'ic rc-ic')}${cap(recipe.difficulty)}`].filter(Boolean).join('<i class="dot"></i>');
     card.innerHTML = `
       ${recipeThumbHtml(recipe)}
       <div class="rc-body">
         <div class="recipe-name">${escapeHtml(recipe.name)}</div>
-        <div class="rc-meta">
-          ${recipe.time_minutes ? `<span class="badge badge-time">⏱️ ${recipe.time_minutes} min</span>` : ''}
-          ${recipe.difficulty ? `<span class="badge ${diffBadgeClass(recipe.difficulty)}">${escapeHtml(recipe.difficulty)}</span>` : ''}
-        </div>
+        ${meta ? `<div class="rc-meta2">${meta}</div>` : ''}
         ${status}
       </div>
-      <button class="save-btn" title="Guardar">${isSaved(recipe) ? '❤️' : '🤍'}</button>`;
+      <button class="save-btn icon-btn ghost" title="Guardar" aria-label="Guardar">${heartIcon(isSaved(recipe))}</button>`;
     card.addEventListener('click', () => { state.detailReturn = 'recipes'; showRecipeDetail(i); });
     card.querySelector('.save-btn').addEventListener('click', e => {
       e.stopPropagation();
@@ -4234,7 +4460,7 @@
     if (next < 1 || next > 20) return;
     _currentServings = next;
     const lbl = document.getElementById('scalerLabel');
-    if (lbl) lbl.textContent = `👤 ${_currentServings} persona${_currentServings !== 1 ? 's' : ''}`;
+    if (lbl) lbl.textContent = `${_currentServings} ${_currentServings !== 1 ? 'raciones' : 'ración'}`;
     const listEl = document.getElementById('detailIngList');
     const recipe = state.recipes[_detailRecipeIndex];
     if (listEl && recipe) {
@@ -4285,57 +4511,59 @@
       `).join('');
 
     const missing = recipe.missing;
-    const missingBanner = !Array.isArray(missing) ? ''
-      : missing.length
-        ? `<div class="missing-banner">🛒 Te falta: <b>${missing.map(escapeHtml).join(', ')}</b></div>`
-        : '<div class="missing-banner ok">✅ Tienes todo lo necesario</div>';
-    const mealBadges = (recipe.meals || []).map(m => MEALS[m] ? `<span class="badge badge-white">${MEALS[m].emoji} ${MEALS[m].label}</span>` : '').join('');
+    const need = (recipe.ingredients || []).filter(i => !CATALOG?.basicSet.has(i));
+    const have = Array.isArray(missing) ? Math.max(0, need.length - missing.length) : 0;
+    const pct = need.length ? Math.round(have / need.length * 100) : 0;
+    const missingBanner = !Array.isArray(missing) || !need.length ? ''
+      : `<div class="have-card${missing.length ? '' : ' ok'}">
+          <div class="have-top"><b>${missing.length ? `Tienes ${have} de ${need.length} ingredientes` : 'Tienes todo lo necesario'}</b><span>${pct}%</span></div>
+          <div class="have-bar"><i style="width:${pct}%"></i></div>
+          ${missing.length ? `<p>Te falta: ${missing.map(m => `<span class="miss-chip">${escapeHtml(cap(m))}</span>`).join('')}</p>` : ''}
+        </div>`;
+    const mealTxt = (recipe.meals || []).filter(m => MEALS[m]).map(m => MEALS[m].label).join(' · ');
     const credits = recipeCreditsHtml(recipe);
 
     document.getElementById('detailContent').innerHTML = `
-      <div class="recipe-detail-header">
+      <div class="recipe-detail-header plain">
+        ${mealTxt ? `<p class="detail-kicker">${escapeHtml(mealTxt)}</p>` : ''}
         <div class="recipe-detail-name">${escapeHtml(recipe.name)}</div>
-        <div class="recipe-detail-meta">
-          ${recipe.time_minutes ? `<span class="badge badge-white">⏱️ ${recipe.time_minutes} min</span>` : ''}
-          ${recipe.difficulty ? `<span class="badge badge-white">${escapeHtml(recipe.difficulty)}</span>` : ''}
-          ${mealBadges}
-        </div>
-        <div class="servings-scaler">
-          <button class="servings-scaler-btn" onclick="changeServings(-1)">−</button>
-          <span class="servings-scaler-label" id="scalerLabel">👤 ${_currentServings} persona${_currentServings !== 1 ? 's' : ''}</span>
-          <button class="servings-scaler-btn" onclick="changeServings(1)">+</button>
+        <div class="detail-facts">
+          ${recipe.time_minutes ? `<div class="fact">${icon('clock')}<b>${recipe.time_minutes} min</b><small>Tiempo</small></div>` : ''}
+          ${recipe.difficulty ? `<div class="fact">${icon('bars')}<b>${escapeHtml(cap(recipe.difficulty))}</b><small>Dificultad</small></div>` : ''}
+          <div class="fact">${icon('list')}<b>${need.length || (recipe.all_ingredients || []).length}</b><small>Ingredientes</small></div>
         </div>
       </div>
 
       ${missingBanner}
 
-      <div class="section-card">
-        <h3>🛒 Ingredientes</h3>
-        <ul class="ingredient-list" id="detailIngList">${ingredientItemsHtml(recipe, _baseIngredients)}</ul>
-        <button class="btn-secondary" style="margin-top:14px;font-size:14px;padding:10px" onclick="showShoppingList(${index})">
-          🛍️ Lista de la compra
-        </button>
+      <div class="detail-actions">
+        <button class="btn-primary" onclick="openStepMode(state.recipes[${index}])">${icon('play')}Empezar a cocinar</button>
+        <div class="detail-actions-row">
+          <button class="btn-secondary" onclick="openWeekModal()">${icon('calendar')}Añadir a mi semana</button>
+          <button class="btn-secondary" onclick="showShoppingList(${index})">${icon('cart')}Lista de la compra</button>
+        </div>
       </div>
 
       <div class="section-card">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-          <h3 style="margin-bottom:0">👨‍🍳 Preparación</h3>
-          <button class="btn-secondary" style="font-size:13px;padding:8px 14px;margin:0" onclick="openStepMode(state.recipes[${index}])">🍳 Paso a paso</button>
+        <div class="section-head">
+          <h3>Ingredientes</h3>
+          <div class="servings-scaler">
+            <button class="servings-scaler-btn" onclick="changeServings(-1)" aria-label="Menos raciones">${icon('minus')}</button>
+            <span class="servings-scaler-label" id="scalerLabel">${_currentServings} ${_currentServings !== 1 ? 'raciones' : 'ración'}</span>
+            <button class="servings-scaler-btn" onclick="changeServings(1)" aria-label="Más raciones">${icon('plus')}</button>
+          </div>
         </div>
-        <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px">Toca un paso para marcarlo como hecho ✓</p>
+        <ul class="ingredient-list" id="detailIngList">${ingredientItemsHtml(recipe, _baseIngredients)}</ul>
+      </div>
+
+      <div class="section-card">
+        <div class="section-head"><h3>Preparación</h3><small>Toca un paso para tacharlo</small></div>
         <ol class="steps-list">${stepsHtml}</ol>
       </div>
-
-      <button class="btn-secondary" style="width:100%;margin-top:4px;font-size:15px;padding:14px;display:flex;align-items:center;justify-content:center;gap:8px" onclick="openWeekModal()">
-        📅 Añadir a mi semana
-      </button>
-      <button class="btn-secondary" style="width:100%;margin-top:4px;font-size:15px;padding:14px;display:flex;align-items:center;justify-content:center;gap:8px" onclick="shareCurrentRecipe()">
-        📤 Compartir receta
-      </button>
       ${credits}
     `;
 
-    document.getElementById('detailSaveBtn').textContent = isSaved(recipe) ? '❤️' : '🤍';
+    document.getElementById('detailSaveBtn').innerHTML = heartIcon(isSaved(recipe));
     document.getElementById('detailBackBtn').onclick = () => showScreen(state.detailReturn || 'recipes');
     renderRecipePhotoSection(recipe);
 
@@ -4405,7 +4633,7 @@
       next.textContent = '¡Listo! 🎉';
       next.onclick = closeStepMode;
     } else {
-      next.textContent = 'Siguiente →';
+      next.textContent = 'Siguiente';
       next.onclick = () => goToStep(i + 1);
     }
   }
@@ -4539,12 +4767,12 @@
     if (state.currentRecipeIndex === null) return;
     const recipe = state.recipes[state.currentRecipeIndex];
     toggleSave(recipe);
-    document.getElementById('detailSaveBtn').textContent = isSaved(recipe) ? '❤️' : '🤍';
+    document.getElementById('detailSaveBtn').innerHTML = heartIcon(isSaved(recipe));
   }
   function toggleSaveByIndex(index, btn) {
     const recipe = state.recipes[index];
     toggleSave(recipe);
-    btn.textContent = isSaved(recipe) ? '❤️' : '🤍';
+    btn.innerHTML = heartIcon(isSaved(recipe));
   }
   function toggleSave(recipe) {
     let saved = getSavedRecipes();
@@ -4595,8 +4823,8 @@
     if (filtered.length === 0) {
       empty.style.display = 'block';
       empty.querySelector('p').innerHTML = all.length === 0
-        ? 'Aún no has guardado recetas.<br>Toca 🤍 en cualquier receta para guardarla.'
-        : 'No hay recetas que coincidan con el filtro.';
+        ? '<b>Aún no has guardado recetas</b><br>Toca el corazón de cualquier receta para tenerla aquí.'
+        : '<b>Ninguna receta guardada coincide</b><br>Prueba con otro filtro o búsqueda.';
       return;
     }
     empty.style.display = 'none';
@@ -4607,13 +4835,11 @@
         ${recipeThumbHtml(recipe)}
         <div class="rc-body">
           <div class="recipe-name">${escapeHtml(recipe.name)}</div>
-          <div class="rc-meta">
-            ${recipe.time_minutes ? `<span class="badge badge-time">⏱️ ${recipe.time_minutes} min</span>` : ''}
-            ${recipe.difficulty ? `<span class="badge ${diffBadgeClass(recipe.difficulty)}">${escapeHtml(recipe.difficulty)}</span>` : ''}
-          </div>
+          ${[recipe.time_minutes && `${icon('clock', 'ic rc-ic')}${recipe.time_minutes} min`, recipe.difficulty && `${icon('bars', 'ic rc-ic')}${escapeHtml(cap(recipe.difficulty))}`].filter(Boolean).length
+            ? `<div class="rc-meta2">${[recipe.time_minutes && `${icon('clock', 'ic rc-ic')}${recipe.time_minutes} min`, recipe.difficulty && `${icon('bars', 'ic rc-ic')}${escapeHtml(cap(recipe.difficulty))}`].filter(Boolean).join('<i class="dot"></i>')}</div>` : ''}
           <span class="rc-key">${(recipe.key_ingredients || []).map(k => escapeHtml(k)).join(' · ')}</span>
         </div>
-        <button class="save-btn" title="Quitar de guardadas">❤️</button>`;
+        <button class="save-btn icon-btn ghost" title="Quitar de guardadas" aria-label="Quitar de guardadas">${heartIcon(true)}</button>`;
       card.addEventListener('click', () => openSavedRecipe(recipe.name));
       card.querySelector('.save-btn').addEventListener('click', e => { e.stopPropagation(); removeSavedByName(recipe.name); });
       list.appendChild(card);
@@ -4636,9 +4862,9 @@
       if (!r) return;
       const missing = state.selected.length ? r.ingredients.filter(i => !c.basicSet.has(i) && !state.selected.includes(i)) : null;
       const i = state.recipes.push(toAppRecipe(r, missing)) - 1;
-      state.detailReturn = 'setup';
+      state.detailReturn = source === 'search' ? 'ingredients' : 'setup';
       showRecipeDetail(i);
-      posthog.capture(source === 'home' ? 'home_idea_opened' : 'recipe_page_opened', { recipe_id: id });
+      if (source !== 'search') posthog.capture(source === 'home' ? 'home_idea_opened' : 'recipe_page_opened', { recipe_id: id });
     }).catch(() => {});
   }
 

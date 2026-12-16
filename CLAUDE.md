@@ -118,7 +118,7 @@ marketing/          Non-deployed marketing material (see Marketing)
 
 **Content-Security-Policy** is set in `vercel.json` for all routes. Any new external origin (script CDN, analytics, ad pixel like TikTok/Meta, image host, API) must be added (recipe photos need `upload.wikimedia.org`, `thumb.wikimedia.org` and `live.staticflickr.com` in `img-src`) to the matching CSP directive or the browser silently blocks it.
 
-**Service worker** (`sw.js`, cache `fridgeshot-v14`): `/api/*` is network-only (returns a 503 JSON offline error), navigations and `/data/*` (the catalog) are network-first with a cached copy for offline, static files cache-first. Bump `CACHE` whenever a file in its `STATIC` list changes. The SW only handles same-origin requests — never route Supabase/Google/PostHog through it.
+**Service worker** (`sw.js`, cache `fridgeshot-v15`): `/api/*` is network-only (returns a 503 JSON offline error), navigations and `/data/*` (the catalog) are network-first with a cached copy for offline, static files cache-first. Bump `CACHE` whenever a file in its `STATIC` list changes. The SW only handles same-origin requests — never route Supabase/Google/PostHog through it.
 
 **Supabase auth callback must stay synchronous:** never make the `onAuthStateChange` callback `async` or `await` Supabase calls inside it — supabase-js runs it under its auth lock and any awaited `_supabase.from()`/`getSession()` deadlocks (login hangs, sync never ends). Defer work with `setTimeout(..., 0)` (see `onUserAvailable`). Auth uses `flowType: 'implicit'` on purpose (PKCE breaks when the OAuth return lands in a different browser context, e.g. iOS PWA → Safari). Google blocks OAuth inside in-app browsers (TikTok/Instagram) — `isInAppBrowser()` shows a hint instead.
 

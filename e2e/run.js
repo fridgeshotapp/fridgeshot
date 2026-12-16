@@ -68,11 +68,13 @@ const ok = msg => console.log(`  ✓ ${++step}. ${msg}`);
   await page.click('#weekDayButtons .week-day-btn >> nth=0');
   await page.click('#detailBackBtn');
   await page.waitForSelector('#screen-recipes.active');
-  await page.click('.settings-btn[title="Cambiar tipo de comida"]');
+  await page.click('#screen-recipes .back-btn');
+  await page.waitForSelector('#screen-ingredients.active');
+  await page.click('#screen-ingredients .back-btn');
   await page.waitForSelector('#screen-setup.active');
   await page.click('#tabbar [data-tab="week"]');
   await page.waitForSelector('#screen-week.active #weekList .recipe-card');
-  await page.click('text=🛒 Lista de la compra de la semana');
+  await page.click('button:has-text("Lista de la compra de la semana")');
   await page.waitForSelector('#shoppingModal.show');
   ok('menú semanal + lista de la compra');
 
