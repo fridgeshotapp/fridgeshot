@@ -2751,6 +2751,58 @@
     .week-day-btn.today { border-color: #00C896; }
     .week-qty { color: #00C896; font-weight: 700; font-size: 13px; margin-left: 4px; }
     #weekActions .btn-secondary { margin-top: 10px; }
+
+    /* ─── INICIO (screen-setup) ─────────────────────────── */
+    #screen-setup .home-hero h2 { margin-bottom: 6px; }
+    .home-greet { color: #00C896; font-weight: 700; font-size: 14px; margin: 4px 0 2px; letter-spacing: .2px; }
+    .fridge-card, .season-card { width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; font: inherit; color: var(--text);
+      border-radius: 18px; padding: 16px; margin: 14px 0 18px; cursor: pointer; text-decoration: none; -webkit-tap-highlight-color: transparent;
+      background: linear-gradient(135deg, rgba(0,200,150,.18), rgba(0,200,150,.05) 60%, rgba(249,115,22,.10)); border: 1px solid rgba(0,200,150,.45);
+      box-shadow: 0 10px 30px rgba(0,200,150,.08); transition: transform .15s, border-color .15s; }
+    .fridge-card:active, .season-card:active { transform: scale(.985); }
+    .fridge-card-icon, .season-card-icon { font-size: 30px; width: 52px; height: 52px; flex: none; display: flex; align-items: center; justify-content: center;
+      border-radius: 14px; background: rgba(0,200,150,.16); }
+    .fridge-card-body { flex: 1; min-width: 0; }
+    .fridge-card b, .season-card b { display: block; font-size: 16.5px; font-weight: 800; line-height: 1.25; }
+    .fridge-card small, .season-card small { display: block; color: var(--text-muted); font-size: 13px; margin-top: 3px; line-height: 1.35;
+      overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .fridge-card-go { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #00C896; color: #06281f; font-weight: 900;
+      display: flex; align-items: center; justify-content: center; font-size: 17px; }
+    .season-card { margin: 18px 0 4px; background: linear-gradient(135deg, rgba(220,38,38,.20), rgba(22,101,52,.22)); border-color: rgba(248,113,113,.45); box-shadow: none; }
+    .season-card .season-card-icon { background: rgba(255,255,255,.08); }
+    .season-card .fridge-card-go { background: #F0F2F5; }
+    .season-card[hidden] { display: none; }
+    #screen-setup .home-meals { gap: 8px; }
+    #screen-setup .home-meals .diet-option { flex-direction: row; gap: 6px; justify-content: center; padding: 11px 6px; border-radius: 999px; min-height: 0; }
+    #screen-setup .home-meals .diet-icon { font-size: 17px; margin: 0; }
+    #screen-setup .home-meals .diet-label { font-size: 14px; }
+    .home-section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 22px 0 10px; }
+    .home-section-head h3 { margin: 0; font-size: 17px; font-weight: 800; color: var(--text); }
+    .home-ideas { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; margin: 0 -20px; padding: 2px 20px 8px; scrollbar-width: none; }
+    .home-ideas::-webkit-scrollbar { display: none; }
+    .idea-card { flex: none; width: 148px; scroll-snap-align: start; background: var(--card-bg, #1A1D27); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; cursor: pointer; text-align: left; padding: 0; font: inherit; color: var(--text); -webkit-tap-highlight-color: transparent; }
+    .idea-card:active { transform: scale(.98); }
+    .idea-card .idea-img { width: 100%; height: 112px; object-fit: cover; display: block; border-radius: 0; }
+    .idea-card .idea-img.recipe-art { display: flex; }
+    .idea-card .recipe-art span { font-size: 44px; }
+    .idea-card-body { display: block; padding: 9px 11px 11px; }
+    .idea-card b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13.5px; line-height: 1.3; min-height: 35px; }
+    .idea-card small { display: block; font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    .idea-card small.ok { color: #00C896; font-weight: 700; }
+    .idea-card small.miss { color: #F97316; font-weight: 600; }
+    .idea-skel { flex: none; width: 148px; height: 178px; border-radius: 16px; background: linear-gradient(90deg, #1A1D27, #232736, #1A1D27); background-size: 200% 100%; animation: skel 1.2s infinite linear; }
+    @keyframes skel { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+    .qa-count { display: inline-block; min-width: 20px; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: rgba(0,200,150,.16); color: #00C896; font-size: 12px; font-weight: 800; }
+    .qa-count:empty { display: none; }
+    #screen-setup .quick-actions { margin-top: 18px; }
+
+    /* Aviso de instalar: oscuro y legible; deja hueco para no tapar el botón principal */
+    .install-banner { background: #1A1D27; color: #F0F2F5; border: 1px solid rgba(0,200,150,.45); box-shadow: 0 12px 36px rgba(0,0,0,.55); }
+    .install-banner-text strong { color: #F0F2F5; }
+    .install-banner-text span { color: #8B949E; opacity: 1; }
+    .install-banner-close { color: #8B949E; }
+    body.install-visible .screen.active { padding-bottom: 110px; }
 </style>
   <script src="/assets/supabase.min.js"></script>
   <script src="/assets/match.js"></script>
@@ -2897,11 +2949,22 @@
       <button class="auth-btn" id="authBtn" onclick="openAuthModal()">Entrar</button>
     </div>
 
-    <h2>¿Qué cocinamos hoy?</h2>
-    <p class="subtitle">Marca lo que tienes en la nevera y te enseñamos todas las recetas que puedes hacer, con foto y paso a paso.</p>
+    <div class="home-hero">
+      <p class="home-greet" id="homeGreet">Hola 👋</p>
+      <h2>¿Qué cocinamos hoy?</h2>
+      <p class="subtitle">Marca lo que tienes en la nevera y te decimos qué puedes cocinar ya.</p>
+    </div>
 
-    <label class="field-label">Tipo de comida</label>
-    <div class="diet-grid meal-grid">
+    <button class="fridge-card" id="fridgeCard" type="button">
+      <span class="fridge-card-icon">🧺</span>
+      <span class="fridge-card-body">
+        <b id="fridgeCardTitle">¿Qué tienes en casa?</b>
+        <small id="fridgeCardSub">Huevo, pollo, arroz, tomate…</small>
+      </span>
+      <span class="fridge-card-go" id="fridgeCardGo">→</span>
+    </button>
+
+    <div class="diet-grid meal-grid home-meals">
       <label class="diet-option meal-option" data-meal="desayuno">
         <span class="diet-icon">🌅</span>
         <span class="diet-label">Desayuno</span>
@@ -2915,14 +2978,24 @@
         <span class="diet-label">Cena</span>
       </label>
     </div>
-    <p class="kitchen-hint" style="margin-top:10px">Si no eliges ninguna, verás recetas de todo tipo.</p>
+
+    <div class="home-section-head">
+      <h3 id="homeIdeasTitle">Ideas para hoy</h3>
+    </div>
+    <div class="home-ideas" id="homeIdeas" aria-live="polite"></div>
+
+    <a class="season-card" id="seasonCard" href="/recetas/sobras-de-navidad/?utm_source=app&amp;utm_campaign=sobras-navidad" hidden>
+      <span class="season-card-icon">🎄</span>
+      <span><b>¿Te ha sobrado algo de Navidad?</b><small>Croquetas, canelones, torrijas… ideas para no tirar nada</small></span>
+      <span class="fridge-card-go">→</span>
+    </a>
 
     <div class="quick-actions">
       <button class="quick-action-btn" onclick="showSavedScreen()">
-        <span class="quick-action-icon">❤️</span>Guardadas
+        <span class="quick-action-icon">❤️</span>Guardadas<span class="qa-count" id="qaSaved"></span>
       </button>
       <button class="quick-action-btn" onclick="showWeekScreen()">
-        <span class="quick-action-icon">📅</span>Mi semana
+        <span class="quick-action-icon">📅</span>Mi semana<span class="qa-count" id="qaWeek"></span>
       </button>
     </div>
 
@@ -3618,6 +3691,74 @@
     return h < 12 ? 'desayuno' : h < 17 ? 'comida' : 'cena';
   }
 
+
+  // ─── Inicio: saludo, tarjeta de la nevera, ideas con foto, temporada ───
+  function greeting() {
+    const h = new Date().getHours();
+    return h < 6 ? 'Buenas noches 🌙' : h < 13 ? 'Buenos días ☀️' : h < 21 ? 'Buenas tardes 👋' : 'Buenas noches 🌙';
+  }
+  // Barajado estable por día y comida: las ideas cambian cada día, no en cada visita
+  function dailyShuffle(list, key) {
+    let seed = 0;
+    for (const ch of new Date().toISOString().slice(0, 10) + key) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+    const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+    const a = [...list];
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+  function inSeason() {
+    const d = new Date(), m = d.getMonth() + 1, day = d.getDate();
+    return (m === 12 && day >= 1) || (m === 1 && day <= 7);
+  }
+  function renderHome() {
+    document.getElementById('homeGreet').textContent = greeting();
+    const fridge = state.selected;
+    const n = fridge.length;
+    document.getElementById('fridgeCardTitle').textContent = n ? `Tu nevera · ${n}` : '¿Qué tienes en casa?';
+    document.getElementById('fridgeCardSub').textContent = n
+      ? fridge.slice(0, 4).map(cap).join(', ') + (n > 4 ? ` y ${n - 4} más` : '') + ' · Ver qué puedo cocinar'
+      : 'Marca lo que tienes (huevo, pollo, arroz…) y te enseñamos qué puedes hacer';
+    document.getElementById('setupNextBtn').textContent = n ? 'Cambiar ingredientes' : 'Elegir ingredientes →';
+    document.getElementById('seasonCard').hidden = !inSeason();
+    const saved = getSavedRecipes().length, week = getWeek().length;
+    document.getElementById('qaSaved').textContent = saved || '';
+    document.getElementById('qaWeek').textContent = week || '';
+    renderHomeIdeas();
+  }
+  function renderHomeIdeas() {
+    const box = document.getElementById('homeIdeas');
+    const title = document.getElementById('homeIdeasTitle');
+    const meal = currentMeal();
+    const mealTxt = { desayuno: 'desayunar', comida: 'comer', cena: 'cenar' }[meal];
+    if (!CATALOG) {
+      box.innerHTML = '<div class="idea-skel"></div>'.repeat(3);
+      loadCatalog().then(renderHomeIdeas).catch(() => { box.innerHTML = ''; });
+      return;
+    }
+    let items;
+    if (state.selected.length) {
+      items = FridgeMatch.matchRecipes(CATALOG, state.selected, meal).filter(x => x.missing.length <= 1).slice(0, 10);
+      title.textContent = items.some(x => !x.missing.length) ? 'Puedes hacer ya' : 'Casi lo tienes';
+    }
+    if (!items || !items.length) {
+      const pool = CATALOG.recipes.filter(r => r.image && (!meal || r.meals.includes(meal)));
+      items = dailyShuffle(pool, meal || 'todo').slice(0, 10).map(r => ({ recipe: r, missing: null }));
+      title.textContent = mealTxt ? `Ideas para ${mealTxt} hoy` : 'Ideas para hoy';
+    }
+    box.innerHTML = items.map(({ recipe: r, missing }) => {
+      const tag = !missing ? `<small>${r.time ? `⏱️ ${r.time} min` : '🍽️ Receta casera'}</small>`
+        : !missing.length ? '<small class="ok">✅ Tienes todo</small>'
+        : `<small class="miss">🛒 Falta: ${escapeHtml(missing[0])}</small>`;
+      return `<button class="idea-card" type="button" data-id="${escapeHtml(r.id)}">
+        ${recipeThumbHtml(r, 'idea-img')}
+        <span class="idea-card-body"><b>${escapeHtml(r.name)}</b>${tag}</span>
+      </button>`;
+    }).join('');
+  }
+  function homeFridgeAction() {
+    if (state.selected.length) generateRecipes(); else showIngredientsScreen();
+  }
+
   // ─────────────────────────────────────────────────────────
   //  INIT
   // ─────────────────────────────────────────────────────────
@@ -3634,10 +3775,17 @@
         document.querySelectorAll('.meal-option').forEach(o => o.classList.remove('selected'));
         if (!wasSelected) { opt.classList.add('selected'); state.mealTypes = [meal]; }
         else state.mealTypes = [];
+        renderHomeIdeas();
       });
     });
 
     document.getElementById('setupNextBtn').addEventListener('click', showIngredientsScreen);
+    document.getElementById('fridgeCard').addEventListener('click', homeFridgeAction);
+    document.getElementById('homeIdeas').addEventListener('click', e => {
+      const card = e.target.closest('.idea-card');
+      if (card) openRecipeById(card.dataset.id, 'home');
+    });
+    renderHome();
     const search = document.getElementById('ingSearch');
     search.addEventListener('input', renderIngSearch);
     search.addEventListener('keydown', e => {
@@ -3688,6 +3836,7 @@
 
   function showScreen(name) {
     if (name !== 'detail') releaseWakeLock();
+    if (name === 'setup' && typeof renderHome === 'function') setTimeout(renderHome, 0);
 
     const newEl = document.getElementById('screen-' + name);
     if (!newEl) return;
@@ -4437,7 +4586,7 @@
     showScreen('saved');
     if (!CATALOG) loadCatalog().then(renderSavedList).catch(() => {}); // añade fotos al cargar
   }
-  function openRecipeById(id) {
+  function openRecipeById(id, source = 'page') {
     loadCatalog().then(c => {
       const r = c.byId.get(id);
       if (!r) return;
@@ -4445,7 +4594,7 @@
       const i = state.recipes.push(toAppRecipe(r, missing)) - 1;
       state.detailReturn = 'setup';
       showRecipeDetail(i);
-      posthog.capture('recipe_page_opened', { recipe_id: id });
+      posthog.capture(source === 'home' ? 'home_idea_opened' : 'recipe_page_opened', { recipe_id: id });
     }).catch(() => {});
   }
 
@@ -4789,7 +4938,7 @@
     if (!localStorage.getItem('pwa_dismissed')) {
       setTimeout(() => {
         const banner = document.getElementById('installBanner');
-        if (banner && _pwaPrompt) banner.classList.add('visible');
+        if (banner && _pwaPrompt) { banner.classList.add('visible'); document.body.classList.add('install-visible'); }
       }, 4000);
     }
   });
@@ -4811,6 +4960,7 @@
   function dismissInstallBanner() {
     const banner = document.getElementById('installBanner');
     if (banner) banner.classList.remove('visible');
+    document.body.classList.remove('install-visible');
     localStorage.setItem('pwa_dismissed', '1');
   }
 
