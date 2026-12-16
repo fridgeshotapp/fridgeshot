@@ -6,6 +6,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 FridgeShot is a PWA recipe finder: the user marks what's in the fridge, picks desayuno/comida/cena, and gets real recipes ranked by how few ingredients are missing. Live at fridgeshot.app. **There is no AI and no per-use cost** (since 2026-12, after the OpenAI account ran out of credits): recipes come from a static catalog built offline from Wikilibros, and matching runs in the browser. No framework, no build step — vanilla JS frontend + Vercel serverless Node.js backend (only health, client-error, waitlist and dormant Stripe).
 
+## Working copy
+
+Work in `~/Developer/fridgeshot` (a plain clone, outside OneDrive). Do NOT run builds from a copy inside OneDrive: Files On-Demand makes files cloud-only (reads time out) and its sync deleted freshly generated `recetas/` folders after `build-pages.js` rewrote the directory. `scripts/.cache/`, `.env.local` and `.mcp.json` are gitignored, so copy them by hand into a new clone.
+
 ## Commands
 
 ```bash
@@ -51,7 +55,7 @@ node scripts/build-catalog.js --refresh   # re-downloads everything from Wikimed
 
 **Licensing:** recipes are CC BY-SA 4.0 (Wikilibros) and photos carry their own Commons author/license. Every recipe detail and every share must show the attribution (source link + photo author/license) — guardrail test. Don't scrape commercial recipe sites (copyright); TheMealDB needs a paid key for production; Spoonacular/Edamam terms forbid caching; RecipeNLG is non-commercial.
 
-**Public recipe pages (SEO):** `scripts/build-pages.js` turns the catalog into static HTML committed to the repo: `recetas/<id>/` (schema.org `Recipe` JSON-LD, attribution, similar recipes, CTA → `/app?receta=<id>`), `recetas/con/<ingredient>/` (ingredients with ≥3 recipes), `recetas/{desayuno,comida,cena}/`, `recetas/index.html`, shared `recetas/estilo.css`, and `sitemap.xml`. No JS, no functions. Always regenerate after changing the catalog (`npm run catalog` does both) — a guardrail fails if pages and catalog drift, or if the landing links to a missing `/recetas/` page. The app's share uses the public page URL (`recipePageUrl()`), and `/app?receta=<id>` opens that recipe directly (`openRecipeById()`).
+**Public recipe pages (SEO):** `scripts/build-pages.js` turns the catalog into static HTML committed to the repo: `recetas/<id>/` (schema.org `Recipe` JSON-LD, attribution, similar recipes, CTA → `/app?receta=<id>`), `recetas/con/<ingredient>/` (ingredients with ≥3 recipes), `recetas/{desayuno,comida,cena}/`, `recetas/index.html`, themed collections (`COLLECTIONS` in `build-pages.js`, hand-picked recipe ids grouped by section, e.g. `recetas/sobras-de-navidad/`; the build fails if an id disappears), shared `recetas/estilo.css`, and `sitemap.xml`. No JS, no functions. Always regenerate after changing the catalog (`npm run catalog` does both) — a guardrail fails if pages and catalog drift, or if the landing links to a missing `/recetas/` page. The app's share uses the public page URL (`recipePageUrl()`), and `/app?receta=<id>` opens that recipe directly (`openRecipeById()`).
 
 `assets/match.js` (UMD: `window.FridgeMatch` in the browser, `require()` in tests) is the single matching implementation: filter by meal, drop recipes with 0 matches or more than `MAX_MISSING` (4) missing, sort by fewest missing → most matched → has photo. `BASICS` (sal, agua, aceite, pimienta, azúcar, vinagre, harina) never count as missing. Tested in `tests/match.test.js`.
 

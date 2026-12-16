@@ -62,3 +62,10 @@ test('lineIsMissing: la coincidencia empieza en palabra ("arroz" no casa con "ma
   assert.equal(lineIsMissing('2 tazas de arroz', ['arroz']), true);
   assert.equal(lineIsMissing('Ajo (3 dientes)', ['ajo']), true);
 });
+
+test('catálogo: "caldo de carne o pollo" cuenta como caldo, no como pollo', () => {
+  const cat = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'data', 'recipes.json'), 'utf8'));
+  const r = cat.recipes.find(x => x.id === 'lentejas-al-microondas');
+  assert.ok(r.ingredients.includes('caldo'));
+  assert.ok(!r.ingredients.includes('pollo'), 'las lentejas no deberían pedir pollo');
+});

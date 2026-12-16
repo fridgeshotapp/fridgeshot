@@ -40,7 +40,30 @@ const ingPages = [...byIng].filter(([, list]) => list.length >= MIN_PER_INGREDIE
   .sort((a, b) => b.list.length - a.list.length);
 const ingSlug = new Map(ingPages.map(p => [p.name, p.slug]));
 
-const reserved = new Set(['con', ...Object.keys(MEALS)]);
+// Colecciones temáticas (páginas de temporada para compartir y para Google). Recetas elegidas a mano por id:
+// si alguna desaparece del catálogo, el build falla para revisarla.
+const COLLECTIONS = [
+  {
+    slug: 'sobras-de-navidad',
+    title: 'Qué hacer con las sobras de Navidad: recetas de aprovechamiento | FridgeShot',
+    h1: '🎄 Qué hacer con las sobras de Navidad',
+    lead: 'Pollo o pavo asado, marisco, jamón, pan duro… Ideas caseras para que no se tire nada después de Nochebuena, Navidad y Nochevieja. Y si te queda algo más en la nevera, márcalo en la app y te decimos qué puedes hacer.',
+    description: 'Recetas de aprovechamiento para las sobras de Navidad: croquetas de pollo, canelones, arroz tres delicias, migas, torrijas… Fáciles y con lo que ya tienes.',
+    chip: '🎄 Sobras de Navidad',
+    groups: [
+      { title: '🍗 Si sobró pollo o pavo asado', ids: ['croquetas-de-pollo', 'canelones-de-carne', 'arroz-con-pollo-sencillo', 'sandwich-de-pavo-y-queso', 'club-sandwich', 'sopa-fuchifu-con-pollo'] },
+      { title: '🦐 Si sobraron gambas o marisco', ids: ['arroz-tres-delicias', 'revuelto-de-gambas-y-setas', 'espaguetis-con-gambas-al-ajillo', 'ensalada-de-aguacate-y-gambas', 'garbanzos-con-langostinos', 'ensalada-templada-de-frutos-del-mar'] },
+      { title: '🥓 Si sobró jamón', ids: ['croquetas-de-jamon', 'huevos-revueltos-con-jamon', 'tortilla-de-fideos', 'sopa-de-ajos'] },
+      { title: '🥖 Si sobró pan', ids: ['torrijas-al-microondas', 'migas-del-pastor', 'sopa-de-ajo-de-luisa-pinazo', 'tortilla-de-pan-rallado'] },
+      { title: '🥩 Si sobró carne o asado', ids: ['pastel-de-carne-y-patata', 'lasana-de-carne', 'empanadas-de-horno'] },
+      { title: '🥗 Para el día después (algo ligero)', ids: ['sopa-de-verduras-en-el-microondas', 'sopa-con-huevo', 'crema-de-calabaza-y-setas-al-microondas', 'ensalada-mixta', 'ensalada-de-lentejas'] },
+    ],
+  },
+];
+const byId = new Map(cat.recipes.map(r => [r.id, r]));
+for (const c of COLLECTIONS) for (const g of c.groups) for (const id of g.ids) if (!byId.has(id)) throw new Error(`colección ${c.slug}: no existe la receta ${id}`);
+
+const reserved = new Set(['con', ...Object.keys(MEALS), ...COLLECTIONS.map(c => c.slug)]);
 for (const r of cat.recipes) if (reserved.has(r.id)) throw new Error(`id de receta reservado: ${r.id}`);
 
 const photoFirst = list => [...list].sort((a, b) => (b.image ? 1 : 0) - (a.image ? 1 : 0) || a.name.localeCompare(b.name, 'es'));
@@ -178,11 +201,24 @@ ${cardList(list)}`;
   });
 }
 
+function collectionPage(c) {
+  const all = c.groups.flatMap(g => g.ids.map(id => byId.get(id)));
+  const body = `
+<nav class="crumbs"><a href="/recetas/">Recetas</a> › ${esc(c.chip.replace(/^\S+\s/, ''))}</nav>
+<h1>${esc(c.h1)}</h1>
+<p class="lead">${esc(c.lead)}</p>
+${cta(`/app?utm_source=recetas&utm_medium=seo&utm_campaign=${c.slug}`, 'Buscar con lo que me ha sobrado')}
+${c.groups.map(g => `<h2>${esc(g.title)}</h2>\n${cardList(g.ids.map(id => byId.get(id)))}`).join('\n')}`;
+  return layout({ title: c.title, description: c.description.slice(0, 158), canonical: `/recetas/${c.slug}/`, image: all.find(r => r.image)?.image.url, body });
+}
+
 function indexPage() {
   const body = `
 <h1>Recetas con lo que tienes en la nevera</h1>
 <p class="lead">${cat.recipes.length} recetas caseras de desayuno, comida y cena. Elige una, o marca tus ingredientes en la app y te decimos cuáles puedes hacer.</p>
 ${cta('/app?utm_source=recetas&utm_medium=seo&utm_campaign=indice', 'Buscar con lo que tengo')}
+<h2>Especiales</h2>
+<p class="chips big">${COLLECTIONS.map(c => `<a href="/recetas/${c.slug}/">${esc(c.chip)}</a>`).join('')}</p>
 <h2>Por comida</h2>
 <p class="chips big">${Object.entries(MEALS).map(([m, v]) => `<a href="/recetas/${m}/">${v.emoji} ${v.label}</a>`).join('')}</p>
 <h2>Por ingrediente</h2>
@@ -228,11 +264,13 @@ const write = (rel, html) => { const f = path.join(OUT, rel); fs.mkdirSync(path.
 write('estilo.css', CSS);
 write('index.html', indexPage());
 for (const m of Object.keys(MEALS)) write(`${m}/index.html`, mealPage(m));
+for (const c of COLLECTIONS) write(`${c.slug}/index.html`, collectionPage(c));
 for (const p of ingPages) write(`con/${p.slug}/index.html`, ingredientPage(p));
 for (const r of cat.recipes) write(`${r.id}/index.html`, recipePage(r));
 
 const urls = [
   ['/', '1.0', 'weekly'], ['/recetas/', '0.9', 'weekly'],
+  ...COLLECTIONS.map(c => [`/recetas/${c.slug}/`, '0.8', 'weekly']),
   ...Object.keys(MEALS).map(m => [`/recetas/${m}/`, '0.8', 'weekly']),
   ...ingPages.map(p => [`/recetas/con/${p.slug}/`, '0.7', 'monthly']),
   ...cat.recipes.map(r => [recipeUrl(r), '0.6', 'monthly']),

@@ -162,12 +162,19 @@ test('catálogo: la app lo carga, la CSP deja ver las fotos y se muestra la atri
 
 test('páginas /recetas: generadas y al día con el catálogo (npm run pages), con atribución y sitemap', () => {
   const cat = JSON.parse(read('data/recipes.json'));
-  const dirs = new Set(fs.readdirSync(path.join(ROOT, 'recetas')).filter(d => !['con', 'desayuno', 'comida', 'cena', 'estilo.css', 'index.html'].includes(d)));
+  // Colecciones temáticas (COLLECTIONS en scripts/build-pages.js): páginas propias, no recetas
+  const builder = read('scripts/build-pages.js');
+  const collections = [...builder.slice(builder.indexOf('const COLLECTIONS'), builder.indexOf('const byId')).matchAll(/slug: '([a-z0-9-]+)'/g)].map(m => m[1]);
+  const dirs = new Set(fs.readdirSync(path.join(ROOT, 'recetas')).filter(d => !['con', 'desayuno', 'comida', 'cena', 'estilo.css', 'index.html', ...collections].includes(d)));
   const ids = new Set(cat.recipes.map(r => r.id));
   for (const id of ids) assert.ok(dirs.has(id), `falta recetas/${id}/ — ejecuta npm run pages`);
   for (const d of dirs) assert.ok(ids.has(d), `recetas/${d}/ ya no está en el catálogo — ejecuta npm run pages`);
   const sitemap = read('sitemap.xml');
   assert.ok(sitemap.includes('https://fridgeshot.app/recetas/tortilla-de-patatas/'), 'sitemap sin las recetas');
+  for (const c of collections) {
+    assert.ok(fs.existsSync(path.join(ROOT, 'recetas', c, 'index.html')), `falta la colección recetas/${c}/ — ejecuta npm run pages`);
+    assert.ok(sitemap.includes(`https://fridgeshot.app/recetas/${c}/`), `colección ${c} fuera del sitemap`);
+  }
   const wb = cat.recipes.find(r => r.origin !== 'fridgeshot');
   const html = read(`recetas/${wb.id}/index.html`);
   assert.match(html, /CC BY-SA 4\.0/, 'receta de Wikilibros sin licencia');

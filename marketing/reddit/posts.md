@@ -6,9 +6,40 @@ Reglas generales:
 - Un sub por día como máximo, y responder a todos los comentarios las primeras 2 h.
 - Enlace con UTM para medir en PostHog: `https://fridgeshot.app/?utm_source=reddit&utm_campaign=<sub>`
   (para enlazar una receta concreta: `https://fridgeshot.app/recetas/<id>/?utm_source=reddit&utm_campaign=<sub>`).
-- **Capturas:** IMG_5732–5735 son de la versión ANTIGUA (con IA y tema verde claro). Haz capturas nuevas
-  de: selector de ingredientes, lista de recetas con "Te falta…", detalle con foto, Mi semana.
+- **Capturas:** usa las de `marketing/reddit/capturas/` (versión actual, 16/12/2026): 1 elegir comida ·
+  2 marcar ingredientes · 3 recetas · 4 detalle · 5 ingredientes y pasos · 6 Mi semana · 7 lista de la compra
+  semanal · 8 página de sobras de Navidad. Para Reddit, 2 + 3 + 4 (+ 7) son las que mejor lo explican.
+  Las IMG_5732–5735 son de la versión ANTIGUA (con IA): no las uses.
 - Nada de mencionar IA, precios ni plan Pro: la app es gratis y no usa IA.
+
+---
+
+## 🎄 Navidad (publicar entre el 26/12 y el 2/1) — r/spain, r/Cooking_es, grupos de Facebook de cocina
+
+Enlace: `https://fridgeshot.app/recetas/sobras-de-navidad/?utm_source=reddit&utm_campaign=navidad-<sub>`
+(en Facebook: `utm_source=facebook`). Capturas: 8 (página de sobras) + 3 (recetas).
+
+**Título:** ¿Qué hacéis con las sobras de Navidad? He juntado ideas para no tirar nada
+
+**Cuerpo:**
+Todos los años igual: medio pollo asado, gambas, jamón y una barra de pan duro mirándote desde la nevera
+el día 26.
+
+He hecho una lista de recetas de aprovechamiento, agrupadas por lo que te ha sobrado:
+- Pollo o pavo → croquetas, canelones, arroz con pollo
+- Gambas y marisco → arroz tres delicias, revuelto con setas, espaguetis al ajillo
+- Jamón → croquetas, revuelto, sopa de ajo
+- Pan duro → torrijas, migas, sopa de ajo
+- Y algo ligero para el día después
+
+[enlace]
+
+Es parte de una web gratis que hice (sin registro ni anuncios): marcas lo que tienes y te dice qué puedes
+cocinar y qué te falta. ¿Cuál es vuestra receta de sobras de toda la vida? Si no está, la añado.
+
+**Variante "cuesta de enero"** (a partir del 7/1), título: *Enero sin un duro: cocinar solo con lo que hay en casa*.
+Mismo cuerpo, cambiando la lista por "marca lo que tienes en la nevera y te salen primero las recetas
+para las que no tienes que comprar nada". Enlace a la landing con `utm_campaign=enero-<sub>`.
 
 ---
 

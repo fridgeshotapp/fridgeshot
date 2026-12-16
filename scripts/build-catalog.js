@@ -414,8 +414,10 @@ function normIng(raw) {
 const KNOWN = [...new Set([...Object.keys(GROUP_OF), ...Object.keys(SYNONYMS), ...BASICS])].sort((a, b) => b.length - a.length);
 const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const KNOWN_RE = KNOWN.map(k => [k, new RegExp(`(^|[^a-záéíóúñü])${escapeRe(k)}($|[^a-záéíóúñü])`, 'i')]);
+// "caldo de carne o pollo", "pastilla de caldo de pollo" → solo "caldo" (el pollo no es un ingrediente de la receta)
+const BROTH_RE = /\b(caldo|cubitos? de caldo|pastillas? de caldo)((\s+(de|o|y)\s+)(carne|pollo|pescado|verduras?|ave|gallina|ternera|cocido|jamón|marisco|vaca|res|cerdo))+/gi;
 function scanLine(line) {
-  let rest = line.toLowerCase();
+  let rest = line.toLowerCase().replace(BROTH_RE, 'caldo');
   const found = [];
   for (const [k, re] of KNOWN_RE) if (re.test(rest)) { found.push(normIng(k)); rest = rest.replace(re, '$1 $2'); }
   return found;
