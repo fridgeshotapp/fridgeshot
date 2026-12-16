@@ -70,7 +70,7 @@ const ok = msg => console.log(`  ✓ ${++step}. ${msg}`);
   await page.waitForSelector('#screen-recipes.active');
   await page.click('.settings-btn[title="Cambiar tipo de comida"]');
   await page.waitForSelector('#screen-setup.active');
-  await page.click('text=Mi semana');
+  await page.click('#tabbar [data-tab="week"]');
   await page.waitForSelector('#screen-week.active #weekList .recipe-card');
   await page.click('text=🛒 Lista de la compra de la semana');
   await page.waitForSelector('#shoppingModal.show');

@@ -2752,50 +2752,79 @@
     .week-qty { color: #00C896; font-weight: 700; font-size: 13px; margin-left: 4px; }
     #weekActions .btn-secondary { margin-top: 10px; }
 
-    /* ─── INICIO (screen-setup) ─────────────────────────── */
-    #screen-setup .home-hero h2 { margin-bottom: 6px; }
-    .home-greet { color: #00C896; font-weight: 700; font-size: 14px; margin: 4px 0 2px; letter-spacing: .2px; }
-    .fridge-card, .season-card { width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; font: inherit; color: var(--text);
-      border-radius: 18px; padding: 16px; margin: 14px 0 18px; cursor: pointer; text-decoration: none; -webkit-tap-highlight-color: transparent;
-      background: linear-gradient(135deg, rgba(0,200,150,.18), rgba(0,200,150,.05) 60%, rgba(249,115,22,.10)); border: 1px solid rgba(0,200,150,.45);
-      box-shadow: 0 10px 30px rgba(0,200,150,.08); transition: transform .15s, border-color .15s; }
-    .fridge-card:active, .season-card:active { transform: scale(.985); }
-    .fridge-card-icon, .season-card-icon { font-size: 30px; width: 52px; height: 52px; flex: none; display: flex; align-items: center; justify-content: center;
-      border-radius: 14px; background: rgba(0,200,150,.16); }
-    .fridge-card-body { flex: 1; min-width: 0; }
-    .fridge-card b, .season-card b { display: block; font-size: 16.5px; font-weight: 800; line-height: 1.25; }
-    .fridge-card small, .season-card small { display: block; color: var(--text-muted); font-size: 13px; margin-top: 3px; line-height: 1.35;
-      overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-    .fridge-card-go { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #00C896; color: #06281f; font-weight: 900;
-      display: flex; align-items: center; justify-content: center; font-size: 17px; }
-    .season-card { margin: 18px 0 4px; background: linear-gradient(135deg, rgba(220,38,38,.20), rgba(22,101,52,.22)); border-color: rgba(248,113,113,.45); box-shadow: none; }
-    .season-card .season-card-icon { background: rgba(255,255,255,.08); }
-    .season-card .fridge-card-go { background: #F0F2F5; }
-    .season-card[hidden] { display: none; }
-    #screen-setup .home-meals { gap: 8px; }
-    #screen-setup .home-meals .diet-option { flex-direction: row; gap: 6px; justify-content: center; padding: 11px 6px; border-radius: 999px; min-height: 0; }
-    #screen-setup .home-meals .diet-icon { font-size: 17px; margin: 0; }
-    #screen-setup .home-meals .diet-label { font-size: 14px; }
-    .home-section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 22px 0 10px; }
-    .home-section-head h3 { margin: 0; font-size: 17px; font-weight: 800; color: var(--text); }
-    .home-ideas { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; margin: 0 -20px; padding: 2px 20px 8px; scrollbar-width: none; }
+    /* ─── INICIO (screen-setup) y barra de pestañas — estilo app ─── */
+    .ic { width: 20px; height: 20px; flex: none; }
+    #screen-setup .header { margin-bottom: 18px; }
+    #screen-setup .logo { font-size: 21px; }
+    .home-hero { margin: 4px 0 16px; }
+    .home-greet { color: var(--text-muted); font-weight: 500; font-size: 14px; margin: 0 0 2px; }
+    #screen-setup .home-hero h2 { font-size: 27px; font-weight: 800; letter-spacing: -.4px; margin: 0; line-height: 1.15; }
+    .home-search { width: 100%; display: flex; align-items: center; gap: 10px; padding: 0 16px; height: 50px; border-radius: 14px;
+      background: #1A1D27; border: 1px solid #2A2F3B; color: var(--text-muted); font: inherit; font-size: 15.5px; text-align: left; cursor: pointer;
+      -webkit-tap-highlight-color: transparent; transition: border-color .15s; }
+    .home-search:active { border-color: #00C896; }
+    .home-search .ic { color: #8B949E; }
+    .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; margin: 14px 0 0; border-radius: 13px; background: #161922; border: 1px solid #23273300; }
+    .seg-btn { display: flex; align-items: center; justify-content: center; gap: 6px; height: 38px; border-radius: 10px; color: #8B949E;
+      font-size: 14px; font-weight: 600; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; transition: background .15s, color .15s; }
+    .seg-btn .ic { width: 17px; height: 17px; }
+    .seg-btn.selected { background: #262A36; color: #F0F2F5; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+    .seg-btn.selected .ic { color: #00C896; }
+    .fridge-card { width: 100%; display: block; text-align: left; font: inherit; color: var(--text); margin: 14px 0 0; padding: 14px 16px 15px;
+      border-radius: 16px; background: #1A1D27; border: 1px solid #2A2F3B; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .fridge-card[hidden] { display: none; }
+    .fridge-card:active { background: #1F2330; }
+    .fridge-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .fridge-card-title { display: flex; align-items: center; gap: 8px; font-size: 15px; min-width: 0; white-space: nowrap; }
+    .fridge-card-count { font-size: 12px; font-weight: 800; color: #00C896; background: rgba(0,200,150,.14); border-radius: 999px; padding: 1px 8px; }
+    .fridge-card-title .ic { color: #00C896; }
+    .fridge-card-cta { display: flex; align-items: center; gap: 2px; white-space: nowrap; flex: none; color: #00C896; font-weight: 700; font-size: 14px; }
+    .fridge-card-cta .ic { width: 16px; height: 16px; }
+    .fridge-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .fridge-chips span { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; background: #232736; color: #C9D1D9; }
+    .home-section-head { display: flex; align-items: center; justify-content: space-between; margin: 26px 0 12px; }
+    .home-section-head h3 { margin: 0; font-size: 18px; font-weight: 800; color: var(--text); letter-spacing: -.2px; }
+    .link-btn { background: none; border: none; color: #00C896; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; padding: 4px 0; }
+    .home-ideas { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; margin: 0 -20px; padding: 0 20px 4px; scrollbar-width: none; }
     .home-ideas::-webkit-scrollbar { display: none; }
-    .idea-card { flex: none; width: 148px; scroll-snap-align: start; background: var(--card-bg, #1A1D27); border: 1px solid var(--border); border-radius: 16px;
-      overflow: hidden; cursor: pointer; text-align: left; padding: 0; font: inherit; color: var(--text); -webkit-tap-highlight-color: transparent; }
-    .idea-card:active { transform: scale(.98); }
-    .idea-card .idea-img { width: 100%; height: 112px; object-fit: cover; display: block; border-radius: 0; }
+    .idea-card { flex: none; width: 156px; display: flex; flex-direction: column; align-items: stretch; scroll-snap-align: start; background: none; border: none; padding: 0; text-align: left; font: inherit; color: var(--text); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .idea-card:active .idea-img { opacity: .85; }
+    .idea-card .idea-img { width: 156px; height: 156px; object-fit: cover; display: block; border-radius: 14px; flex: none; }
+    .idea-card img.idea-img { background: #1A1D27; }
     .idea-card .idea-img.recipe-art { display: flex; }
-    .idea-card .recipe-art span { font-size: 44px; }
-    .idea-card-body { display: block; padding: 9px 11px 11px; }
-    .idea-card b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13.5px; line-height: 1.3; min-height: 35px; }
-    .idea-card small { display: block; font-size: 12px; color: var(--text-muted); margin-top: 4px; }
-    .idea-card small.ok { color: #00C896; font-weight: 700; }
-    .idea-card small.miss { color: #F97316; font-weight: 600; }
-    .idea-skel { flex: none; width: 148px; height: 178px; border-radius: 16px; background: linear-gradient(90deg, #1A1D27, #232736, #1A1D27); background-size: 200% 100%; animation: skel 1.2s infinite linear; }
+    .idea-card .recipe-art span { font-size: 46px; }
+    .idea-card-body { display: block; padding: 8px 2px 0; }
+    .idea-card b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; font-weight: 700; line-height: 1.3; }
+    .idea-card small { display: block; font-size: 12.5px; color: var(--text-muted); margin-top: 3px; }
+    .idea-card small.ok { color: #00C896; font-weight: 600; }
+    .idea-card small.miss { color: #F0A060; }
+    .idea-skel { flex: none; width: 156px; height: 200px; border-radius: 14px; background: linear-gradient(90deg, #1A1D27, #232736, #1A1D27); background-size: 200% 100%; animation: skel 1.2s infinite linear; }
     @keyframes skel { from { background-position: 200% 0; } to { background-position: -200% 0; } }
-    .qa-count { display: inline-block; min-width: 20px; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: rgba(0,200,150,.16); color: #00C896; font-size: 12px; font-weight: 800; }
-    .qa-count:empty { display: none; }
-    #screen-setup .quick-actions { margin-top: 18px; }
+    .list-row { display: flex; align-items: center; gap: 12px; margin: 22px 0 8px; padding: 12px 14px; border-radius: 16px; background: #1A1D27; border: 1px solid #2A2F3B; color: var(--text); text-decoration: none; }
+    .list-row[hidden] { display: none; }
+    .list-row:active { background: #1F2330; }
+    .list-row-icon { width: 40px; height: 40px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex: none; background: rgba(0,200,150,.14); color: #00C896; }
+    .list-row-icon.red { background: rgba(239,68,68,.14); color: #F87171; }
+    .list-row-body { flex: 1; min-width: 0; }
+    .list-row-body b { display: block; font-size: 15px; font-weight: 700; }
+    .list-row-body small { display: block; font-size: 13px; color: var(--text-muted); margin-top: 1px; }
+    .list-row-chev { color: #5A6270; }
+
+    .tabbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; z-index: 900; width: 100%; max-width: 480px; display: none;
+      grid-template-columns: repeat(4, 1fr); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); background: rgba(12,14,19,.92);
+      -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-top: 1px solid #1E2130; }
+    body.tabs-on .tabbar { display: grid; }
+    .tabbar button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0 4px; background: none; border: none;
+      color: #6E7681; font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .tabbar button .ic { width: 23px; height: 23px; }
+    .tabbar button.active { color: #00C896; }
+    .tab-badge { position: absolute; top: 2px; left: calc(50% + 8px); min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: #00C896; color: #06281f;
+      font-style: normal; font-size: 10px; font-weight: 800; line-height: 16px; text-align: center; }
+    .tab-badge:empty { display: none; }
+    body.tabs-on .screen.active { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+    body.tabs-on #screen-saved .header .back-btn, body.tabs-on #screen-week .header .back-btn { display: none; }
+    body.tabs-on .install-banner.visible { bottom: calc(80px + env(safe-area-inset-bottom)); }
+    body.tabs-on.install-visible .screen.active { padding-bottom: calc(180px + env(safe-area-inset-bottom)); }
 
     /* Aviso de instalar: oscuro y legible; deja hueco para no tapar el botón principal */
     .install-banner { background: #1A1D27; color: #F0F2F5; border: 1px solid rgba(0,200,150,.45); box-shadow: 0 12px 36px rgba(0,0,0,.55); }
@@ -2849,6 +2878,13 @@
   </div>
 
   <!-- PWA install banner -->
+
+  <nav class="tabbar" id="tabbar" aria-label="Navegación">
+    <button type="button" data-tab="setup"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>Inicio</span></button>
+    <button type="button" data-tab="ingredients"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M5 10h14"/><path d="M8.5 6v1.5M8.5 13v2.5"/></svg><span>Nevera</span></button>
+    <button type="button" data-tab="week"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4"/></svg><span>Mi semana</span><i class="tab-badge" id="qaWeek"></i></button>
+    <button type="button" data-tab="saved"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9-9.4C1.9 7.6 4.2 4.5 7.5 4.5c2 0 3.5 1.2 4.5 2.7 1-1.5 2.5-2.7 4.5-2.7 3.3 0 5.6 3.1 4.5 6.6-1.5 4.8-9 9.4-9 9.4z"/></svg><span>Guardadas</span><i class="tab-badge" id="qaSaved"></i></button>
+  </nav>
   <div class="install-banner" id="installBanner">
     <span class="install-banner-icon">📱</span>
     <div class="install-banner-text">
@@ -2950,57 +2986,39 @@
     </div>
 
     <div class="home-hero">
-      <p class="home-greet" id="homeGreet">Hola 👋</p>
+      <p class="home-greet" id="homeGreet">Hola</p>
       <h2>¿Qué cocinamos hoy?</h2>
-      <p class="subtitle">Marca lo que tienes en la nevera y te decimos qué puedes cocinar ya.</p>
     </div>
 
-    <button class="fridge-card" id="fridgeCard" type="button">
-      <span class="fridge-card-icon">🧺</span>
-      <span class="fridge-card-body">
-        <b id="fridgeCardTitle">¿Qué tienes en casa?</b>
-        <small id="fridgeCardSub">Huevo, pollo, arroz, tomate…</small>
-      </span>
-      <span class="fridge-card-go" id="fridgeCardGo">→</span>
+    <button class="home-search" id="setupNextBtn" type="button">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Añade lo que tienes en la nevera…</span>
     </button>
 
-    <div class="diet-grid meal-grid home-meals">
-      <label class="diet-option meal-option" data-meal="desayuno">
-        <span class="diet-icon">🌅</span>
-        <span class="diet-label">Desayuno</span>
-      </label>
-      <label class="diet-option meal-option" data-meal="comida">
-        <span class="diet-icon">☀️</span>
-        <span class="diet-label">Comida</span>
-      </label>
-      <label class="diet-option meal-option" data-meal="cena">
-        <span class="diet-icon">🌙</span>
-        <span class="diet-label">Cena</span>
-      </label>
+    <div class="seg meal-grid" role="radiogroup" aria-label="Tipo de comida">
+      <label class="meal-option seg-btn" data-meal="desayuno" role="radio"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M5.6 9.6l1.4 1.4M18.4 9.6 17 11M3 17h2M19 17h2M2.5 21h19"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/></svg><span>Desayuno</span></label>
+      <label class="meal-option seg-btn" data-meal="comida" role="radio"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg><span>Comida</span></label>
+      <label class="meal-option seg-btn" data-meal="cena" role="radio"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Cena</span></label>
     </div>
+
+    <button class="fridge-card" id="fridgeCard" type="button" hidden>
+      <span class="fridge-card-top">
+        <span class="fridge-card-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M5 10h14"/><path d="M8.5 6v1.5M8.5 13v2.5"/></svg><b>Tu nevera</b><span class="fridge-card-count" id="fridgeCardTitle"></span></span>
+        <span class="fridge-card-cta">Ver recetas <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+      </span>
+      <span class="fridge-chips" id="fridgeChips"></span>
+    </button>
 
     <div class="home-section-head">
       <h3 id="homeIdeasTitle">Ideas para hoy</h3>
+      <button class="link-btn" type="button" id="homeSeeAll">Ver todo</button>
     </div>
     <div class="home-ideas" id="homeIdeas" aria-live="polite"></div>
 
-    <a class="season-card" id="seasonCard" href="/recetas/sobras-de-navidad/?utm_source=app&amp;utm_campaign=sobras-navidad" hidden>
-      <span class="season-card-icon">🎄</span>
-      <span><b>¿Te ha sobrado algo de Navidad?</b><small>Croquetas, canelones, torrijas… ideas para no tirar nada</small></span>
-      <span class="fridge-card-go">→</span>
+    <a class="list-row" id="seasonCard" href="/recetas/sobras-de-navidad/?utm_source=app&amp;utm_campaign=sobras-navidad" hidden>
+      <span class="list-row-icon red"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V21h14v-8.5M12 8.5V21"/><path d="M12 8.5C10 4 6.5 4.5 7 7c.3 1.5 5 1.5 5 1.5zM12 8.5c2-4.5 5.5-4 5-1.5-.3 1.5-5 1.5-5 1.5z"/></svg></span>
+      <span class="list-row-body"><b>Sobras de Navidad</b><small>Recetas para aprovechar lo que ha sobrado</small></span>
+      <svg class="ic list-row-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
     </a>
-
-    <div class="quick-actions">
-      <button class="quick-action-btn" onclick="showSavedScreen()">
-        <span class="quick-action-icon">❤️</span>Guardadas<span class="qa-count" id="qaSaved"></span>
-      </button>
-      <button class="quick-action-btn" onclick="showWeekScreen()">
-        <span class="quick-action-icon">📅</span>Mi semana<span class="qa-count" id="qaWeek"></span>
-      </button>
-    </div>
-
-    <div class="spacer"></div>
-    <button class="btn-primary mt-24" id="setupNextBtn">Elegir ingredientes →</button>
   </div>
 
   <!-- ══════════════════════════════════════════════════════
@@ -3058,7 +3076,7 @@
   <div class="screen" id="screen-saved">
     <div class="header">
       <button class="back-btn" onclick="showScreen('setup')">←</button>
-      <div class="logo" style="font-size:20px">❤️ Guardadas</div>
+      <div class="logo" style="font-size:20px">Guardadas</div>
     </div>
     <input class="saved-search" id="savedSearch" type="search" placeholder="🔍 Buscar receta guardada..." oninput="renderSavedList()">
     <div class="saved-filters">
@@ -3081,7 +3099,7 @@
   <div class="screen" id="screen-week">
     <div class="header">
       <button class="back-btn" onclick="showScreen('setup')">←</button>
-      <div class="logo" style="font-size:20px">📅 Mi semana</div>
+      <div class="logo" style="font-size:20px">Mi semana</div>
     </div>
     <div id="weekList"></div>
     <div id="weekEmpty" class="empty-state" style="display:none">
@@ -3711,25 +3729,28 @@
     return (m === 12 && day >= 1) || (m === 1 && day <= 7);
   }
   function renderHome() {
-    document.getElementById('homeGreet').textContent = greeting();
-    const fridge = state.selected;
-    const n = fridge.length;
-    document.getElementById('fridgeCardTitle').textContent = n ? `Tu nevera · ${n}` : '¿Qué tienes en casa?';
-    document.getElementById('fridgeCardSub').textContent = n
-      ? fridge.slice(0, 4).map(cap).join(', ') + (n > 4 ? ` y ${n - 4} más` : '') + ' · Ver qué puedo cocinar'
-      : 'Marca lo que tienes (huevo, pollo, arroz…) y te enseñamos qué puedes hacer';
-    document.getElementById('setupNextBtn').textContent = n ? 'Cambiar ingredientes' : 'Elegir ingredientes →';
+    document.getElementById('homeGreet').textContent = greeting().replace(/\s\S+$/u, '');
+    const fridge = state.selected, n = fridge.length;
+    const card = document.getElementById('fridgeCard');
+    card.hidden = !n;
+    document.getElementById('fridgeCardTitle').textContent = n;
+    document.getElementById('fridgeChips').innerHTML = fridge.slice(0, 6).map(i => `<span>${escapeHtml(cap(i))}</span>`).join('')
+      + (n > 6 ? `<span>+${n - 6}</span>` : '');
+    document.querySelector('#setupNextBtn span').textContent = n ? 'Añadir o quitar ingredientes…' : 'Añade lo que tienes en la nevera…';
     document.getElementById('seasonCard').hidden = !inSeason();
-    const saved = getSavedRecipes().length, week = getWeek().length;
-    document.getElementById('qaSaved').textContent = saved || '';
-    document.getElementById('qaWeek').textContent = week || '';
+    updateTabBadges();
     renderHomeIdeas();
+  }
+  function updateTabBadges() {
+    const saved = getSavedRecipes().length, week = getWeek().length;
+    document.getElementById('qaSaved').textContent = saved ? (saved > 99 ? '99+' : saved) : '';
+    document.getElementById('qaWeek').textContent = week || '';
   }
   function renderHomeIdeas() {
     const box = document.getElementById('homeIdeas');
     const title = document.getElementById('homeIdeasTitle');
     const meal = currentMeal();
-    const mealTxt = { desayuno: 'desayunar', comida: 'comer', cena: 'cenar' }[meal];
+    const mealTxt = { desayuno: 'el desayuno', comida: 'la comida', cena: 'la cena' }[meal];
     if (!CATALOG) {
       box.innerHTML = '<div class="idea-skel"></div>'.repeat(3);
       loadCatalog().then(renderHomeIdeas).catch(() => { box.innerHTML = ''; });
@@ -3737,23 +3758,33 @@
     }
     let items;
     if (state.selected.length) {
-      items = FridgeMatch.matchRecipes(CATALOG, state.selected, meal).filter(x => x.missing.length <= 1).slice(0, 10);
-      title.textContent = items.some(x => !x.missing.length) ? 'Puedes hacer ya' : 'Casi lo tienes';
+      items = FridgeMatch.matchRecipes(CATALOG, state.selected, meal).filter(x => x.missing.length <= 1);
+      // con foto primero a igualdad de lo que falta: el carrusel entra por los ojos
+      items = items.sort((a, b) => a.missing.length - b.missing.length || (b.recipe.image ? 1 : 0) - (a.recipe.image ? 1 : 0)).slice(0, 10);
+      title.textContent = items.some(x => !x.missing.length) ? 'Puedes hacer ya' : 'Te falta solo una cosa';
     }
     if (!items || !items.length) {
       const pool = CATALOG.recipes.filter(r => r.image && (!meal || r.meals.includes(meal)));
       items = dailyShuffle(pool, meal || 'todo').slice(0, 10).map(r => ({ recipe: r, missing: null }));
-      title.textContent = mealTxt ? `Ideas para ${mealTxt} hoy` : 'Ideas para hoy';
+      title.textContent = mealTxt ? `Ideas para ${mealTxt}` : 'Ideas para hoy';
     }
     box.innerHTML = items.map(({ recipe: r, missing }) => {
-      const tag = !missing ? `<small>${r.time ? `⏱️ ${r.time} min` : '🍽️ Receta casera'}</small>`
-        : !missing.length ? '<small class="ok">✅ Tienes todo</small>'
-        : `<small class="miss">🛒 Falta: ${escapeHtml(missing[0])}</small>`;
+      const meta = [r.time && `${r.time} min`, r.difficulty && cap(diffLabel(r.difficulty))].filter(Boolean).join(' · ');
+      const tag = !missing ? `<small>${escapeHtml(meta || 'Receta casera')}</small>`
+        : !missing.length ? '<small class="ok">Tienes todo</small>'
+        : `<small class="miss">Falta ${escapeHtml(missing[0])}</small>`;
       return `<button class="idea-card" type="button" data-id="${escapeHtml(r.id)}">
         ${recipeThumbHtml(r, 'idea-img')}
         <span class="idea-card-body"><b>${escapeHtml(r.name)}</b>${tag}</span>
       </button>`;
     }).join('');
+  }
+  const TAB_SCREENS = ['setup', 'saved', 'week'];
+  function updateTabbar(name) {
+    const on = TAB_SCREENS.includes(name);
+    document.body.classList.toggle('tabs-on', on);
+    document.querySelectorAll('#tabbar button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    if (on) updateTabBadges();
   }
   function homeFridgeAction() {
     if (state.selected.length) generateRecipes(); else showIngredientsScreen();
@@ -3781,6 +3812,18 @@
 
     document.getElementById('setupNextBtn').addEventListener('click', showIngredientsScreen);
     document.getElementById('fridgeCard').addEventListener('click', homeFridgeAction);
+    document.getElementById('homeSeeAll').addEventListener('click', () => generateRecipes());
+    document.getElementById('tabbar').addEventListener('click', e => {
+      const b = e.target.closest('button[data-tab]');
+      if (!b) return;
+      const t = b.dataset.tab;
+      if (t === _currentScreen) return;
+      if (t === 'setup') showScreen('setup');
+      else if (t === 'ingredients') showIngredientsScreen();
+      else if (t === 'week') showWeekScreen();
+      else if (t === 'saved') showSavedScreen();
+    });
+    updateTabbar('setup');
     document.getElementById('homeIdeas').addEventListener('click', e => {
       const card = e.target.closest('.idea-card');
       if (card) openRecipeById(card.dataset.id, 'home');
@@ -3837,6 +3880,7 @@
   function showScreen(name) {
     if (name !== 'detail') releaseWakeLock();
     if (name === 'setup' && typeof renderHome === 'function') setTimeout(renderHome, 0);
+    if (typeof updateTabbar === 'function') updateTabbar(name);
 
     const newEl = document.getElementById('screen-' + name);
     if (!newEl) return;
