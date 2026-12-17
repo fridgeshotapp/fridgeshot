@@ -299,6 +299,9 @@ function cleanText(s) {
   s = s.replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g, '$1').replace(/\[\[([^\]]*)\]\]/g, '$1');
   s = s.replace(/\[https?:\/\/\S+\s+([^\]]*)\]/g, '$1').replace(/\[https?:\/\/\S+\]/g, '');
   s = s.replace(/'''?/g, '').replace(/<br\s*\/?>/gi, ' ');
+  // Plantillas mal cerradas ("{{ing|vinagre}") y paréntesis que quedan vacíos al quitar plantillas
+  s = s.replace(/\{\{(?:[^{}|]*\|)?([^{}|]*)\}?/g, '$1').replace(/\}\}/g, '');
+  s = s.replace(/\(\s*\)/g, '').replace(/\s+([,.;:])/g, '$1').replace(/\s{2,}/g, ' ');
   return stripHtml(s);
 }
 
@@ -332,7 +335,8 @@ function parseMinutes(s) {
   if (/hora y media|h y media/.test(s)) { min += 30; }
   const m = s.match(/(\d+)\s*(?:min|minutos?|')/);
   if (m) { min += parseInt(m[1], 10); found = true; }
-  if (!found && /^\d+$/.test(s)) { min = parseInt(s, 10); found = true; }
+  // Número suelto: minutos. Los de 1-4 son casi siempre horas mal escritas → mejor sin tiempo que "2 min"
+  if (!found && /^\d+$/.test(s)) { min = parseInt(s, 10); found = min > 4; }
   if (!found && /media hora/.test(s)) { min = 30; found = true; }
   if (!found && /(un|una) hora/.test(s)) { min = 60; found = true; }
   if (/d[ií]as?\b/.test(s) && !h && !m) return null;
@@ -379,7 +383,7 @@ const SYNONYMS = {
   'polvo para hornear': 'levadura', 'polvo de hornear': 'levadura', 'jalapeño': 'guindilla', 'ñora': 'pimiento', 'kión': 'jengibre',
   'choclo desgranado': 'maíz', 'harina de maíz': 'harina de maíz', 'perejil picado': 'perejil', 'ternasco': 'cordero', 'jarrete': 'ternera',
   'pan de molde': 'pan', 'queso crema': 'queso', 'pimiento choricero': 'pimiento', 'tinta de calamar': 'calamar',
-  'cheddar': 'queso', 'manchego': 'queso', 'feta': 'queso', 'ricotta': 'queso', 'burrata': 'queso', 'gorgonzola': 'queso', 'roquefort': 'queso', 'emmental': 'queso', 'gouda': 'queso', 'mascarpone': 'queso', 'queso de cabra': 'queso', 'queso azul': 'queso', 'zucchini': 'calabacín', 'rúgula': 'rúcula', 'chorizo picante': 'chorizo', 'atún claro': 'atún',
+  'cheddar': 'queso', 'manchego': 'queso', 'feta': 'queso', 'ricotta': 'queso', 'burrata': 'queso', 'gorgonzola': 'queso', 'roquefort': 'queso', 'emmental': 'queso', 'gouda': 'queso', 'mascarpone': 'queso', 'queso de cabra': 'queso', 'queso azul': 'queso', 'zucchini': 'calabacín', 'rúgula': 'rúcula', 'fideuá': 'pasta', 'rebollones': 'seta', 'rebollón': 'seta', 'níscalos': 'seta', 'níscalo': 'seta', 'boletus': 'seta', 'gírgolas': 'seta', 'chorizo picante': 'chorizo', 'atún claro': 'atún',
   'base de pizza': 'masa de pizza', 'masa para pizza': 'masa de pizza',
   'boquerones': 'boquerón', 'azúcar moreno': 'azúcar', 'azúcar glas': 'azúcar', 'sal gruesa': 'sal', 'agua caliente': 'agua', 'agua fría': 'agua',
 };
@@ -418,11 +422,26 @@ function normIng(raw) {
 // Para páginas sin {{ing}}: buscar ingredientes conocidos dentro de cada línea
 const KNOWN = [...new Set([...Object.keys(GROUP_OF), ...Object.keys(SYNONYMS), ...BASICS])].sort((a, b) => b.length - a.length);
 const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const KNOWN_RE = KNOWN.map(k => [k, new RegExp(`(^|[^a-záéíóúñü])${escapeRe(k)}($|[^a-záéíóúñü])`, 'i')]);
+const deaccent = s => s.normalize('NFD').replace(/n\u0303/g, 'ñ').replace(/[\u0300-\u036f]/g, '');
+// Sin tildes y con plural opcional: "oregano", "fresas", "habas", "cominos" también cuentan
+const KNOWN_RE = KNOWN.map(k => [k, new RegExp(`(^|[^a-zñü])${escapeRe(deaccent(k))}(?:e?s)?($|[^a-zñü])`, 'i')]);
+// Frases donde un ingrediente conocido no es el ingrediente: "aceite de maíz", "vinagre de vino", "hojas de plátano"…
+const SCAN_FIX = [
+  [/aceite (de|con) [a-zñ]+/g, 'aceite'], [/vinagre de [a-zñ]+/g, 'vinagre'], [/hojas? de (platano|bijao|maiz|parra)/g, ''],
+  [/chiles? pasas?/g, 'guindilla'], [/pasta (bona|brisa|quebrada|de hojaldre|de [a-z]+ para)/g, 'masa'], [/mosto de vino/g, 'mosto'],
+  [/tortillas? de harina/g, 'tortilla de trigo'], [/para acompañar.*$/g, ''], [/fondo de [a-z]+/g, 'caldo'],
+  [/(huevo|pimiento|tomate|cebolla|ajo) (en|de) polvo/g, ''], [/al gusto|opcional/g, ''],
+  [/\([^)]*(sustitu|puede|sugerid|opcional|en el pan|si no|en su defecto|si se prefiere|o bien)[^)]*\)/g, ' '], // notas: "(puede sustituirse por medio pollo)"
+  [/huevos? de (gallina|codorniz|campo|corral)/g, 'huevo'], [/pechugas? de pavo/g, 'pavo'], [/(carne|dulce) de membrillo/g, 'membrillo'], [/carne de (cerdo|cordero|conejo|pollo|pavo|ternera|res)/g, '$1'],
+  [/lomos? de (bacalao|merluza|salmon|atun|pescado|dorada|lubina|rape)/g, '$1'], [/levadura (fresca )?de (cerveza|panaderia)/g, 'levadura'],
+  [/panes? de levadura/g, 'levadura'], [/pasta de (achiote|curry|miso|sesamo|ajo|aji|guindilla|pimiento)/g, ''],
+  [/(sobre de )?crema de (vinagre|balsamico|champiñon(es)?|[a-z]+ en polvo)/g, ''], [/harina de (papa|patata|yuca)/g, 'harina'],
+];
 // "caldo de carne o pollo", "pastilla de caldo de pollo" → solo "caldo" (el pollo no es un ingrediente de la receta)
 const BROTH_RE = /\b(caldo|cubitos? de caldo|pastillas? de caldo)((\s+(de|o|y)\s+)(carne|pollo|pescado|verduras?|ave|gallina|ternera|cocido|jamón|marisco|vaca|res|cerdo))+/gi;
 function scanLine(line) {
-  let rest = line.toLowerCase().replace(BROTH_RE, 'caldo');
+  let rest = deaccent(line.toLowerCase().replace(BROTH_RE, 'caldo'));
+  for (const [re, to] of SCAN_FIX) rest = rest.replace(re, to);
   const found = [];
   for (const [k, re] of KNOWN_RE) if (re.test(rest)) { found.push(normIng(k)); rest = rest.replace(re, '$1 $2'); }
   return found;
@@ -446,7 +465,11 @@ const SAVORY_BREAKFAST = /^(huevos?|revuelto|tortilla|s[áa]ndwich|club|arepa|qu
 const SAVORY_NAME = /\b(verduras?|cebolla|tomate|espinacas?|pimientos?|sardinas?|carne|at[úu]n|bacalao|jam[óo]n|chorizo|pollo|queso)\b/i;
 const SAVORY_VEG = new Set(['cebolla', 'tomate', 'espinaca', 'guisante', 'pimiento', 'calabacín', 'berenjena', 'acelga', 'puerro', 'col', 'alcachofa']);
 
+// Revisadas a mano: no son un plato (postre, condimento), el texto está incompleto o duplican otra receta
+const DROP_TITLES = new Set(['Tiramisú', 'Tahini', 'Chorizo al infierno', 'Suquet', 'Migas de pastor']);
+
 function classify(title, cats, ingredients) {
+  if (DROP_TITLES.has(title.split('/').pop().trim())) return [];
   const c = new Set(cats);
   const name = title.toLowerCase().trim();
   if (HARD_EXCLUDE.test(name) || NOT_A_MEAL.test(name) || name.length < 4) return [];
@@ -477,7 +500,7 @@ function classify(title, cats, ingredients) {
 const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 
 // Títulos de Wikilibros con sufijo numérico: nombre visible mejor, mismo id (URLs estables)
-const DISPLAY_NAME = { 'Pizza2': 'Pizza casera de masa rápida', 'Ratatouille 2': 'Ratatouille con alubias', 'Arroz al vino 2': 'Arroz al vino con caldo de cocido' };
+const DISPLAY_NAME = { 'Pizza2': 'Pizza casera de masa rápida', 'Ratatouille 2': 'Ratatouille con alubias', 'Arroz al vino 2': 'Arroz al vino con caldo de cocido', 'Bizcocho 1 2 3': 'Bizcocho 1-2-3' };
 
 function parseRecipe(page) {
   const name = page.title.split('/').pop().trim();
@@ -491,9 +514,10 @@ function parseRecipe(page) {
   for (const l of ingLines) {
     const tagged = [...l.matchAll(/⟦([^¦⟧]*)¦/g)].map(m => normIng(m[1]));
     const text = cleanText(l.replace(/^[*#:\s]+/, ''));
-    if (!text || text.length > 160) continue;
+    if (!text || text.length > 160 || !/[a-zñ0-9]/i.test(text)) continue;
     lines.push(text);
-    for (const i of (tagged.length ? tagged : scanLine(text))) if (i && !IGNORE.has(i) && i.length < 30) ings.add(i);
+    // Etiquetas {{ing}} + escaneo de la línea: las etiquetas a veces cubren solo una palabra ("Pan" de "Pan rallado")
+    for (const i of [...tagged, ...scanLine(text)]) if (i && !IGNORE.has(i) && i.length < 30) ings.add(i);
   }
 
   let procText = params.procedimiento || params.preparación || params.preparacion || '';
