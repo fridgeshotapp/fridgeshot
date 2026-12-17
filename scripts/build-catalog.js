@@ -189,7 +189,7 @@ async function openverseOne(name) {
 // "Portada" para recetas sin foto: emoji + color del ingrediente que mejor representa el plato.
 // Prioridad: pescado/marisco > carne > base del plato (pasta, arroz, legumbre…) > resto, en el orden de la receta.
 const EMOJI = {
-  arándano: '🫐', mango: '🥭', 'pan de pita': '🫓', cruasán: '🥐', ñoqui: '🥔', quinoa: '🥣', cuscús: '🥣', 'fideos asiáticos': '🍜', nacho: '🌮', hummus: '🧆', requesón: '🧀', dátil: '🌰', chía: '🥣',
+  'masa de pizza': '🍕', arándano: '🫐', mango: '🥭', 'pan de pita': '🫓', cruasán: '🥐', ñoqui: '🥔', quinoa: '🥣', cuscús: '🥣', 'fideos asiáticos': '🍜', nacho: '🌮', hummus: '🧆', requesón: '🧀', dátil: '🌰', chía: '🥣',
   gambas: '🦐', calamar: '🦑', sepia: '🦑', pulpo: '🐙', mejillón: '🦪', almeja: '🦪', salmón: '🐟', atún: '🐟', bacalao: '🐟',
   'pescado blanco': '🐟', sardina: '🐟', anchoa: '🐟', boquerón: '🐟', trucha: '🐟', dorada: '🐟', lubina: '🐟', caballa: '🐟', rape: '🐟',
   pollo: '🍗', pavo: '🍗', pato: '🍗', ternera: '🥩', 'carne picada': '🥩', cordero: '🥩', cabrito: '🥩', conejo: '🥩', cerdo: '🥓',
@@ -379,8 +379,11 @@ const SYNONYMS = {
   'polvo para hornear': 'levadura', 'polvo de hornear': 'levadura', 'jalapeño': 'guindilla', 'ñora': 'pimiento', 'kión': 'jengibre',
   'choclo desgranado': 'maíz', 'harina de maíz': 'harina de maíz', 'perejil picado': 'perejil', 'ternasco': 'cordero', 'jarrete': 'ternera',
   'pan de molde': 'pan', 'queso crema': 'queso', 'pimiento choricero': 'pimiento', 'tinta de calamar': 'calamar',
+  'cheddar': 'queso', 'manchego': 'queso', 'feta': 'queso', 'ricotta': 'queso', 'burrata': 'queso', 'gorgonzola': 'queso', 'roquefort': 'queso', 'emmental': 'queso', 'gouda': 'queso', 'mascarpone': 'queso', 'queso de cabra': 'queso', 'queso azul': 'queso', 'zucchini': 'calabacín', 'rúgula': 'rúcula', 'chorizo picante': 'chorizo', 'atún claro': 'atún',
+  'base de pizza': 'masa de pizza', 'masa para pizza': 'masa de pizza',
   'boquerones': 'boquerón', 'azúcar moreno': 'azúcar', 'azúcar glas': 'azúcar', 'sal gruesa': 'sal', 'agua caliente': 'agua', 'agua fría': 'agua',
 };
+const ALIAS_SKIP = new Set(['tinta de calamar', 'oblea de gyoza', 'crema', 'res', 'carne', 'pasta de tomate', 'fideo', 'fideos']);
 const IGNORE = new Set(['opcional', 'al gusto', 'hielo', 'agua', 'sal']);
 // Básicos que se suponen en cualquier cocina: no cuentan como "te falta".
 const BASICS = new Set(['sal', 'agua', 'aceite', 'pimienta', 'azúcar', 'vinagre', 'harina']);
@@ -390,7 +393,7 @@ const GROUPS = {
   'Carne': ['pollo', 'ternera', 'cerdo', 'carne picada', 'cordero', 'conejo', 'pavo', 'chorizo', 'jamón', 'beicon', 'morcilla', 'salchicha', 'longaniza', 'butifarra', 'hígado', 'pato', 'cabrito', 'chicharrón', 'lacón', 'sobrasada'],
   'Pescado y marisco': ['pescado blanco', 'bacalao', 'atún', 'salmón', 'sardina', 'anchoa', 'boquerón', 'gambas', 'calamar', 'sepia', 'pulpo', 'mejillón', 'almeja', 'surimi', 'trucha', 'dorada', 'lubina', 'caballa', 'rape'],
   'Huevos y lácteos': ['huevo', 'leche', 'queso', 'nata', 'mantequilla', 'yogur', 'requesón'],
-  'Despensa': ['arroz', 'pasta', 'pan', 'pan rallado', 'garbanzo', 'lenteja', 'alubia', 'aceituna', 'caldo', 'tomate frito', 'harina', 'avena', 'levadura', 'maicena', 'mayonesa', 'mostaza', 'ketchup', 'vino', 'cerveza', 'almendra', 'nuez', 'pasa', 'cacao', 'chocolate', 'miel', 'mermelada', 'piñón', 'cacahuete', 'maní', 'sésamo', 'ajonjolí', 'tortilla de trigo', 'hojaldre', 'masa quebrada', 'leche de coco', 'quinoa', 'cuscús', 'chía', 'hummus', 'tahini', 'pan de pita', 'crema de cacahuete', 'ñoqui', 'nacho', 'fideos asiáticos', 'cruasán', 'whisky', 'vodka'],
+  'Despensa': ['arroz', 'pasta', 'pan', 'pan rallado', 'garbanzo', 'lenteja', 'alubia', 'aceituna', 'caldo', 'tomate frito', 'harina', 'avena', 'levadura', 'maicena', 'mayonesa', 'mostaza', 'ketchup', 'vino', 'cerveza', 'almendra', 'nuez', 'pasa', 'cacao', 'chocolate', 'miel', 'mermelada', 'piñón', 'cacahuete', 'maní', 'sésamo', 'ajonjolí', 'tortilla de trigo', 'hojaldre', 'masa quebrada', 'leche de coco', 'quinoa', 'cuscús', 'chía', 'hummus', 'tahini', 'pan de pita', 'crema de cacahuete', 'ñoqui', 'nacho', 'fideos asiáticos', 'cruasán', 'whisky', 'vodka', 'masa de pizza'],
   'Fruta': ['limón', 'naranja', 'manzana', 'plátano', 'pera', 'fresa', 'piña', 'melocotón', 'uva', 'mango', 'coco', 'cereza', 'kiwi', 'higo', 'arándano', 'dátil'],
   'Especias y hierbas': ['perejil', 'laurel', 'pimentón', 'orégano', 'comino', 'canela', 'cilantro', 'azafrán', 'tomillo', 'romero', 'albahaca', 'menta', 'nuez moscada', 'clavo', 'jengibre', 'cúrcuma', 'anís', 'vainilla', 'curry', 'eneldo'],
 };
@@ -473,6 +476,9 @@ function classify(title, cats, ingredients) {
 // ── 5. Parseo de cada receta ───────────────────────────────────────────────────
 const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 
+// Títulos de Wikilibros con sufijo numérico: nombre visible mejor, mismo id (URLs estables)
+const DISPLAY_NAME = { 'Pizza2': 'Pizza casera de masa rápida', 'Ratatouille 2': 'Ratatouille con alubias', 'Arroz al vino 2': 'Arroz al vino con caldo de cocido' };
+
 function parseRecipe(page) {
   const name = page.title.split('/').pop().trim();
   const marked = markIng(page.text);
@@ -509,7 +515,7 @@ function parseRecipe(page) {
   const wikipedia = marked.match(/\{\{\s*wikipedia\s*\|([^}|]+)/i)?.[1]?.trim() || name;
 
   return {
-    id: slug(name), name, meals,
+    id: slug(name), name: DISPLAY_NAME[name] || name, meals,
     time: parseMinutes(params.tiempo), servings: servings && servings <= 30 ? servings : null, difficulty,
     ingredients: [...ings], lines, steps,
     source: page.title, _img: imgFile, _wp: wikipedia,
@@ -567,6 +573,11 @@ function parseRecipe(page) {
     .sort((a, b) => b[1] - a[1])
     .map(([name, n]) => ({ name, group: GROUP_OF[name] || (BASICS.has(name) ? 'Básicos' : 'Otros'), count: n }));
 
+  // Sinónimos útiles para el buscador de la app ("mozzarella" → queso): se omiten plurales triviales
+  const inVocab = new Set(vocabulary.map(v => v.name));
+  const aliases = Object.fromEntries(Object.entries(SYNONYMS)
+    .filter(([k, v]) => k !== v && inVocab.has(v) && !k.startsWith(v) && !v.startsWith(k.replace(/e?s$/, '')) && !ALIAS_SKIP.has(k)));
+
   const byMeal = m => recipes.filter(r => r.meals.includes(m)).length;
   const catalog = {
     version: 1,
@@ -579,6 +590,7 @@ function parseRecipe(page) {
     basics: [...BASICS],
     groups: [...Object.keys(GROUPS), 'Otros'],
     vocabulary,
+    aliases,
     recipes,
   };
   fs.mkdirSync(path.dirname(OUT), { recursive: true });

@@ -2855,6 +2855,7 @@
     .ing-group-meta b { color: #06281f; background: #00C896; border-radius: 999px; min-width: 20px; height: 20px; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px; }
     .grp-chev { width: 18px; height: 18px; transition: transform .2s; }
     .ing-group.open .grp-chev { transform: rotate(180deg); }
+    .alias-note { flex-basis: 100%; width: 100%; margin: 6px 0 0; font-size: 13px; color: var(--text-muted); }
     .hits-head { margin: 4px 0 6px; font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .5px; }
     #ingRecipeHits { margin-bottom: 10px; }
     .hit-row { width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px; margin-bottom: 6px; border-radius: 14px; background: #1A1D27; border: 1px solid #2A2F3B;
@@ -4222,9 +4223,30 @@
       .filter(v => _norm(v.name).includes(q))
       .sort((a, b) => (_norm(a.name).startsWith(q) ? 0 : 1) - (_norm(b.name).startsWith(q) ? 0 : 1) || b.count - a.count)
       .slice(0, 16);
-    box.innerHTML = hits.length
-      ? hits.map(v => chipHtml(v.name)).join('')
-      : '';
+    // Sinónimos: "mozzarella" → queso, "bacon" → beicon…
+    const alias = aliasMatches(q).filter(a => !hits.some(v => v.name === a.to));
+    box.innerHTML = alias.map(a => chipHtml(a.to)).join('') + hits.map(v => chipHtml(v.name)).join('')
+      + (alias.length ? `<p class="alias-note">${alias.map(a => `«${escapeHtml(a.from)}» cuenta como <b>${escapeHtml(a.to)}</b>`).join(' · ')}</p>` : '');
+  }
+  function aliasMatches(q) {
+    if (!CATALOG.aliases || q.length < 3) return [];
+    const seen = new Set(), out = [];
+    for (const [from, to] of Object.entries(CATALOG.aliases)) {
+      const f = ' ' + _norm(from);
+      if (!f.includes(' ' + q) || seen.has(to)) continue;
+      seen.add(to); out.push({ from, to });
+      if (out.length >= 3) break;
+    }
+    return out;
+  }
+  // Recetas cuyo texto de ingredientes menciona la búsqueda ("mozzarella", "salmón ahumado"…)
+  function searchRecipesByLine(q, list) {
+    const words = _norm(q).split(/\s+/).filter(w => w.length > 2);
+    if (!words.length) return [];
+    return list.filter(r => {
+      const t = ' ' + _norm((r.lines || []).join(' ')).replace(/[^a-z0-9ñ]+/g, ' ');
+      return words.every(w => t.includes(' ' + w));
+    });
   }
 
   // Búsqueda por nombre de receta (todas las palabras, cada una al principio de una palabra del nombre)
@@ -4242,12 +4264,19 @@
     const hits = searchRecipesByName(q, CATALOG.recipes)
       .sort((a, b) => (_norm(a.name).startsWith(q) ? 0 : 1) - (_norm(b.name).startsWith(q) ? 0 : 1) || (b.image ? 1 : 0) - (a.image ? 1 : 0))
       .slice(0, 6);
-    const ingHits = CATALOG.vocabulary.some(v => _norm(v.name).includes(q));
-    box.innerHTML = hits.length
-      ? `<p class="hits-head">Recetas</p>` + hits.map(r => `<button type="button" class="hit-row" data-id="${escapeHtml(r.id)}">
+    // Si el nombre no da para 6, completar con recetas que llevan ese ingrediente en su lista
+    const lineHits = hits.length < 6 ? searchRecipesByLine(q, CATALOG.recipes)
+      .filter(r => !hits.includes(r))
+      .sort((a, b) => (b.image ? 1 : 0) - (a.image ? 1 : 0))
+      .slice(0, 6 - hits.length) : [];
+    const ingHits = CATALOG.vocabulary.some(v => _norm(v.name).includes(q)) || aliasMatches(q).length;
+    const row = r => `<button type="button" class="hit-row" data-id="${escapeHtml(r.id)}">
           ${recipeThumbHtml(r, 'hit-thumb')}<span class="hit-body"><b>${escapeHtml(r.name)}</b><small>${escapeHtml([r.time && r.time + ' min', r.difficulty && cap(diffLabel(r.difficulty))].filter(Boolean).join(' · ') || 'Receta casera')}</small></span>${icon('chevron', 'ic hit-chev')}
-        </button>`).join('')
-      : ingHits ? '' : '<p class="ing-empty">No encontramos ningún ingrediente ni receta con ese nombre.</p>';
+        </button>`;
+    const raw = document.getElementById('ingSearch').value.trim();
+    box.innerHTML = (hits.length ? `<p class="hits-head">Recetas</p>` + hits.map(row).join('') : '')
+      + (lineHits.length ? `<p class="hits-head">Recetas con ${escapeHtml(raw.toLowerCase())}</p>` + lineHits.map(row).join('') : '')
+      || (ingHits ? '' : '<p class="ing-empty">No encontramos ningún ingrediente ni receta con ese nombre.</p>');
   }
 
   function updateRecipesButton() {
